@@ -1,0 +1,3473 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>Тетра-Дракон 4D — Бесконечный Раннер</title>
+    <meta
+      name="description"
+      content="4D бесконечный раннер с процедурными драконами, двойным прыжком, тессерактом и магазином уникальных обликов."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@600;700&family=Manrope:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #070a16;
+        --surface: rgba(13, 18, 34, 0.88);
+        --surface-solid: #0f1528;
+        --border: rgba(126, 232, 255, 0.22);
+        --text: #f1f5ff;
+        --muted: #93a4c8;
+        --cyan: #22d3ee;
+        --magenta: #f43f8e;
+        --gold: #fbbf24;
+        --emerald: #34d399;
+        --font-display: 'Chakra Petch', system-ui, -apple-system, sans-serif;
+        --font-body: 'Manrope', system-ui, -apple-system, sans-serif;
+        --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font-body);
+        user-select: none;
+        -webkit-user-select: none;
+        touch-action: none;
+      }
+
+      #app {
+        position: relative;
+        width: 100%;
+        height: 100dvh;
+        overflow: hidden;
+      }
+
+      #gameCanvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      /* HUD Overlay */
+      .hud {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: max(12px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right))
+          max(14px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+        z-index: 5;
+      }
+
+      .hud-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .hud-left {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .score-box {
+        background: rgba(9, 13, 27, 0.72);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 8px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .score-row {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+      }
+
+      .score-val {
+        font-family: var(--font-mono);
+        font-size: clamp(20px, 4.2vw, 28px);
+        font-weight: 700;
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+        color: #ffffff;
+        letter-spacing: -0.02em;
+      }
+
+      .best-val {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .dim-label {
+        font-family: var(--font-display);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--cyan);
+      }
+
+      .perks-strip {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .perk-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        background: rgba(9, 13, 27, 0.76);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 10px;
+        padding: 4px 8px;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--text);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .perk-chip.ready {
+        border-color: rgba(52, 211, 153, 0.55);
+        color: #a7f3d0;
+      }
+
+      .perk-chip.recharging {
+        border-color: rgba(251, 191, 36, 0.4);
+        color: #fde68a;
+      }
+
+      .hud-right {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        pointer-events: auto;
+      }
+
+      .coin-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        height: 44px;
+        padding: 0 13px;
+        border-radius: 12px;
+        background: rgba(9, 13, 27, 0.76);
+        border: 1px solid rgba(251, 191, 36, 0.38);
+        font-family: var(--font-mono);
+        font-size: 15px;
+        font-weight: 700;
+        color: #fde68a;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .icon-btn {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: rgba(9, 13, 27, 0.76);
+        color: var(--text);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: transform 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
+      }
+
+      .icon-btn:hover {
+        background: rgba(24, 34, 62, 0.92);
+        border-color: rgba(34, 211, 238, 0.55);
+      }
+
+      .icon-btn:active {
+        transform: scale(0.93);
+      }
+
+      .hud-bottom {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .jump-dots {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 10px;
+        border-radius: 10px;
+        background: rgba(9, 13, 27, 0.66);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--muted);
+      }
+
+      .jump-pip {
+        width: 10px;
+        height: 10px;
+        border-radius: 3px;
+        background: rgba(255, 255, 255, 0.16);
+        transition: background-color 0.12s ease, transform 0.12s ease;
+      }
+
+      .jump-pip.on {
+        background: var(--cyan);
+        box-shadow: 0 0 8px rgba(34, 211, 238, 0.8);
+        transform: scale(1.08);
+      }
+
+      .dive-btn {
+        pointer-events: auto;
+        height: 44px;
+        padding: 0 14px;
+        border-radius: 12px;
+        border: 1px solid rgba(244, 63, 142, 0.45);
+        background: rgba(15, 19, 36, 0.78);
+        color: #fda4af;
+        font-family: var(--font-display);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+      }
+
+      .dive-btn:active {
+        transform: scale(0.94);
+      }
+
+      /* Overlays (Title, Pause, Game Over, Shop) */
+      .overlay {
+        position: absolute;
+        inset: 0;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+          max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+        background: radial-gradient(circle at 50% 45%, rgba(10, 14, 28, 0.35), rgba(5, 7, 16, 0.82));
+        transition: opacity 0.2s ease;
+      }
+
+      .overlay.hidden {
+        display: none;
+      }
+
+      .title-shell {
+        width: 100%;
+        max-width: 520px;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 0 14px;
+        text-align: center;
+      }
+
+      .title-hero {
+        margin-top: 4vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .title-sub {
+        font-size: 13px;
+        font-weight: 600;
+        color: #c7d5f0;
+        max-width: 340px;
+        line-height: 1.45;
+      }
+
+      .title-actions {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .btn-row {
+        width: 100%;
+        display: flex;
+        gap: 10px;
+      }
+
+      .btn {
+        min-height: 50px;
+        padding: 12px 20px;
+        border-radius: 14px;
+        border: 1px solid transparent;
+        font-family: var(--font-display);
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        transition: transform 0.14s ease, filter 0.14s ease, background-color 0.14s ease;
+        white-space: nowrap;
+      }
+
+      .btn:active {
+        transform: scale(0.96);
+      }
+
+      .btn-primary {
+        width: 100%;
+        background: linear-gradient(135deg, #22d3ee 0%, #3b82f6 52%, #ec4899 100%);
+        color: #060914;
+        box-shadow: 0 10px 28px rgba(34, 211, 238, 0.28);
+      }
+
+      .btn-secondary {
+        flex: 1;
+        background: rgba(16, 23, 44, 0.9);
+        border-color: rgba(126, 232, 255, 0.3);
+        color: var(--text);
+      }
+
+      .btn-secondary:hover {
+        border-color: rgba(34, 211, 238, 0.7);
+      }
+
+      .btn-gold {
+        background: linear-gradient(135deg, #fcd34d, #f59e0b);
+        color: #161004;
+      }
+
+      .controls-hint {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--muted);
+        line-height: 1.4;
+      }
+
+      /* Modal Card */
+      .modal-card {
+        width: 100%;
+        max-width: 440px;
+        background: var(--surface-solid);
+        border: 1px solid rgba(126, 232, 255, 0.28);
+        border-radius: 22px;
+        padding: 22px;
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .modal-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .modal-title {
+        font-family: var(--font-display);
+        font-size: 22px;
+        font-weight: 700;
+        margin: 0;
+        color: #ffffff;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .stat-cell {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 14px;
+        padding: 12px;
+        text-align: center;
+      }
+
+      .stat-label {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+
+      .stat-num {
+        font-family: var(--font-mono);
+        font-size: 22px;
+        font-weight: 700;
+        margin-top: 4px;
+        color: #ffffff;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Shop Modal */
+      .shop-card {
+        width: 100%;
+        max-width: 820px;
+        max-height: 90dvh;
+        background: var(--surface-solid);
+        border: 1px solid rgba(126, 232, 255, 0.3);
+        border-radius: 22px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        box-shadow: 0 24px 70px rgba(0, 0, 0, 0.72);
+      }
+
+      .shop-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 16px 20px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(7, 11, 22, 0.55);
+      }
+
+      .shop-sub {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+
+      .shop-grid {
+        padding: 16px;
+        overflow-y: auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 14px;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .skin-card {
+        background: rgba(255, 255, 255, 0.035);
+        border: 1px solid rgba(255, 255, 255, 0.11);
+        border-radius: 16px;
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        transition: border-color 0.15s ease, transform 0.15s ease;
+      }
+
+      .skin-card.equipped {
+        border-color: var(--cyan);
+        background: rgba(34, 211, 238, 0.08);
+      }
+
+      .skin-preview-wrap {
+        position: relative;
+        width: 100%;
+        height: 118px;
+        border-radius: 12px;
+        overflow: hidden;
+        background: radial-gradient(circle at 50% 50%, rgba(28, 38, 72, 0.8), rgba(7, 10, 22, 0.96));
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .skin-preview-canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      .skin-style-tag {
+        position: absolute;
+        top: 8px;
+        left: 8px;
+        font-family: var(--font-display);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: rgba(241, 245, 255, 0.78);
+        background: rgba(6, 9, 20, 0.72);
+        padding: 3px 7px;
+        border-radius: 6px;
+      }
+
+      .skin-name {
+        font-family: var(--font-display);
+        font-size: 16px;
+        font-weight: 700;
+        color: #ffffff;
+        line-height: 1.2;
+      }
+
+      .skin-desc {
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.38;
+        min-height: 33px;
+      }
+
+      .skin-perks {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .skin-perk-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 3px 7px;
+        border-radius: 7px;
+        background: rgba(34, 211, 238, 0.12);
+        color: #a5f3fc;
+        border: 1px solid rgba(34, 211, 238, 0.25);
+      }
+
+      .skin-perk-tag.gold {
+        background: rgba(251, 191, 36, 0.14);
+        color: #fde68a;
+        border-color: rgba(251, 191, 36, 0.3);
+      }
+
+      .skin-perk-tag.shield {
+        background: rgba(52, 211, 153, 0.14);
+        color: #a7f3d0;
+        border-color: rgba(52, 211, 153, 0.3);
+      }
+
+      .skin-perk-tag.slow {
+        background: rgba(168, 85, 247, 0.16);
+        color: #e9d5ff;
+        border-color: rgba(168, 85, 247, 0.32);
+      }
+
+      .skin-action-btn {
+        margin-top: auto;
+        min-height: 44px;
+        border-radius: 11px;
+        border: 1px solid transparent;
+        font-family: var(--font-display);
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .skin-action-btn.buy {
+        background: linear-gradient(135deg, #fcd34d, #f59e0b);
+        color: #161004;
+      }
+
+      .skin-action-btn.buy:disabled {
+        background: rgba(255, 255, 255, 0.08);
+        color: rgba(255, 255, 255, 0.38);
+        cursor: not-allowed;
+      }
+
+      .skin-action-btn.select {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.2);
+        color: #ffffff;
+      }
+
+      .skin-action-btn.equipped {
+        background: rgba(34, 211, 238, 0.18);
+        border-color: var(--cyan);
+        color: #a5f3fc;
+        cursor: default;
+      }
+
+      /* Mobile refinements */
+      @media (max-width: 600px) {
+        .shop-grid {
+          grid-template-columns: 1fr;
+        }
+        .modal-card {
+          padding: 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="gameCanvas"></canvas>
+
+      <!-- Active HUD -->
+      <div class="hud" id="hudLayer" style="display: none">
+        <div class="hud-top">
+          <div class="hud-left">
+            <div class="score-box">
+              <div class="score-row">
+                <span class="score-val" id="hudScore">00000</span>
+                <span class="best-val" id="hudBest">РЕК 00000</span>
+              </div>
+              <div class="dim-label" id="hudDim">ИЗМЕРЕНИЕ I · ЭФИР</div>
+            </div>
+            <div class="perks-strip" id="hudPerks"></div>
+          </div>
+
+          <div class="hud-right">
+            <div class="coin-pill" title="Хроно-сферы">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" stroke="#fbbf24" stroke-width="2.2" fill="rgba(251,191,36,0.22)" />
+                <polygon points="12,5.5 17,12 12,18.5 7,12" fill="#fde68a" />
+              </svg>
+              <span id="hudCoins">0</span>
+            </div>
+
+            <button class="icon-btn" id="btnMute" aria-label="Звук" title="Звук">
+              <svg id="iconSoundOn" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+              </svg>
+              <svg id="iconSoundOff" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fb7185" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="display: none" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <line x1="23" y1="9" x2="17" y2="15"></line>
+                <line x1="17" y1="9" x2="23" y2="15"></line>
+              </svg>
+            </button>
+
+            <button class="icon-btn" id="btnPause" aria-label="Пауза" title="Пауза">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+                <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="hud-bottom">
+          <div class="jump-dots">
+            <span>ПРЫЖКИ</span>
+            <span class="jump-pip on" id="pipJump1"></span>
+            <span class="jump-pip on" id="pipJump2"></span>
+          </div>
+
+          <button class="dive-btn" id="btnDive" aria-label="Быстрое снижение">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+            <span>ПИКЕ</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Title Screen -->
+      <div class="overlay" id="titleOverlay">
+        <div class="title-shell">
+          <div class="title-hero">
+            <svg width="330" height="106" viewBox="0 0 360 116" fill="none" aria-label="ТЕТРА-ДРАКОН 4D">
+              <defs>
+                <linearGradient id="titleGrad" x1="0" y1="0" x2="360" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#22d3ee" />
+                  <stop offset="50%" stop-color="#f8fafc" />
+                  <stop offset="100%" stop-color="#f43f8e" />
+                </linearGradient>
+              </defs>
+              <!-- 4D Hypercube Emblem -->
+              <g transform="translate(20, 18)">
+                <rect x="8" y="8" width="52" height="52" stroke="#22d3ee" stroke-width="2.2" />
+                <rect x="24" y="24" width="52" height="52" stroke="#f43f8e" stroke-width="2.2" />
+                <line x1="8" y1="8" x2="24" y2="24" stroke="#94a3b8" stroke-width="1.6" />
+                <line x1="60" y1="8" x2="76" y2="24" stroke="#94a3b8" stroke-width="1.6" />
+                <line x1="8" y1="60" x2="24" y2="76" stroke="#94a3b8" stroke-width="1.6" />
+                <line x1="60" y1="60" x2="76" y2="76" stroke="#94a3b8" stroke-width="1.6" />
+                <polygon points="42,28 53,42 42,56 31,42" fill="#fde68a" />
+              </g>
+              <text x="112" y="54" font-family="Chakra Petch, sans-serif" font-weight="700" font-size="33" fill="url(#titleGrad)" letter-spacing="0.5">
+                ТЕТРА-ДРАКОН
+              </text>
+              <text x="114" y="82" font-family="JetBrains Mono, monospace" font-weight="700" font-size="14" fill="#94a3b8" letter-spacing="2.4">
+                4D РАЗЛОМ ИЗМЕРЕНИЙ
+              </text>
+            </svg>
+            <p class="title-sub">
+              Рассекай гиперпространство, делай двойные прыжки, собирай хроно-сферы и открывай имбовых 4D-драконов.
+            </p>
+          </div>
+
+          <div class="title-actions">
+            <button class="btn btn-primary" id="btnStart">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="6 4 20 12 6 20 6 4"></polygon>
+              </svg>
+              <span>ВРЫВАТЬСЯ В 4D</span>
+            </button>
+
+            <div class="btn-row">
+              <button class="btn btn-secondary" id="btnTitleShop">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="12 2 19 8.5 16 20 8 20 5 8.5 12 2"></polygon>
+                  <line x1="12" y1="2" x2="12" y2="20"></line>
+                </svg>
+                <span>АРСЕНАЛ 4D</span>
+              </button>
+              <button class="btn btn-secondary" id="btnTitleSound">
+                <span id="titleSoundLabel">ЗВУК: ВКЛ</span>
+              </button>
+            </div>
+
+            <div class="controls-hint">
+              Телефон: тап — прыжок / двойной прыжок · свайп вниз — пике<br />
+              ПК: Пробел / W / Вверх — прыжок · S / Вниз — пике · Esc — пауза
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pause Modal -->
+      <div class="overlay hidden" id="pauseOverlay">
+        <div class="modal-card" role="dialog" aria-modal="true" aria-label="Пауза">
+          <div class="modal-head">
+            <h2 class="modal-title">ПАУЗА ИЗМЕРЕНИЯ</h2>
+            <div class="coin-pill">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" stroke="#fbbf24" stroke-width="2.2" fill="rgba(251,191,36,0.22)" />
+                <polygon points="12,5.5 17,12 12,18.5 7,12" fill="#fde68a" />
+              </svg>
+              <span id="pauseCoins">0</span>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" id="btnResume">ПРОДОЛЖИТЬ</button>
+          <div class="btn-row">
+            <button class="btn btn-secondary" id="btnPauseShop">АРСЕНАЛ 4D</button>
+            <button class="btn btn-secondary" id="btnPauseRestart">ЗАНОВО</button>
+          </div>
+          <button class="btn btn-secondary" id="btnPauseMenu">ГЛАВНЫЙ ЭКРАН</button>
+        </div>
+      </div>
+
+      <!-- Game Over Modal -->
+      <div class="overlay hidden" id="gameOverOverlay">
+        <div class="modal-card" role="dialog" aria-modal="true" aria-label="Разрыв континуума">
+          <div class="modal-head">
+            <h2 class="modal-title">РАЗРЫВ КОНТИНУУМА</h2>
+            <span class="dim-label" id="overDim">ИЗМЕРЕНИЕ I</span>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-cell">
+              <div class="stat-label">Счёт</div>
+              <div class="stat-num" id="overScore">0</div>
+            </div>
+            <div class="stat-cell">
+              <div class="stat-label">Рекорд</div>
+              <div class="stat-num" id="overBest">0</div>
+            </div>
+            <div class="stat-cell">
+              <div class="stat-label">Собрано за забег</div>
+              <div class="stat-num" id="overRunCoins" style="color: #fde68a">0</div>
+            </div>
+            <div class="stat-cell">
+              <div class="stat-label">Всего сфер</div>
+              <div class="stat-num" id="overTotalCoins" style="color: #22d3ee">0</div>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" id="btnRetry">ЕЩЁ РАЗ</button>
+          <div class="btn-row">
+            <button class="btn btn-gold" style="flex: 1" id="btnOverShop">АРСЕНАЛ 4D</button>
+            <button class="btn btn-secondary" id="btnOverMenu">МЕНЮ</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Armory Shop Modal -->
+      <div class="overlay hidden" id="shopOverlay">
+        <div class="shop-card" role="dialog" aria-modal="true" aria-label="Арсенал 4D-драконов">
+          <div class="shop-header">
+            <div>
+              <h2 class="modal-title" style="font-size: 20px">АРСЕНАЛ 4D-ДРАКОНОВ</h2>
+              <div class="shop-sub">У каждого дракона уникальная геометрия, анимация и боевой перк</div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px">
+              <div class="coin-pill">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" stroke="#fbbf24" stroke-width="2.2" fill="rgba(251,191,36,0.22)" />
+                  <polygon points="12,5.5 17,12 12,18.5 7,12" fill="#fde68a" />
+                </svg>
+                <span id="shopCoins">0</span>
+              </div>
+              <button class="icon-btn" id="btnCloseShop" aria-label="Закрыть магазин">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="shop-grid" id="shopGrid"></div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (() => {
+        'use strict';
+
+        // ============================================================
+        // 1. PERSISTENCE (localStorage)
+        // ============================================================
+        const SAVE_KEY = 'tetra_dragon_4d_save_v1';
+
+        const DEFAULT_SAVE = {
+          coins: 0,
+          bestScore: 0,
+          unlocked: ['astral'],
+          selected: 'astral',
+          muted: false,
+        };
+
+        function loadSave() {
+          try {
+            const raw = localStorage.getItem(SAVE_KEY);
+            if (!raw) return { ...DEFAULT_SAVE, unlocked: ['astral'] };
+            const parsed = JSON.parse(raw);
+            return {
+              coins: typeof parsed.coins === 'number' && parsed.coins >= 0 ? Math.floor(parsed.coins) : 0,
+              bestScore: typeof parsed.bestScore === 'number' && parsed.bestScore >= 0 ? Math.floor(parsed.bestScore) : 0,
+              unlocked: Array.isArray(parsed.unlocked) ? Array.from(new Set(['astral', ...parsed.unlocked])) : ['astral'],
+              selected: typeof parsed.selected === 'string' ? parsed.selected : 'astral',
+              muted: Boolean(parsed.muted),
+            };
+          } catch {
+            return { ...DEFAULT_SAVE, unlocked: ['astral'] };
+          }
+        }
+
+        function persistSave(save) {
+          try {
+            localStorage.setItem(SAVE_KEY, JSON.stringify(save));
+          } catch {
+            // Ignore private mode quota
+          }
+        }
+
+        const save = loadSave();
+
+        // ============================================================
+        // 2. DRAGON SKINS CATALOG (8 RADICALLY DIFFERENT ARCHETYPES)
+        // ============================================================
+        const SKINS = [
+          {
+            id: 'astral',
+            name: 'Астральный Ящер',
+            styleTag: 'Чешуя · Крылья',
+            desc: 'Классический дракон разлома с броней из чешуи, перепончатыми крыльями и острым хвостом.',
+            cost: 0,
+            perks: { magnet: false, shield: false, slow: false, x2: false },
+            trailA: '#22d3ee',
+            trailB: '#f43f8e',
+          },
+          {
+            id: 'cyber',
+            name: 'Кибер-Виверна MK-IV',
+            styleTag: 'Меха · Турбины',
+            desc: 'Титановый корпус, визор-сканер, реактивные турбины вместо крыльев и плазменное лезвие-хвост.',
+            cost: 120,
+            perks: { magnet: true, shield: false, slow: false, x2: false },
+            trailA: '#38bdf8',
+            trailB: '#fb923c',
+          },
+          {
+            id: 'bone',
+            name: 'Костяной Левиафан',
+            styleTag: 'Некро · Скелет',
+            desc: 'Древний скелет из обсидиановых костей с горящей душой в грудной клетке и рваными крыльями-пламенем.',
+            cost: 220,
+            perks: { magnet: false, shield: true, slow: false, x2: false },
+            trailA: '#34d399',
+            trailB: '#a3e635',
+          },
+          {
+            id: 'origami',
+            name: 'Оригами-Серафим',
+            styleTag: 'Кристалл · Нимбы',
+            desc: 'Многогранный дракон из острых складок света с тремя вращающимися нимбами и парящим хвостом.',
+            cost: 320,
+            perks: { magnet: false, shield: false, slow: true, x2: false },
+            trailA: '#f472b6',
+            trailB: '#fde047',
+          },
+          {
+            id: 'lung',
+            name: 'Небесный Лунг',
+            styleTag: 'Восток · Змей',
+            desc: 'Бескрылый императорский змей с оленьими рогами, гривой, небесными кольцами и жемчужиной 4D.',
+            cost: 440,
+            perks: { magnet: false, shield: false, slow: false, x2: true },
+            trailA: '#fbbf24',
+            trailB: '#ef4444',
+          },
+          {
+            id: 'kraken',
+            name: 'Квантовый Кракен',
+            styleTag: 'Бездна · Щупальца',
+            desc: 'Биолюминесцентный левиафан с куполом медузы, тремя глазами и волнистыми крыльями-щупальцами.',
+            cost: 580,
+            perks: { magnet: true, shield: false, slow: true, x2: false },
+            trailA: '#2dd4bf',
+            trailB: '#818cf8',
+          },
+          {
+            id: 'magma',
+            name: 'Магма-Голем Титан',
+            styleTag: 'Вулкан · Плиты',
+            desc: 'Монолит из расколотого базальта и жидкой лавы с парящими каменными щитами и булавой на хвосте.',
+            cost: 760,
+            perks: { magnet: false, shield: true, slow: false, x2: true },
+            trailA: '#f97316',
+            trailB: '#facc15',
+          },
+          {
+            id: 'omega',
+            name: 'Сингулярность Омега',
+            styleTag: 'Космос · Черная дыра',
+            desc: 'Существо из чистого пространства: черная дыра с диском аккреции, орбиты-крылья и хвост из тессерактов.',
+            cost: 1100,
+            perks: { magnet: true, shield: true, slow: true, x2: true },
+            trailA: '#e879f9',
+            trailB: '#22d3ee',
+          },
+        ];
+
+        function getSkin(id) {
+          return SKINS.find((s) => s.id === id) || SKINS[0];
+        }
+
+        // ============================================================
+        // 3. PROCEDURAL WEB AUDIO ENGINE
+        // ============================================================
+        class SoundFX {
+          constructor() {
+            this.ctx = null;
+            this.master = null;
+            this.noiseBuf = null;
+          }
+
+          unlock() {
+            if (!this.ctx) {
+              const AC = window.AudioContext || window.webkitAudioContext;
+              if (!AC) return;
+              this.ctx = new AC();
+              this.master = this.ctx.createGain();
+              this.master.gain.value = save.muted ? 0 : 0.36;
+              this.master.connect(this.ctx.destination);
+
+              const len = this.ctx.sampleRate;
+              this.noiseBuf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+              const d = this.noiseBuf.getChannelData(0);
+              for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+            }
+            if (this.ctx && this.ctx.state === 'suspended') {
+              this.ctx.resume().catch(() => {});
+            }
+          }
+
+          syncMute() {
+            if (this.master && this.ctx) {
+              this.master.gain.setTargetAtTime(save.muted ? 0 : 0.36, this.ctx.currentTime, 0.03);
+            }
+          }
+
+          tone(f0, f1, dur, type, vol, delay = 0) {
+            if (!this.ctx || !this.master || save.muted) return;
+            const t = this.ctx.currentTime + delay;
+            const osc = this.ctx.createOscillator();
+            const g = this.ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(f0, t);
+            if (f1 !== f0) osc.frequency.exponentialRampToValueAtTime(Math.max(25, f1), t + dur);
+            g.gain.setValueAtTime(0.001, t);
+            g.gain.linearRampToValueAtTime(vol, t + Math.min(0.015, dur * 0.25));
+            g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+            osc.connect(g);
+            g.connect(this.master);
+            osc.start(t);
+            osc.stop(t + dur + 0.02);
+          }
+
+          noise(dur, freq, q, vol) {
+            if (!this.ctx || !this.master || !this.noiseBuf || save.muted) return;
+            const t = this.ctx.currentTime;
+            const src = this.ctx.createBufferSource();
+            src.buffer = this.noiseBuf;
+            const flt = this.ctx.createBiquadFilter();
+            flt.type = 'bandpass';
+            flt.frequency.setValueAtTime(freq, t);
+            flt.Q.value = q;
+            const g = this.ctx.createGain();
+            g.gain.setValueAtTime(vol, t);
+            g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+            src.connect(flt);
+            flt.connect(g);
+            g.connect(this.master);
+            src.start(t);
+            src.stop(t + dur + 0.02);
+          }
+
+          jump() {
+            this.tone(240, 540, 0.13, 'triangle', 0.24);
+            this.noise(0.09, 900, 1.5, 0.1);
+          }
+
+          doubleJump() {
+            this.tone(420, 880, 0.14, 'sine', 0.22);
+            this.tone(640, 1180, 0.16, 'triangle', 0.14, 0.03);
+            this.noise(0.11, 1800, 2.0, 0.11);
+          }
+
+          dive() {
+            this.tone(460, 130, 0.12, 'sawtooth', 0.12);
+          }
+
+          coin(streak) {
+            const step = Math.min(10, streak);
+            const f = 660 * Math.pow(2, step / 12);
+            this.tone(f, f * 1.02, 0.09, 'sine', 0.22);
+            this.tone(f * 1.5, f * 1.52, 0.13, 'triangle', 0.14, 0.04);
+          }
+
+          shieldBreak() {
+            this.tone(180, 65, 0.25, 'sawtooth', 0.28);
+            this.tone(1200, 340, 0.22, 'sine', 0.22);
+            this.noise(0.22, 2400, 1.2, 0.24);
+          }
+
+          shieldReady() {
+            this.tone(523, 784, 0.12, 'sine', 0.15);
+            this.tone(784, 1046, 0.18, 'triangle', 0.15, 0.08);
+          }
+
+          crash() {
+            this.tone(190, 42, 0.42, 'sawtooth', 0.32);
+            this.tone(130, 34, 0.48, 'square', 0.18, 0.03);
+            this.noise(0.36, 520, 0.9, 0.26);
+          }
+
+          buy() {
+            this.tone(523.25, 523.25, 0.1, 'triangle', 0.2);
+            this.tone(659.25, 659.25, 0.1, 'triangle', 0.2, 0.06);
+            this.tone(783.99, 783.99, 0.14, 'triangle', 0.22, 0.12);
+            this.tone(1046.5, 1046.5, 0.25, 'sine', 0.24, 0.18);
+          }
+
+          dimensionShift() {
+            this.tone(220, 440, 0.38, 'sine', 0.14);
+            this.tone(330, 660, 0.4, 'triangle', 0.12, 0.05);
+            this.tone(554, 880, 0.45, 'sine', 0.1, 0.1);
+          }
+        }
+
+        const sfx = new SoundFX();
+
+        // ============================================================
+        // 4. DIMENSIONS & COLOR INTERPOLATION
+        // ============================================================
+        const DIMENSIONS = [
+          {
+            name: 'ИЗМЕРЕНИЕ I · ЭФИР',
+            bgTop: [7, 10, 24],
+            bgBot: [15, 22, 48],
+            grid: [34, 211, 238],
+            accent: [244, 63, 142],
+            tessA: [34, 211, 238],
+            tessB: [244, 63, 142],
+          },
+          {
+            name: 'ИЗМЕРЕНИЕ II · КВАНТ',
+            bgTop: [14, 7, 30],
+            bgBot: [33, 12, 58],
+            grid: [168, 85, 247],
+            accent: [52, 211, 153],
+            tessA: [192, 132, 252],
+            tessB: [52, 211, 153],
+          },
+          {
+            name: 'ИЗМЕРЕНИЕ III · РАЗЛОМ',
+            bgTop: [24, 7, 16],
+            bgBot: [48, 13, 24],
+            grid: [245, 158, 11],
+            accent: [244, 63, 94],
+            tessA: [251, 191, 36],
+            tessB: [244, 63, 94],
+          },
+          {
+            name: 'ИЗМЕРЕНИЕ IV · ИНВЕРСИЯ',
+            bgTop: [4, 20, 26],
+            bgBot: [10, 42, 48],
+            grid: [45, 212, 191],
+            accent: [253, 224, 71],
+            tessA: [94, 234, 212],
+            tessB: [253, 224, 71],
+          },
+          {
+            name: 'ИЗМЕРЕНИЕ V · СИНГУЛЯРНОСТЬ',
+            bgTop: [4, 4, 10],
+            bgBot: [18, 16, 36],
+            grid: [248, 250, 252],
+            accent: [232, 121, 249],
+            tessA: [255, 255, 255],
+            tessB: [34, 211, 238],
+          },
+        ];
+
+        function mixRgb(a, b, t, alpha = 1) {
+          const r = Math.round(a[0] + (b[0] - a[0]) * t);
+          const g = Math.round(a[1] + (b[1] - a[1]) * t);
+          const bl = Math.round(a[2] + (b[2] - a[2]) * t);
+          return alpha < 1 ? `rgba(${r},${g},${bl},${alpha})` : `rgb(${r},${g},${bl})`;
+        }
+
+        // ============================================================
+        // 5. REAL 4D TESSERACT (HYPERCUBE) MATH
+        // ============================================================
+        const TESS_VERTS = [];
+        for (let i = 0; i < 16; i++) {
+          TESS_VERTS.push([
+            i & 1 ? 1 : -1,
+            i & 2 ? 1 : -1,
+            i & 4 ? 1 : -1,
+            i & 8 ? 1 : -1,
+          ]);
+        }
+        const TESS_EDGES = [];
+        for (let i = 0; i < 16; i++) {
+          for (let j = i + 1; j < 16; j++) {
+            const diff = i ^ j;
+            if (diff && (diff & (diff - 1)) === 0) {
+              TESS_EDGES.push([i, j]);
+            }
+          }
+        }
+
+        function projectTesseract(cx, cy, size, aXW, aYW, aZW, aXY, wShift = 0) {
+          const cXW = Math.cos(aXW), sXW = Math.sin(aXW);
+          const cYW = Math.cos(aYW), sYW = Math.sin(aYW);
+          const cZW = Math.cos(aZW), sZW = Math.sin(aZW);
+          const cXY = Math.cos(aXY), sXY = Math.sin(aXY);
+
+          const out = new Array(16);
+          for (let i = 0; i < 16; i++) {
+            let [x, y, z, w] = TESS_VERTS[i];
+            // XW rotation
+            let nx = x * cXW - w * sXW;
+            let nw = x * sXW + w * cXW;
+            x = nx; w = nw;
+            // YW rotation
+            let ny = y * cYW - w * sYW;
+            nw = y * sYW + w * cYW;
+            y = ny; w = nw;
+            // ZW rotation
+            let nz = z * cZW - w * sZW;
+            nw = z * sZW + w * cZW;
+            z = nz; w = nw;
+            // XY rotation
+            nx = x * cXY - y * sXY;
+            ny = x * sXY + y * cXY;
+            x = nx; y = ny;
+
+            w += wShift;
+            // 4D -> 3D perspective
+            const d4 = 2.75 / Math.max(0.7, 3.35 - w);
+            const x3 = x * d4;
+            const y3 = y * d4;
+            const z3 = z * d4;
+
+            // 3D -> 2D perspective
+            const d3 = 2.8 / Math.max(0.8, 3.6 - z3);
+            out[i] = {
+              x: cx + x3 * d3 * size,
+              y: cy + y3 * d3 * size,
+              depth: w * 0.5 + z3 * 0.5,
+            };
+          }
+          return out;
+        }
+
+        function drawTesseract(ctx, cx, cy, size, time, colorA, colorB, pulse) {
+          const s = size * (1 + pulse * 0.14);
+          const ptsMain = projectTesseract(cx, cy, s, time * 0.62, time * 0.41, time * 0.29, time * 0.18, 0);
+          const ptsGhost = projectTesseract(cx, cy, s, time * 0.62, time * 0.41, time * 0.29, time * 0.18, 0.22);
+
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+
+          // Chromatic 4D ghost offset
+          ctx.lineWidth = 1.1;
+          ctx.strokeStyle = colorB;
+          ctx.globalAlpha = 0.22;
+          ctx.beginPath();
+          for (let e = 0; e < TESS_EDGES.length; e++) {
+            const a = ptsGhost[TESS_EDGES[e][0]];
+            const b = ptsGhost[TESS_EDGES[e][1]];
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+          }
+          ctx.stroke();
+
+          // Primary glowing 4D hypercube edges
+          for (let e = 0; e < TESS_EDGES.length; e++) {
+            const i0 = TESS_EDGES[e][0];
+            const i1 = TESS_EDGES[e][1];
+            const a = ptsMain[i0];
+            const b = ptsMain[i1];
+            const isWEdge = (i0 ^ i1) === 8;
+            const depthAlpha = Math.max(0.14, Math.min(0.68, 0.34 + (a.depth + b.depth) * 0.18));
+            ctx.globalAlpha = depthAlpha;
+            ctx.lineWidth = isWEdge ? 1.8 : 1.35;
+            ctx.strokeStyle = isWEdge ? colorB : colorA;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+
+          // Vertex nodes
+          for (let i = 0; i < 16; i++) {
+            const p = ptsMain[i];
+            ctx.globalAlpha = Math.max(0.25, Math.min(0.9, 0.5 + p.depth * 0.25));
+            ctx.fillStyle = i & 8 ? colorB : '#ffffff';
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 2.1 + Math.max(0, p.depth) * 1.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        // ============================================================
+        // 6. PROCEDURAL DRAGON RENDERER (8 RADICALLY DIFFERENT MODELS)
+        // ============================================================
+        function drawDragonModel(ctx, skinId, opts) {
+          const {
+            x,
+            y,
+            scale = 1,
+            time = 0,
+            vy = 0,
+            onGround = true,
+            wingPhase = 0,
+            isGhost = false,
+            ghostColor = '#22d3ee',
+            squashX = 1,
+            squashY = 1,
+          } = opts;
+
+          ctx.save();
+          ctx.translate(x, y);
+          const tilt = onGround ? Math.sin(time * 10) * 0.03 : Math.max(-0.34, Math.min(0.32, vy * 0.00042));
+          ctx.rotate(tilt);
+          ctx.scale(scale * squashX, scale * squashY);
+
+          if (isGhost) {
+            ctx.globalAlpha = opts.alpha ?? 0.32;
+            ctx.globalCompositeOperation = 'lighter';
+          }
+
+          switch (skinId) {
+            case 'cyber':
+              drawCyberWyvern(ctx, time, wingPhase, isGhost, ghostColor);
+              break;
+            case 'bone':
+              drawBoneLeviathan(ctx, time, wingPhase, isGhost, ghostColor);
+              break;
+            case 'origami':
+              drawOrigamiSeraph(ctx, time, wingPhase, isGhost, ghostColor);
+              break;
+            case 'lung':
+              drawEasternLung(ctx, time, wingPhase, isGhost, ghostColor);
+              break;
+            case 'kraken':
+              drawQuantumKraken(ctx, time, wingPhase, isGhost, ghostColor);
+              break;
+            case 'magma':
+              drawMagmaGolem(ctx, time, wingPhase, isGhost, ghostColor);
+              break;
+            case 'omega':
+              drawOmegaSingularity(ctx, time, wingPhase, isGhost, ghostColor);
+              break;
+            case 'astral':
+            default:
+              drawAstralDragon(ctx, time, wingPhase, isGhost, ghostColor);
+              break;
+          }
+
+          ctx.restore();
+        }
+
+        // --- ARCHETYPE 1: ASTRAL WYVERN (Classic Scaled Dragon) ---
+        function drawAstralDragon(ctx, t, wp, ghost, gCol) {
+          const bodyCol = ghost ? gCol : '#1b3b6f';
+          const bellyCol = ghost ? gCol : '#38bdf8';
+          const wingMem = ghost ? gCol : 'rgba(244, 63, 142, 0.72)';
+          const trimCol = ghost ? gCol : '#a5f3fc';
+          const eyeCol = ghost ? gCol : '#fde047';
+
+          const flap = Math.sin(wp) * 20;
+
+          // Back wing
+          ctx.save();
+          ctx.translate(-4, -10);
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(-22, -26 + flap * 0.7);
+          ctx.lineTo(-42, -16 + flap);
+          ctx.lineTo(-30, -2 + flap * 0.5);
+          ctx.lineTo(-16, 4);
+          ctx.closePath();
+          ctx.fillStyle = ghost ? gCol : 'rgba(136, 19, 85, 0.65)';
+          ctx.fill();
+          ctx.restore();
+
+          // Segmented Tail with diamond scales & spade tip
+          const pts = [];
+          for (let i = 0; i <= 7; i++) {
+            const tx = -18 - i * 6.5;
+            const ty = 4 + Math.sin(t * 9 - i * 0.65) * (2.5 + i * 0.8);
+            pts.push([tx, ty]);
+          }
+          for (let i = 7; i >= 1; i--) {
+            const r = 7.5 - i * 0.75;
+            ctx.fillStyle = i % 2 === 0 ? bodyCol : (ghost ? gCol : '#1e4e8c');
+            ctx.beginPath();
+            ctx.arc(pts[i][0], pts[i][1], r, 0, Math.PI * 2);
+            ctx.fill();
+            // Dorsal tail spike
+            ctx.fillStyle = trimCol;
+            ctx.beginPath();
+            ctx.moveTo(pts[i][0] - 2, pts[i][1] - r);
+            ctx.lineTo(pts[i][0] + 1, pts[i][1] - r - 4.5);
+            ctx.lineTo(pts[i][0] + 4, pts[i][1] - r);
+            ctx.fill();
+          }
+          // Tail spade
+          const tip = pts[7];
+          ctx.fillStyle = wingMem;
+          ctx.beginPath();
+          ctx.moveTo(tip[0] + 2, tip[1]);
+          ctx.lineTo(tip[0] - 11, tip[1] - 7);
+          ctx.lineTo(tip[0] - 16, tip[1]);
+          ctx.lineTo(tip[0] - 11, tip[1] + 7);
+          ctx.closePath();
+          ctx.fill();
+
+          // Torso
+          ctx.fillStyle = bodyCol;
+          ctx.beginPath();
+          ctx.ellipse(-2, 2, 22, 13, -0.15, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = trimCol;
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+
+          // Belly ribs
+          ctx.fillStyle = bellyCol;
+          for (let i = -2; i <= 2; i++) {
+            ctx.beginPath();
+            ctx.ellipse(i * 6.5, 9 - Math.abs(i) * 0.8, 4.2, 2.2, -0.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Scale texture diamonds along flank
+          if (!ghost) {
+            ctx.strokeStyle = 'rgba(165, 243, 252, 0.45)';
+            ctx.lineWidth = 1;
+            for (let sx = -14; sx <= 10; sx += 7) {
+              for (let sy = -4; sy <= 3; sy += 5) {
+                ctx.beginPath();
+                ctx.moveTo(sx, sy - 2.5);
+                ctx.lineTo(sx + 3, sy);
+                ctx.lineTo(sx, sy + 2.5);
+                ctx.lineTo(sx - 3, sy);
+                ctx.closePath();
+                ctx.stroke();
+              }
+            }
+          }
+
+          // Legs (running pose)
+          const legSwing = Math.sin(t * 14) * 7;
+          ctx.strokeStyle = bodyCol;
+          ctx.lineWidth = 5;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(-8, 12);
+          ctx.lineTo(-10 + legSwing, 23);
+          ctx.lineTo(-4 + legSwing, 25);
+          ctx.moveTo(8, 12);
+          ctx.lineTo(9 - legSwing, 23);
+          ctx.lineTo(15 - legSwing, 25);
+          ctx.stroke();
+
+          // Neck & Head
+          ctx.fillStyle = bodyCol;
+          ctx.beginPath();
+          ctx.moveTo(12, -3);
+          ctx.quadraticCurveTo(22, -14, 28, -15);
+          ctx.lineTo(31, -6);
+          ctx.quadraticCurveTo(20, 4, 14, 8);
+          ctx.closePath();
+          ctx.fill();
+
+          // Snout & Jaw
+          ctx.beginPath();
+          ctx.moveTo(22, -17);
+          ctx.lineTo(44, -14);
+          ctx.lineTo(47, -9);
+          ctx.lineTo(32, -6);
+          ctx.lineTo(42, -3);
+          ctx.lineTo(24, -4);
+          ctx.closePath();
+          ctx.fill();
+          ctx.strokeStyle = trimCol;
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+
+          // Curved Horns
+          ctx.strokeStyle = trimCol;
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(25, -16);
+          ctx.quadraticCurveTo(17, -28, 8, -28);
+          ctx.moveTo(29, -15);
+          ctx.quadraticCurveTo(24, -24, 17, -25);
+          ctx.stroke();
+
+          // Eye
+          ctx.fillStyle = eyeCol;
+          ctx.beginPath();
+          ctx.ellipse(33, -12, 3.2, 1.8, -0.2, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Foreground Wing (articulated bat membrane + glowing bone ribs)
+          ctx.save();
+          ctx.translate(-2, -6);
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(-10, -28 + flap);
+          ctx.lineTo(-34, -22 + flap * 1.15);
+          ctx.lineTo(-28, -9 + flap * 0.7);
+          ctx.lineTo(-19, -4 + flap * 0.45);
+          ctx.lineTo(-10, 4);
+          ctx.closePath();
+          ctx.fillStyle = wingMem;
+          ctx.fill();
+          ctx.strokeStyle = trimCol;
+          ctx.lineWidth = 1.8;
+          ctx.stroke();
+          // Wing finger spars
+          ctx.beginPath();
+          ctx.moveTo(-10, -28 + flap);
+          ctx.lineTo(-28, -9 + flap * 0.7);
+          ctx.moveTo(-10, -28 + flap);
+          ctx.lineTo(-19, -4 + flap * 0.45);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // --- ARCHETYPE 2: CYBER-WYVERN MK-IV (Mecha + Jet Turbines + Plasma Blade Tail) ---
+        function drawCyberWyvern(ctx, t, wp, ghost, gCol) {
+          const hull = ghost ? gCol : '#1e293b';
+          const plate = ghost ? gCol : '#334155';
+          const neon = ghost ? gCol : '#38bdf8';
+          const plasma = ghost ? gCol : '#fb923c';
+          const thrust = 12 + Math.sin(t * 28) * 5 + Math.cos(wp) * 3;
+
+          // Articulated Segmented Plasma-Blade Tail
+          for (let i = 1; i <= 5; i++) {
+            const tx = -20 - i * 8;
+            const ty = 2 + Math.sin(t * 10 - i * 0.7) * (1.8 + i * 0.7);
+            ctx.fillStyle = i % 2 === 0 ? hull : plate;
+            ctx.beginPath();
+            ctx.moveTo(tx - 5, ty - 4 + i * 0.4);
+            ctx.lineTo(tx + 5, ty - 3 + i * 0.4);
+            ctx.lineTo(tx + 5, ty + 3 - i * 0.4);
+            ctx.lineTo(tx - 5, ty + 4 - i * 0.4);
+            ctx.closePath();
+            ctx.fill();
+            ctx.strokeStyle = neon;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+          // Tail laser scythe tip
+          const endY = 2 + Math.sin(t * 10 - 3.5) * 5.5;
+          ctx.fillStyle = plasma;
+          ctx.beginPath();
+          ctx.moveTo(-60, endY);
+          ctx.lineTo(-76, endY - 8);
+          ctx.lineTo(-68, endY + 2);
+          ctx.lineTo(-75, endY + 7);
+          ctx.closePath();
+          ctx.fill();
+
+          // Angular Mecha Chassis
+          ctx.fillStyle = hull;
+          ctx.beginPath();
+          ctx.moveTo(-22, -4);
+          ctx.lineTo(14, -10);
+          ctx.lineTo(22, 2);
+          ctx.lineTo(8, 13);
+          ctx.lineTo(-18, 11);
+          ctx.closePath();
+          ctx.fill();
+          ctx.strokeStyle = neon;
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+
+          // Armor core vent
+          ctx.fillStyle = plasma;
+          ctx.fillRect(-6, -1, 14, 4);
+
+          // Mechanical digitigrade legs
+          const stride = Math.sin(t * 14) * 6;
+          ctx.strokeStyle = plate;
+          ctx.lineWidth = 4.5;
+          ctx.beginPath();
+          ctx.moveTo(-7, 10);
+          ctx.lineTo(-13 + stride * 0.5, 18);
+          ctx.lineTo(-6 + stride, 24);
+          ctx.moveTo(8, 10);
+          ctx.lineTo(3 - stride * 0.5, 18);
+          ctx.lineTo(11 - stride, 24);
+          ctx.stroke();
+
+          // Angular Cyber Helmet + Visor
+          ctx.fillStyle = plate;
+          ctx.beginPath();
+          ctx.moveTo(15, -7);
+          ctx.lineTo(25, -19);
+          ctx.lineTo(48, -14);
+          ctx.lineTo(43, -4);
+          ctx.lineTo(21, -2);
+          ctx.closePath();
+          ctx.fill();
+          ctx.strokeStyle = neon;
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+
+          // Antenna fin
+          ctx.strokeStyle = neon;
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.moveTo(26, -18);
+          ctx.lineTo(12, -29);
+          ctx.moveTo(31, -17);
+          ctx.lineTo(22, -26);
+          ctx.stroke();
+
+          // Glowing scanner visor
+          ctx.fillStyle = neon;
+          ctx.beginPath();
+          ctx.moveTo(30, -14);
+          ctx.lineTo(44, -12);
+          ctx.lineTo(41, -9);
+          ctx.lineTo(29, -11);
+          ctx.closePath();
+          ctx.fill();
+
+          // Vectored Jet Wing-Pods (NO biological wings!)
+          ctx.save();
+          ctx.translate(-3, -10);
+          ctx.rotate(-0.22 + Math.sin(wp) * 0.18);
+          // Swept aero-fin
+          ctx.fillStyle = plate;
+          ctx.beginPath();
+          ctx.moveTo(8, 0);
+          ctx.lineTo(-16, -24);
+          ctx.lineTo(-28, -20);
+          ctx.lineTo(-12, 4);
+          ctx.closePath();
+          ctx.fill();
+          ctx.strokeStyle = neon;
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+          // Twin turbine thruster barrel
+          ctx.fillStyle = hull;
+          ctx.fillRect(-20, -10, 22, 9);
+          ctx.strokeRect(-20, -10, 22, 9);
+          // Plasma exhaust cone
+          ctx.fillStyle = plasma;
+          ctx.beginPath();
+          ctx.moveTo(-20, -9);
+          ctx.lineTo(-20 - thrust * 1.4, -5.5);
+          ctx.lineTo(-20, -2);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // --- ARCHETYPE 3: BONE LEVIATHAN (Skeletal Necro Dragon) ---
+        function drawBoneLeviathan(ctx, t, wp, ghost, gCol) {
+          const bone = ghost ? gCol : '#e7e5e4';
+          const boneDark = ghost ? gCol : '#a8a29e';
+          const soul = ghost ? gCol : '#34d399';
+          const flap = Math.sin(wp) * 19;
+
+          // Articulated Spine Vertebrae Tail
+          for (let i = 0; i < 8; i++) {
+            const tx = -18 - i * 6.8;
+            const ty = 2 + Math.sin(t * 8.5 - i * 0.6) * (2.2 + i * 0.7);
+            const sz = 4.6 - i * 0.35;
+            ctx.fillStyle = i % 2 === 0 ? bone : boneDark;
+            ctx.beginPath();
+            ctx.roundRect(tx - sz, ty - sz * 0.6, sz * 2, sz * 1.2, 2);
+            ctx.fill();
+            // Spine dorsal thorn
+            ctx.fillStyle = soul;
+            ctx.beginPath();
+            ctx.moveTo(tx - 1, ty - sz * 0.6);
+            ctx.lineTo(tx, ty - sz * 0.6 - 5);
+            ctx.lineTo(tx + 2, ty - sz * 0.6);
+            ctx.fill();
+          }
+
+          // Open Ribcage with glowing Soul Core!
+          // Spine arc
+          ctx.strokeStyle = bone;
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(-18, 0);
+          ctx.quadraticCurveTo(0, -10, 18, -5);
+          ctx.stroke();
+
+          // Beating Soul Heart inside ribcage
+          const pulse = 6.5 + Math.sin(t * 10) * 1.4;
+          ctx.fillStyle = soul;
+          ctx.beginPath();
+          ctx.arc(0, 2, pulse, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Curved Ribs wrapping over the soul heart
+          ctx.strokeStyle = bone;
+          ctx.lineWidth = 2.6;
+          for (let r = -12; r <= 12; r += 6) {
+            ctx.beginPath();
+            ctx.moveTo(r, -6);
+            ctx.quadraticCurveTo(r + 4, 8, r - 2, 13);
+            ctx.stroke();
+          }
+
+          // Bone legs
+          const stride = Math.sin(t * 13) * 6;
+          ctx.strokeStyle = boneDark;
+          ctx.lineWidth = 3.2;
+          ctx.beginPath();
+          ctx.moveTo(-8, 8);
+          ctx.lineTo(-10 + stride, 23);
+          ctx.lineTo(-3 + stride, 25);
+          ctx.moveTo(9, 8);
+          ctx.lineTo(10 - stride, 23);
+          ctx.lineTo(17 - stride, 25);
+          ctx.stroke();
+
+          // Neck vertebrae & Horned Dragon Skull
+          ctx.strokeStyle = bone;
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(15, -5);
+          ctx.lineTo(25, -13);
+          ctx.stroke();
+
+          // Skull cranium + jagged jaw
+          ctx.fillStyle = bone;
+          ctx.beginPath();
+          ctx.moveTo(22, -17);
+          ctx.lineTo(44, -13);
+          ctx.lineTo(42, -8);
+          ctx.lineTo(26, -7);
+          ctx.lineTo(39, -3);
+          ctx.lineTo(24, -4);
+          ctx.closePath();
+          ctx.fill();
+          // Hollow dark eye socket + soul flame
+          ctx.fillStyle = ghost ? gCol : '#0f172a';
+          ctx.beginPath();
+          ctx.arc(32, -12, 3.2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = soul;
+          ctx.beginPath();
+          ctx.arc(32.8, -12, 1.7, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Curved Bone Horns
+          ctx.strokeStyle = boneDark;
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(24, -17);
+          ctx.quadraticCurveTo(15, -28, 7, -26);
+          ctx.stroke();
+
+          // Skeletal Wing Frame + Tattered Spectral Fire Membrane
+          ctx.save();
+          ctx.translate(-3, -6);
+          ctx.fillStyle = ghost ? gCol : 'rgba(52, 211, 153, 0.34)';
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(-12, -28 + flap);
+          ctx.lineTo(-35, -20 + flap * 1.1);
+          ctx.lineTo(-27, -12 + flap * 0.7);
+          ctx.lineTo(-31, -4 + flap * 0.55);
+          ctx.lineTo(-18, -3 + flap * 0.4);
+          ctx.lineTo(-14, 6);
+          ctx.closePath();
+          ctx.fill();
+
+          // Wing bone claws
+          ctx.strokeStyle = bone;
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(-12, -28 + flap);
+          ctx.lineTo(-35, -20 + flap * 1.1);
+          ctx.moveTo(-12, -28 + flap);
+          ctx.lineTo(-31, -4 + flap * 0.55);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // --- ARCHETYPE 4: ORIGAMI SERAPH (Faceted Crystal & Rotating Wing-Halos) ---
+        function drawOrigamiSeraph(ctx, t, wp, ghost, gCol) {
+          const light = ghost ? gCol : '#fdf2f8';
+          const mid = ghost ? gCol : '#f472b6';
+          const dark = ghost ? gCol : '#9d174d';
+          const gold = ghost ? gCol : '#fde047';
+
+          // Floating Octahedron Tail Shards (detached geometric crystals!)
+          for (let i = 1; i <= 5; i++) {
+            const sx = -22 - i * 9.5;
+            const sy = Math.sin(t * 7 - i * 0.9) * (4 + i * 0.9);
+            const sz = 7.5 - i * 1.0;
+            ctx.save();
+            ctx.translate(sx, sy);
+            ctx.rotate(t * 3 + i);
+            ctx.fillStyle = i % 2 === 0 ? mid : light;
+            ctx.beginPath();
+            ctx.moveTo(0, -sz);
+            ctx.lineTo(sz * 0.8, 0);
+            ctx.lineTo(0, sz);
+            ctx.lineTo(-sz * 0.8, 0);
+            ctx.closePath();
+            ctx.fill();
+            ctx.strokeStyle = gold;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          // Sacred Rotating Wing-Halos (3 interlocking geometric rings/blades instead of wings!)
+          ctx.save();
+          ctx.translate(-4, -10);
+          const breath = Math.sin(wp) * 4;
+          for (let r = 0; r < 3; r++) {
+            ctx.save();
+            ctx.rotate(t * (r % 2 === 0 ? 1.8 : -2.2) + r * 1.1);
+            ctx.strokeStyle = r === 1 ? gold : mid;
+            ctx.lineWidth = 2;
+            const rad = 18 + r * 5 + breath * 0.4;
+            ctx.beginPath();
+            for (let k = 0; k < 4; k++) {
+              const a = (k * Math.PI) / 2;
+              const px = Math.cos(a) * rad;
+              const py = Math.sin(a) * rad;
+              if (k === 0) ctx.moveTo(px, py);
+              else ctx.lineTo(px, py);
+            }
+            ctx.closePath();
+            ctx.stroke();
+            ctx.restore();
+          }
+          ctx.restore();
+
+          // Faceted Paper-Craft Torso (multi-triangle shaded planes)
+          const poly = (pts, col) => {
+            ctx.fillStyle = col;
+            ctx.beginPath();
+            ctx.moveTo(pts[0][0], pts[0][1]);
+            for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+            ctx.closePath();
+            ctx.fill();
+            ctx.strokeStyle = gold;
+            ctx.lineWidth = 0.9;
+            ctx.stroke();
+          };
+
+          poly([[-22, 0], [0, -13], [16, -4]], light);
+          poly([[-22, 0], [16, -4], [4, 14]], mid);
+          poly([[-22, 0], [4, 14], [-14, 10]], dark);
+          poly([[16, -4], [28, -16], [14, 6]], light);
+          // Origami Beak Head & Crest
+          poly([[22, -14], [48, -11], [28, -4]], light);
+          poly([[22, -14], [10, -30], [32, -17]], gold);
+          poly([[28, -4], [43, -6], [24, 3]], dark);
+
+          // Floating geometric prism wing-feathers
+          const wingLift = Math.sin(wp) * 14;
+          poly([[-2, -6], [-18, -32 + wingLift], [-28, -16 + wingLift]], light);
+          poly([[-2, -6], [-28, -16 + wingLift], [-14, -4 + wingLift * 0.5]], mid);
+
+          // Glowing geometric diamond eye
+          ctx.fillStyle = gold;
+          ctx.beginPath();
+          ctx.moveTo(33, -13);
+          ctx.lineTo(37, -11);
+          ctx.lineTo(33, -9);
+          ctx.lineTo(29, -11);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        // --- ARCHETYPE 5: EASTERN LUNG EMPEROR (Wingless Serpentine Dragon + Pearl + Celestial Rings) ---
+        function drawEasternLung(ctx, t, wp, ghost, gCol) {
+          const bodyCol = ghost ? gCol : '#eab308';
+          const scaleGold = ghost ? gCol : '#fde047';
+          const maneRed = ghost ? gCol : '#ef4444';
+          const jade = ghost ? gCol : '#10b981';
+
+          // Orbiting Golden Celestial Rings (replaces wings!)
+          ctx.save();
+          ctx.translate(-2, -2);
+          ctx.rotate(t * 1.4);
+          ctx.strokeStyle = scaleGold;
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, 26, 9, 0.4, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.ellipse(0, 0, 22, 8, -0.5, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+
+          // Undulating S-Wave Serpentine Body (12 linked segments)
+          const segs = 12;
+          const coords = [];
+          for (let i = 0; i < segs; i++) {
+            const sx = 18 - i * 6.5;
+            const sy = Math.sin(t * 8.5 + i * 0.55) * (4.5 + Math.sin(wp) * 1.2);
+            coords.push([sx, sy]);
+          }
+
+          // Flowing silk ribbon trail from neck
+          ctx.strokeStyle = maneRed;
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.moveTo(18, coords[0][1] - 6);
+          for (let i = 1; i < 8; i++) {
+            ctx.lineTo(18 - i * 8, coords[0][1] - 10 + Math.sin(t * 11 + i * 0.8) * 6);
+          }
+          ctx.stroke();
+
+          // Draw segments back-to-front
+          for (let i = segs - 1; i >= 0; i--) {
+            const [sx, sy] = coords[i];
+            const rad = i < 2 ? 10 : Math.max(3, 10.5 - i * 0.7);
+            // Red dorsal flame tufts
+            ctx.fillStyle = maneRed;
+            ctx.beginPath();
+            ctx.moveTo(sx - 2, sy - rad);
+            ctx.lineTo(sx - 6, sy - rad - 5.5);
+            ctx.lineTo(sx + 3, sy - rad);
+            ctx.fill();
+
+            ctx.fillStyle = i % 2 === 0 ? bodyCol : scaleGold;
+            ctx.beginPath();
+            ctx.arc(sx, sy, rad, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = jade;
+            ctx.lineWidth = 1.1;
+            ctx.stroke();
+          }
+
+          // Lion-Dragon Head at front segment
+          const hx = coords[0][0] + 4;
+          const hy = coords[0][1] - 4;
+          // Mane around head
+          ctx.fillStyle = maneRed;
+          ctx.beginPath();
+          ctx.arc(hx, hy, 12, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Golden Snout
+          ctx.fillStyle = scaleGold;
+          ctx.beginPath();
+          ctx.moveTo(hx, hy - 8);
+          ctx.lineTo(hx + 22, hy - 5);
+          ctx.lineTo(hx + 24, hy + 2);
+          ctx.lineTo(hx + 4, hy + 6);
+          ctx.closePath();
+          ctx.fill();
+
+          // Branching Stag Antlers
+          ctx.strokeStyle = ghost ? gCol : '#fef08a';
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.moveTo(hx + 2, hy - 8);
+          ctx.lineTo(hx - 8, hy - 23);
+          ctx.moveTo(hx - 3, hy - 16);
+          ctx.lineTo(hx + 4, hy - 22);
+          ctx.stroke();
+
+          // Flowing Whiskers
+          ctx.strokeStyle = scaleGold;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(hx + 18, hy - 2);
+          ctx.quadraticCurveTo(hx + 27, hy - 10 + Math.sin(t * 9) * 3, hx + 33, hy - 3);
+          ctx.stroke();
+
+          // Jade Eye
+          ctx.fillStyle = jade;
+          ctx.beginPath();
+          ctx.arc(hx + 11, hy - 4, 2.4, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Floating 4D Dragon Pearl in front!
+          const px = hx + 34;
+          const py = hy - 10 + Math.sin(t * 6) * 3;
+          ctx.fillStyle = jade;
+          ctx.beginPath();
+          ctx.arc(px, py, 5.2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 1.3;
+          ctx.stroke();
+        }
+
+        // --- ARCHETYPE 6: QUANTUM KRAKEN-DRAKE (Bioluminescent Tentacle-Wings + 3 Eyes) ---
+        function drawQuantumKraken(ctx, t, wp, ghost, gCol) {
+          const abyss = ghost ? gCol : '#1e1b4b';
+          const bio = ghost ? gCol : '#2dd4bf';
+          const glow = ghost ? gCol : '#a855f7';
+
+          // Triple Tentacle Whip Tail with glowing suction nodes
+          for (let branch = -1; branch <= 1; branch++) {
+            ctx.strokeStyle = branch === 0 ? bio : glow;
+            ctx.lineWidth = branch === 0 ? 4.5 : 2.5;
+            ctx.beginPath();
+            ctx.moveTo(-14, branch * 4);
+            for (let i = 1; i <= 6; i++) {
+              const tx = -14 - i * 8.5;
+              const ty = branch * (4 + i * 1.4) + Math.sin(t * 9 - i * 0.7 + branch) * 5;
+              ctx.lineTo(tx, ty);
+              if (i % 2 === 0) {
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(tx - 1.5, ty + 2, 3, 3);
+              }
+            }
+            ctx.stroke();
+          }
+
+          // Pulsing Bioluminescent Mantle Body
+          const breath = 1 + Math.sin(t * 7) * 0.06;
+          ctx.fillStyle = abyss;
+          ctx.beginPath();
+          ctx.ellipse(0, 2, 23 * breath, 13 / breath, -0.1, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = bio;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          // Jellyfish Bell Crest on Head
+          ctx.fillStyle = ghost ? gCol : 'rgba(168, 85, 247, 0.55)';
+          ctx.beginPath();
+          ctx.arc(25, -13, 14, Math.PI, 0);
+          ctx.lineTo(39, -5);
+          ctx.quadraticCurveTo(25, -2, 11, -7);
+          ctx.closePath();
+          ctx.fill();
+          ctx.strokeStyle = bio;
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+
+          // Dragon Head Snout
+          ctx.fillStyle = abyss;
+          ctx.beginPath();
+          ctx.moveTo(16, -7);
+          ctx.lineTo(44, -10);
+          ctx.lineTo(40, 0);
+          ctx.lineTo(18, 4);
+          ctx.closePath();
+          ctx.fill();
+          ctx.strokeStyle = bio;
+          ctx.stroke();
+
+          // 3 Glowing Compound Eyes
+          ctx.fillStyle = bio;
+          for (const [ex, ey, er] of [[27, -10, 2.2], [33, -7, 2.4], [29, -4, 1.8]]) {
+            ctx.beginPath();
+            ctx.arc(ex, ey, er, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Undulating Manta-Tentacle Ribbon Wings!
+          const wave = Math.sin(wp) * 16;
+          ctx.fillStyle = ghost ? gCol : 'rgba(45, 212, 191, 0.52)';
+          ctx.beginPath();
+          ctx.moveTo(4, -5);
+          ctx.bezierCurveTo(-4, -30 + wave, -24, -34 + wave, -36, -18 + wave * 0.7);
+          ctx.bezierCurveTo(-24, -10 + wave * 0.4, -12, 2, 4, 2);
+          ctx.closePath();
+          ctx.fill();
+          ctx.strokeStyle = bio;
+          ctx.lineWidth = 1.8;
+          ctx.stroke();
+        }
+
+        // --- ARCHETYPE 7: MAGMA GOLEM TITAN (Basalt Armor Slabs + Lava Seams + Mace Tail) ---
+        function drawMagmaGolem(ctx, t, wp, ghost, gCol) {
+          const rock = ghost ? gCol : '#292524';
+          const rockHi = ghost ? gCol : '#44403c';
+          const lava = ghost ? gCol : '#f97316';
+          const core = ghost ? gCol : '#fde047';
+          const hover = Math.sin(wp) * 8;
+
+          // Molten Lava Core Glow under plates
+          ctx.fillStyle = lava;
+          ctx.beginPath();
+          ctx.ellipse(0, 2, 21, 13, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Heavy Chain & Molten Mace Tail
+          let lastX = -18, lastY = 4;
+          for (let i = 1; i <= 4; i++) {
+            const tx = -18 - i * 8.5;
+            const ty = 4 + Math.sin(t * 7 - i * 0.7) * (2 + i);
+            ctx.strokeStyle = lava;
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(lastX, lastY);
+            ctx.lineTo(tx, ty);
+            ctx.stroke();
+            lastX = tx; lastY = ty;
+          }
+          // Spiked Volcanic Mace Head
+          ctx.fillStyle = rock;
+          ctx.beginPath();
+          ctx.arc(lastX - 6, lastY, 8.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = core;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          // Jagged Floating Basalt Armor Plates on Torso
+          const slab = (x, y, w, h, rot) => {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(rot);
+            ctx.fillStyle = rock;
+            ctx.strokeStyle = rockHi;
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(-w * 0.5, -h * 0.4);
+            ctx.lineTo(w * 0.35, -h * 0.55);
+            ctx.lineTo(w * 0.55, h * 0.35);
+            ctx.lineTo(-w * 0.4, h * 0.5);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+          };
+
+          slab(-9, -1, 18, 17, -0.2);
+          slab(8, 2, 19, 18, 0.15);
+
+          // Heavy stomping legs
+          const step = Math.sin(t * 12) * 5;
+          ctx.fillStyle = rock;
+          ctx.fillRect(-13 + step, 13, 8, 13);
+          ctx.fillRect(6 - step, 13, 8, 13);
+
+          // Massive Anvil-Jaw Head + Obsidian Horns
+          ctx.fillStyle = rock;
+          ctx.beginPath();
+          ctx.moveTo(16, -12);
+          ctx.lineTo(44, -15);
+          ctx.lineTo(46, 2);
+          ctx.lineTo(22, 6);
+          ctx.closePath();
+          ctx.fill();
+          ctx.strokeStyle = lava;
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+          // Bull Horns
+          ctx.fillStyle = rockHi;
+          ctx.beginPath();
+          ctx.moveTo(24, -14);
+          ctx.lineTo(14, -30);
+          ctx.lineTo(31, -15);
+          ctx.closePath();
+          ctx.fill();
+          // Glowing lava eye
+          ctx.fillStyle = core;
+          ctx.fillRect(32, -10, 7, 4);
+
+          // Floating Tectonic Stone-Shield Wings (held by lava chains!)
+          ctx.strokeStyle = lava;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(-2, -6);
+          ctx.lineTo(-16, -24 + hover);
+          ctx.stroke();
+          slab(-18, -24 + hover, 22, 14, -0.35);
+          slab(-30, -14 + hover * 0.7, 15, 11, -0.6);
+        }
+
+        // --- ARCHETYPE 8: OMEGA SINGULARITY (Black Hole Core + Accretion Disk + Tesseract Tail) ---
+        function drawOmegaSingularity(ctx, t, wp, ghost, gCol) {
+          const eventCol = ghost ? gCol : '#020617';
+          const cyan = ghost ? gCol : '#22d3ee';
+          const mag = ghost ? gCol : '#e879f9';
+          const white = ghost ? gCol : '#ffffff';
+
+          // Tail made of linked miniature rotating 4D square-frames!
+          for (let i = 1; i <= 5; i++) {
+            const tx = -22 - i * 10;
+            const ty = Math.sin(t * 8 - i * 0.8) * (4 + i * 1.1);
+            const sz = 9 - i * 1.1;
+            ctx.save();
+            ctx.translate(tx, ty);
+            ctx.rotate(t * 2.8 + i * 0.7);
+            ctx.strokeStyle = i % 2 === 0 ? cyan : mag;
+            ctx.lineWidth = 1.6;
+            ctx.strokeRect(-sz * 0.5, -sz * 0.5, sz, sz);
+            ctx.rotate(0.78);
+            ctx.strokeStyle = white;
+            ctx.lineWidth = 1;
+            ctx.strokeRect(-sz * 0.35, -sz * 0.35, sz * 0.7, sz * 0.7);
+            ctx.restore();
+          }
+
+          // Fractured Spacetime Orbit-Arcs for Wings
+          ctx.save();
+          ctx.translate(-2, -6);
+          const wingTilt = Math.sin(wp) * 0.25;
+          for (let k = 0; k < 2; k++) {
+            ctx.save();
+            ctx.rotate(-0.45 + wingTilt + k * 0.55);
+            ctx.strokeStyle = k === 0 ? mag : cyan;
+            ctx.lineWidth = 2.4;
+            ctx.beginPath();
+            ctx.arc(-6, -12, 22 - k * 5, Math.PI * 0.8, Math.PI * 2.05);
+            ctx.stroke();
+            ctx.restore();
+          }
+          ctx.restore();
+
+          // Gravitational Black Hole Torso + Tilted Accretion Disk!
+          ctx.save();
+          ctx.translate(0, 1);
+          // Back accretion halo
+          ctx.strokeStyle = mag;
+          ctx.lineWidth = 3.2;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, 26, 7.5, -0.25, Math.PI, Math.PI * 2);
+          ctx.stroke();
+
+          // Black Hole Sphere
+          ctx.fillStyle = eventCol;
+          ctx.beginPath();
+          ctx.arc(0, 0, 13.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = white;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          // Front bright accretion arc
+          ctx.strokeStyle = cyan;
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, 26, 7.5, -0.25, 0, Math.PI);
+          ctx.stroke();
+          ctx.restore();
+
+          // Shifting 4D Prism Head + Star Eye
+          ctx.save();
+          ctx.translate(29, -11);
+          ctx.fillStyle = eventCol;
+          ctx.strokeStyle = cyan;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(-10, -8);
+          ctx.lineTo(16, -2);
+          ctx.lineTo(11, 9);
+          ctx.lineTo(-9, 6);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          // Orbiting crown diamond
+          ctx.fillStyle = mag;
+          ctx.beginPath();
+          ctx.moveTo(-2, -18 + Math.sin(t * 7) * 2);
+          ctx.lineTo(4, -12 + Math.sin(t * 7) * 2);
+          ctx.lineTo(-2, -6 + Math.sin(t * 7) * 2);
+          ctx.lineTo(-8, -12 + Math.sin(t * 7) * 2);
+          ctx.closePath();
+          ctx.fill();
+
+          // Blinding star core eye
+          ctx.fillStyle = white;
+          ctx.beginPath();
+          ctx.arc(3, 0, 3, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // ============================================================
+        // 7. DOM REFERENCES & GAME STATE
+        // ============================================================
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+
+        const hudLayer = document.getElementById('hudLayer');
+        const hudScore = document.getElementById('hudScore');
+        const hudBest = document.getElementById('hudBest');
+        const hudDim = document.getElementById('hudDim');
+        const hudPerks = document.getElementById('hudPerks');
+        const hudCoins = document.getElementById('hudCoins');
+        const pipJump1 = document.getElementById('pipJump1');
+        const pipJump2 = document.getElementById('pipJump2');
+        const iconSoundOn = document.getElementById('iconSoundOn');
+        const iconSoundOff = document.getElementById('iconSoundOff');
+
+        const titleOverlay = document.getElementById('titleOverlay');
+        const pauseOverlay = document.getElementById('pauseOverlay');
+        const gameOverOverlay = document.getElementById('gameOverOverlay');
+        const shopOverlay = document.getElementById('shopOverlay');
+        const shopGrid = document.getElementById('shopGrid');
+
+        // Virtual viewport dimensions (640 tall, dynamic width for crisp mobile & desktop scaling)
+        const VH = 640;
+        let vw = 360;
+        let dpr = 1;
+        let groundY = VH * 0.78;
+
+        let mode = 'title'; // 'title' | 'playing' | 'paused' | 'gameover'
+        let returnToAfterShop = 'title';
+
+        // Dragon Physics
+        const player = {
+          x: 92,
+          y: 0,
+          vy: 0,
+          jumpsLeft: 2,
+          onGround: true,
+          coyoteTimer: 0,
+          jumpBuffer: 0,
+          wingPhase: 0,
+          squashX: 1,
+          squashY: 1,
+          invulnTimer: 0,
+          shieldReady: false,
+          shieldRecharge: 0,
+          trail: [],
+        };
+
+        // Run State
+        let score = 0;
+        let runCoins = 0;
+        let coinStreak = 0;
+        let baseSpeed = 350;
+        let speed = 350;
+        let worldTime = 0;
+        let gridScroll = 0;
+        let shakeMag = 0;
+        let hitstop = 0;
+        let warpPulse = 0;
+        let dimIndex = 0;
+        let prevDimIndex = 0;
+        let dimBlend = 1;
+
+        const obstacles = [];
+        const coins = [];
+        const particles = [];
+        const rings = [];
+        const pillars = []; // Parallax background monoliths
+        let nextObstacleDist = 260;
+        let nextCoinDist = 140;
+
+        for (let i = 0; i < 12; i++) {
+          pillars.push({
+            x: i * 140,
+            w: 22 + (i % 3) * 14,
+            h: 80 + ((i * 53) % 150),
+            depth: 0.25 + (i % 4) * 0.15,
+          });
+        }
+
+        function resizeCanvas() {
+          const w = window.innerWidth;
+          const h = window.innerHeight;
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.floor(w * dpr);
+          canvas.height = Math.floor(h * dpr);
+          vw = (w / Math.max(1, h)) * VH;
+          groundY = vw < 480 ? VH * 0.77 : VH * 0.8;
+          player.x = vw < 480 ? Math.max(76, vw * 0.21) : Math.min(180, vw * 0.2);
+          if (player.onGround) player.y = groundY - 26;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function resetRun() {
+          const skin = getSkin(save.selected);
+          score = 0;
+          runCoins = 0;
+          coinStreak = 0;
+          baseSpeed = 355;
+          speed = 355;
+          dimIndex = 0;
+          prevDimIndex = 0;
+          dimBlend = 1;
+          warpPulse = 0;
+          shakeMag = 0;
+          hitstop = 0;
+
+          player.y = groundY - 26;
+          player.vy = 0;
+          player.jumpsLeft = 2;
+          player.onGround = true;
+          player.coyoteTimer = 0;
+          player.jumpBuffer = 0;
+          player.squashX = 1;
+          player.squashY = 1;
+          player.invulnTimer = 0;
+          player.shieldReady = skin.perks.shield;
+          player.shieldRecharge = 0;
+          player.trail.length = 0;
+
+          obstacles.length = 0;
+          coins.length = 0;
+          particles.length = 0;
+          rings.length = 0;
+          nextObstacleDist = 320;
+          nextCoinDist = 170;
+
+          updateHud();
+        }
+
+        // ============================================================
+        // 8. INPUT HANDLING (MOBILE TAP + SWIPE + KEYBOARD)
+        // ============================================================
+        function triggerJump() {
+          sfx.unlock();
+          if (mode !== 'playing') return;
+          player.jumpBuffer = 0.13;
+          tryExecuteJump();
+        }
+
+        function tryExecuteJump() {
+          if (player.jumpBuffer <= 0) return;
+
+          if (player.onGround || player.coyoteTimer > 0) {
+            player.vy = -760;
+            player.onGround = false;
+            player.coyoteTimer = 0;
+            player.jumpsLeft = 1;
+            player.jumpBuffer = 0;
+            player.squashX = 0.82;
+            player.squashY = 1.24;
+            sfx.jump();
+            spawnBurst(player.x, groundY - 4, 10, '#22d3ee', -60);
+            rings.push({ x: player.x, y: groundY - 4, r: 8, maxR: 48, alpha: 0.75, color: '#22d3ee' });
+          } else if (player.jumpsLeft > 0) {
+            player.vy = -690;
+            player.jumpsLeft = 0;
+            player.jumpBuffer = 0;
+            player.squashX = 0.8;
+            player.squashY = 1.26;
+            player.wingPhase += 1.6;
+            sfx.doubleJump();
+            spawnBurst(player.x, player.y + 12, 14, '#f43f8e', -20);
+            rings.push({ x: player.x, y: player.y + 14, r: 10, maxR: 68, alpha: 0.9, color: '#f43f8e' });
+          }
+        }
+
+        function triggerDive() {
+          sfx.unlock();
+          if (mode !== 'playing' || player.onGround) return;
+          if (player.vy < 620) {
+            player.vy = 860;
+            player.squashX = 0.85;
+            player.squashY = 1.2;
+            sfx.dive();
+          }
+        }
+
+        let touchStartY = 0;
+        let touchMoved = false;
+
+        canvas.addEventListener(
+          'touchstart',
+          (e) => {
+            if (mode !== 'playing') return;
+            e.preventDefault();
+            touchStartY = e.touches[0].clientY;
+            touchMoved = false;
+            triggerJump();
+          },
+          { passive: false }
+        );
+
+        canvas.addEventListener(
+          'touchmove',
+          (e) => {
+            if (mode !== 'playing' || touchMoved) return;
+            const dy = e.touches[0].clientY - touchStartY;
+            if (dy > 38) {
+              touchMoved = true;
+              triggerDive();
+            }
+          },
+          { passive: true }
+        );
+
+        canvas.addEventListener('mousedown', (e) => {
+          if (e.button !== 0 || mode !== 'playing') return;
+          triggerJump();
+        });
+
+        window.addEventListener('keydown', (e) => {
+          if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') {
+            e.preventDefault();
+            if (e.repeat) return;
+            if (mode === 'playing' && shopOverlay.classList.contains('hidden')) {
+              triggerJump();
+            } else if (mode === 'title' && shopOverlay.classList.contains('hidden')) {
+              startGame();
+            } else if (mode === 'gameover' && shopOverlay.classList.contains('hidden')) {
+              startGame();
+            }
+          } else if (e.code === 'ArrowDown' || e.code === 'KeyS') {
+            e.preventDefault();
+            if (!e.repeat) triggerDive();
+          } else if (e.code === 'Escape' || e.code === 'KeyP') {
+            if (!shopOverlay.classList.contains('hidden')) {
+              closeShop();
+            } else if (mode === 'playing') {
+              pauseGame();
+            } else if (mode === 'paused') {
+              resumeGame();
+            }
+          }
+        });
+
+        // ============================================================
+        // 9. SPAWNERS & PARTICLES
+        // ============================================================
+        function spawnBurst(x, y, count, color, vxBias = 0) {
+          for (let i = 0; i < count; i++) {
+            const ang = Math.random() * Math.PI * 2;
+            const spd = 60 + Math.random() * 210;
+            particles.push({
+              x,
+              y,
+              vx: Math.cos(ang) * spd + vxBias,
+              vy: Math.sin(ang) * spd - 40,
+              life: 0,
+              maxLife: 0.32 + Math.random() * 0.28,
+              size: 2.5 + Math.random() * 4,
+              color,
+            });
+          }
+        }
+
+        function spawnObstacle() {
+          const difficulty = Math.min(1, score / 2400);
+          const roll = Math.random();
+
+          if (roll < 0.45) {
+            // Ground Rift Spike (single or twin spire)
+            const twin = Math.random() < 0.3 + difficulty * 0.35;
+            const w = twin ? 58 : 34;
+            const h = twin ? 62 : 52 + Math.random() * 24;
+            obstacles.push({
+              kind: twin ? 'twinSpike' : 'spike',
+              x: vw + 60,
+              y: groundY - h,
+              w,
+              h,
+              phase: Math.random() * Math.PI * 2,
+              passed: false,
+            });
+          } else if (roll < 0.76) {
+            // Hovering 4D Hyper-Pylon (mid-air or high gate)
+            const highGate = Math.random() < 0.45;
+            const h = highGate ? 68 : 54;
+            const y = highGate ? groundY - 128 : groundY - 94;
+            obstacles.push({
+              kind: 'pylon',
+              x: vw + 60,
+              y,
+              w: 36,
+              h,
+              phase: Math.random() * Math.PI * 2,
+              passed: false,
+            });
+          } else {
+            // Oscillating Chrono-Saw Ring
+            const baseY = groundY - (70 + Math.random() * 95);
+            obstacles.push({
+              kind: 'drone',
+              x: vw + 60,
+              y: baseY,
+              baseY,
+              w: 44,
+              h: 44,
+              phase: Math.random() * Math.PI * 2,
+              passed: false,
+            });
+          }
+        }
+
+        function spawnCoinArc() {
+          const pattern = Math.random();
+          const count = pattern < 0.4 ? 3 : 5;
+          const baseH = pattern < 0.35 ? groundY - 38 : pattern < 0.7 ? groundY - 122 : groundY - 195;
+          for (let i = 0; i < count; i++) {
+            const arcOffset = pattern >= 0.35 ? Math.sin((i / (count - 1)) * Math.PI) * 34 : 0;
+            coins.push({
+              x: vw + 60 + i * 44,
+              y: baseH - arcOffset,
+              r: 13,
+              phase: i * 0.55,
+              collected: false,
+            });
+          }
+        }
+
+        // ============================================================
+        // 10. SIMULATION LOOP
+        // ============================================================
+        let lastTs = performance.now();
+
+        function update(rawDt) {
+          const dt = Math.min(rawDt, 0.05);
+          worldTime += dt;
+
+          if (hitstop > 0) {
+            hitstop -= dt;
+            return;
+          }
+
+          if (mode === 'title') {
+            gridScroll = (gridScroll + 170 * dt) % 10000;
+            player.wingPhase += dt * 7.5;
+            player.y = VH * 0.46 + Math.sin(worldTime * 2.4) * 18;
+            updateTrail(dt);
+            return;
+          }
+
+          if (mode !== 'playing') return;
+
+          const skin = getSkin(save.selected);
+          const timeScale = skin.perks.slow ? 0.8 : 1.0;
+          const effDt = dt * timeScale;
+
+          // Speed progression
+          baseSpeed = Math.min(790, 355 + score * 0.145);
+          speed = baseSpeed * timeScale;
+          gridScroll = (gridScroll + speed * dt) % 10000;
+
+          // Score accumulation
+          score += dt * (18 + baseSpeed * 0.045);
+          const targetDim = Math.min(DIMENSIONS.length - 1, Math.floor(score / 450));
+          if (targetDim !== dimIndex) {
+            prevDimIndex = dimIndex;
+            dimIndex = targetDim;
+            dimBlend = 0;
+            warpPulse = 1;
+            sfx.dimensionShift();
+          }
+          if (dimBlend < 1) dimBlend = Math.min(1, dimBlend + dt * 0.65);
+          if (warpPulse > 0) warpPulse = Math.max(0, warpPulse - dt * 1.35);
+          if (shakeMag > 0) shakeMag = Math.max(0, shakeMag - dt * 28);
+
+          // Shield recharge
+          if (skin.perks.shield && !player.shieldReady) {
+            player.shieldRecharge -= dt;
+            if (player.shieldRecharge <= 0) {
+              player.shieldReady = true;
+              player.shieldRecharge = 0;
+              sfx.shieldReady();
+              rings.push({ x: player.x, y: player.y, r: 10, maxR: 58, alpha: 0.9, color: '#34d399' });
+            }
+          }
+
+          if (player.invulnTimer > 0) player.invulnTimer -= dt;
+
+          // Jump buffering & coyote time
+          if (player.coyoteTimer > 0) player.coyoteTimer -= dt;
+          if (player.jumpBuffer > 0) {
+            player.jumpBuffer -= dt;
+            tryExecuteJump();
+          }
+
+          // Vertical physics
+          const gravity = 2050;
+          player.vy += gravity * dt;
+          player.y += player.vy * dt;
+
+          const floorY = groundY - 26;
+          if (player.y >= floorY) {
+            if (!player.onGround) {
+              player.squashX = 1.24;
+              player.squashY = 0.78;
+              spawnBurst(player.x, groundY - 2, 6, '#22d3ee', -30);
+            }
+            player.y = floorY;
+            player.vy = 0;
+            player.onGround = true;
+            player.jumpsLeft = 2;
+            player.coyoteTimer = 0.085;
+          } else {
+            if (player.onGround) {
+              player.onGround = false;
+            }
+          }
+
+          // Smooth squash-stretch recovery
+          player.squashX += (1 - player.squashX) * Math.min(1, dt * 14);
+          player.squashY += (1 - player.squashY) * Math.min(1, dt * 14);
+          player.wingPhase += dt * (player.onGround ? 6.5 : 13.5);
+
+          updateTrail(dt);
+
+          // Parallax background monoliths
+          for (let i = 0; i < pillars.length; i++) {
+            const p = pillars[i];
+            p.x -= speed * p.depth * dt;
+            if (p.x < -120) {
+              p.x += pillars.length * 140;
+            }
+          }
+
+          // Spawn obstacles & coins
+          nextObstacleDist -= speed * dt;
+          if (nextObstacleDist <= 0) {
+            spawnObstacle();
+            const minGap = Math.max(230, 340 - score * 0.03);
+            nextObstacleDist = minGap + Math.random() * 210;
+          }
+
+          nextCoinDist -= speed * dt;
+          if (nextCoinDist <= 0) {
+            spawnCoinArc();
+            nextCoinDist = 260 + Math.random() * 260;
+          }
+
+          // Dragon core hitbox (forgiving inner circle/box)
+          const px = player.x;
+          const py = player.y;
+          const pHalfW = 19;
+          const pHalfH = 15;
+
+          // Update & collide obstacles
+          for (let i = obstacles.length - 1; i >= 0; i--) {
+            const ob = obstacles[i];
+            ob.x -= speed * dt;
+            ob.phase += effDt * 4.5;
+            if (ob.kind === 'drone') {
+              ob.y = ob.baseY + Math.sin(ob.phase * 0.9) * 32;
+            }
+
+            if (ob.x + ob.w < -80) {
+              obstacles.splice(i, 1);
+              continue;
+            }
+
+            // AABB vs forgiving dragon hitbox
+            const hitX = px + pHalfW > ob.x + 5 && px - pHalfW < ob.x + ob.w - 5;
+            const hitY = py + pHalfH > ob.y + 5 && py - pHalfH < ob.y + ob.h - 5;
+
+            if (hitX && hitY && player.invulnTimer <= 0) {
+              if (player.shieldReady) {
+                // Shield shatters obstacle!
+                player.shieldReady = false;
+                player.shieldRecharge = 20;
+                player.invulnTimer = 1.05;
+                hitstop = 0.055;
+                shakeMag = 14;
+                warpPulse = 0.85;
+                sfx.shieldBreak();
+                spawnBurst(ob.x + ob.w * 0.5, ob.y + ob.h * 0.5, 24, '#34d399', 40);
+                rings.push({ x: px, y: py, r: 16, maxR: 110, alpha: 1, color: '#34d399' });
+                obstacles.splice(i, 1);
+              } else {
+                // Game Over
+                handleCrash();
+                return;
+              }
+            }
+          }
+
+          // Update & collect coins (with Magnet!)
+          const magnetRadius = skin.perks.magnet ? 210 : 0;
+          for (let i = coins.length - 1; i >= 0; i--) {
+            const c = coins[i];
+            c.x -= speed * dt;
+            c.phase += dt * 5;
+
+            const dx = px - c.x;
+            const dy = py - c.y;
+            const dist = Math.hypot(dx, dy);
+
+            if (magnetRadius > 0 && dist < magnetRadius && dist > 1) {
+              const pull = (1 - dist / magnetRadius) * 640 + 180;
+              c.x += (dx / dist) * pull * dt;
+              c.y += (dy / dist) * pull * dt;
+            }
+
+            if (dist < c.r + 24) {
+              const gain = skin.perks.x2 ? 2 : 1;
+              runCoins += gain;
+              save.coins += gain;
+              coinStreak++;
+              sfx.coin(coinStreak);
+              spawnBurst(c.x, c.y, 10, '#fbbf24', -20);
+              rings.push({ x: c.x, y: c.y, r: 6, maxR: 34, alpha: 0.85, color: '#fde047' });
+              coins.splice(i, 1);
+              continue;
+            }
+
+            if (c.x < -50) {
+              coinStreak = 0;
+              coins.splice(i, 1);
+            }
+          }
+
+          updateParticlesAndRings(dt);
+          updateHud();
+        }
+
+        function updateTrail(dt) {
+          player.trail.unshift({
+            x: player.x,
+            y: player.y,
+            vy: player.vy,
+            onGround: player.onGround,
+            wingPhase: player.wingPhase,
+            squashX: player.squashX,
+            squashY: player.squashY,
+          });
+          if (player.trail.length > 9) player.trail.pop();
+          for (let i = 1; i < player.trail.length; i++) {
+            player.trail[i].x -= (mode === 'title' ? 180 : speed) * 0.016 * (dt * 60) * 0.16;
+          }
+        }
+
+        function updateParticlesAndRings(dt) {
+          for (let i = particles.length - 1; i >= 0; i--) {
+            const p = particles[i];
+            p.life += dt;
+            if (p.life >= p.maxLife) {
+              particles.splice(i, 1);
+              continue;
+            }
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+            p.vy += 320 * dt;
+          }
+          for (let i = rings.length - 1; i >= 0; i--) {
+            const r = rings[i];
+            r.r += (r.maxR - r.r) * Math.min(1, dt * 9);
+            r.alpha -= dt * 2.2;
+            if (r.alpha <= 0) rings.splice(i, 1);
+          }
+        }
+
+        function handleCrash() {
+          mode = 'gameover';
+          shakeMag = 18;
+          hitstop = 0.06;
+          warpPulse = 1;
+          sfx.crash();
+          spawnBurst(player.x, player.y, 28, '#f43f8e', 0);
+          spawnBurst(player.x, player.y, 18, '#22d3ee', 0);
+
+          const finalScore = Math.floor(score);
+          if (finalScore > save.bestScore) save.bestScore = finalScore;
+          persistSave(save);
+          updateHud();
+
+          document.getElementById('overDim').textContent = DIMENSIONS[dimIndex].name.split('·')[0].trim();
+          document.getElementById('overScore').textContent = String(finalScore);
+          document.getElementById('overBest').textContent = String(save.bestScore);
+          document.getElementById('overRunCoins').textContent = '+' + runCoins;
+          document.getElementById('overTotalCoins').textContent = String(save.coins);
+
+          hudLayer.style.display = 'none';
+          gameOverOverlay.classList.remove('hidden');
+        }
+
+        // ============================================================
+        // 11. MAIN CANVAS RENDERING
+        // ============================================================
+        function render() {
+          ctx.save();
+          ctx.scale(dpr, dpr);
+          const scaleToVirtual = canvas.height / dpr / VH;
+          ctx.scale(scaleToVirtual, scaleToVirtual);
+
+          if (shakeMag > 0.2) {
+            ctx.translate((Math.random() - 0.5) * shakeMag, (Math.random() - 0.5) * shakeMag);
+          }
+
+          const dimA = DIMENSIONS[prevDimIndex];
+          const dimB = DIMENSIONS[dimIndex];
+          const t = dimBlend;
+
+          const colBgTop = mixRgb(dimA.bgTop, dimB.bgTop, t);
+          const colBgBot = mixRgb(dimA.bgBot, dimB.bgBot, t);
+          const colGrid = mixRgb(dimA.grid, dimB.grid, t);
+          const colGridDim = mixRgb(dimA.grid, dimB.grid, t, 0.26);
+          const colAccent = mixRgb(dimA.accent, dimB.accent, t);
+          const colTessA = mixRgb(dimA.tessA, dimB.tessA, t);
+          const colTessB = mixRgb(dimA.tessB, dimB.tessB, t);
+
+          // 1. Deep 4D Sky Gradient
+          const sky = ctx.createLinearGradient(0, 0, 0, groundY);
+          sky.addColorStop(0, colBgTop);
+          sky.addColorStop(1, colBgBot);
+          ctx.fillStyle = sky;
+          ctx.fillRect(-30, -30, vw + 60, VH + 60);
+
+          // 2. Parallax Dimensional Monoliths in background
+          ctx.save();
+          for (let i = 0; i < pillars.length; i++) {
+            const p = pillars[i];
+            const alpha = 0.06 + p.depth * 0.14;
+            ctx.fillStyle = mixRgb(dimA.grid, dimB.grid, t, alpha);
+            ctx.fillRect(p.x, groundY - p.h, p.w, p.h);
+            ctx.fillStyle = mixRgb(dimA.accent, dimB.accent, t, alpha * 1.4);
+            ctx.fillRect(p.x, groundY - p.h, p.w, 3);
+          }
+          ctx.restore();
+
+          // 3. Rotating 4D Tesseract Hypercube Centerpiece
+          const tessX = mode === 'title' ? vw * 0.5 : vw * 0.58;
+          const tessY = mode === 'title' ? VH * 0.42 : groundY * 0.43;
+          const tessSize = Math.min(vw, VH) * (mode === 'title' ? 0.2 : 0.165);
+          drawTesseract(ctx, tessX, tessY, tessSize, worldTime, colTessA, colTessB, warpPulse);
+
+          // 4. Spatial Horizon Perspective Grid Floor
+          const floorGrad = ctx.createLinearGradient(0, groundY, 0, VH);
+          floorGrad.addColorStop(0, mixRgb(dimA.bgBot, dimB.bgBot, t));
+          floorGrad.addColorStop(1, '#04060d');
+          ctx.fillStyle = floorGrad;
+          ctx.fillRect(-30, groundY, vw + 60, VH - groundY + 30);
+
+          // Perspective grid lines radiating from vanishing point
+          const vpX = vw * 0.55;
+          const vpY = groundY - 95;
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(-30, groundY, vw + 60, VH - groundY + 30);
+          ctx.clip();
+
+          ctx.strokeStyle = colGridDim;
+          ctx.lineWidth = 1.2;
+          const spacing = 58;
+          const offset = gridScroll % spacing;
+          ctx.beginPath();
+          for (let gx = -vw; gx < vw * 2; gx += spacing) {
+            const xTop = gx - offset;
+            const slope = (xTop - vpX) / (groundY - vpY);
+            const xBot = vpX + slope * (VH - vpY);
+            ctx.moveTo(xTop, groundY);
+            ctx.lineTo(xBot, VH);
+          }
+          // Horizontal depth perspective bands
+          const hRows = 7;
+          for (let r = 1; r <= hRows; r++) {
+            const k = Math.pow(r / hRows, 1.85);
+            const ry = groundY + k * (VH - groundY);
+            ctx.moveTo(-30, ry);
+            ctx.lineTo(vw + 30, ry);
+          }
+          ctx.stroke();
+          ctx.restore();
+
+          // Glowing Horizon Rift Line (with subtle spatial distortion pulse!)
+          ctx.save();
+          ctx.strokeStyle = colGrid;
+          ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          for (let sx = 0; sx <= vw; sx += 24) {
+            const distort = warpPulse > 0.01 ? Math.sin(sx * 0.04 + worldTime * 18) * warpPulse * 7 : 0;
+            if (sx === 0) ctx.moveTo(sx, groundY + distort);
+            else ctx.lineTo(sx, groundY + distort);
+          }
+          ctx.stroke();
+          ctx.restore();
+
+          // 5. Collectible Chrono-Spheres / Coins
+          const skin = getSkin(save.selected);
+          for (let i = 0; i < coins.length; i++) {
+            const c = coins[i];
+            const bob = Math.sin(c.phase) * 4;
+            const cy = c.y + bob;
+
+            // Magnet attraction arc when close
+            if (skin.perks.magnet && mode === 'playing') {
+              const d = Math.hypot(player.x - c.x, player.y - cy);
+              if (d < 210) {
+                ctx.save();
+                ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+                ctx.lineWidth = 1.4;
+                ctx.setLineDash([4, 4]);
+                ctx.beginPath();
+                ctx.moveTo(c.x, cy);
+                ctx.lineTo(player.x, player.y);
+                ctx.stroke();
+                ctx.restore();
+              }
+            }
+
+            // Outer 4D ring + inner rotating octahedron core
+            ctx.save();
+            ctx.translate(c.x, cy);
+            ctx.strokeStyle = '#fbbf24';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(0, 0, c.r, 0, Math.PI * 2);
+            ctx.stroke();
+
+            ctx.rotate(c.phase * 0.7);
+            ctx.fillStyle = skin.perks.x2 ? '#fef08a' : '#fbbf24';
+            ctx.beginPath();
+            ctx.moveTo(0, -c.r * 0.65);
+            ctx.lineTo(c.r * 0.65, 0);
+            ctx.lineTo(0, c.r * 0.65);
+            ctx.lineTo(-c.r * 0.65, 0);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+          }
+
+          // 6. 4D Obstacles
+          for (let i = 0; i < obstacles.length; i++) {
+            const ob = obstacles[i];
+            ctx.save();
+            if (ob.kind === 'spike' || ob.kind === 'twinSpike') {
+              const spikes = ob.kind === 'twinSpike' ? 2 : 1;
+              const sw = ob.w / spikes;
+              for (let s = 0; s < spikes; s++) {
+                const sx = ob.x + s * sw;
+                // Chromatic ghost shadow shifted in 4D
+                ctx.fillStyle = mixRgb(dimA.grid, dimB.grid, t, 0.28);
+                ctx.beginPath();
+                ctx.moveTo(sx - 5, ob.y + ob.h);
+                ctx.lineTo(sx + sw * 0.5 - 4, ob.y + 4);
+                ctx.lineTo(sx + sw - 3, ob.y + ob.h);
+                ctx.closePath();
+                ctx.fill();
+
+                // Main crystalline spike
+                const grad = ctx.createLinearGradient(sx, ob.y, sx, ob.y + ob.h);
+                grad.addColorStop(0, '#ffffff');
+                grad.addColorStop(0.22, colAccent);
+                grad.addColorStop(1, '#1e1b4b');
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.moveTo(sx, ob.y + ob.h);
+                ctx.lineTo(sx + sw * 0.5, ob.y);
+                ctx.lineTo(sx + sw, ob.y + ob.h);
+                ctx.closePath();
+                ctx.fill();
+                ctx.strokeStyle = colGrid;
+                ctx.lineWidth = 1.6;
+                ctx.stroke();
+
+                // Inner facet highlight
+                ctx.fillStyle = 'rgba(255,255,255,0.22)';
+                ctx.beginPath();
+                ctx.moveTo(sx + sw * 0.5, ob.y);
+                ctx.lineTo(sx + sw * 0.5, ob.y + ob.h);
+                ctx.lineTo(sx + sw, ob.y + ob.h);
+                ctx.closePath();
+                ctx.fill();
+              }
+            } else if (ob.kind === 'pylon') {
+              // Hovering 4D Hyper-Monolith with pulsing core
+              const cx = ob.x + ob.w * 0.5;
+              const cy = ob.y + ob.h * 0.5;
+              ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
+              ctx.strokeStyle = colAccent;
+              ctx.lineWidth = 2;
+              ctx.beginPath();
+              ctx.roundRect(ob.x, ob.y, ob.w, ob.h, 6);
+              ctx.fill();
+              ctx.stroke();
+
+              // Inner rotating 4D diamond
+              ctx.save();
+              ctx.translate(cx, cy);
+              ctx.rotate(ob.phase * 0.8);
+              ctx.strokeStyle = colGrid;
+              ctx.lineWidth = 1.8;
+              ctx.strokeRect(-10, -10, 20, 20);
+              ctx.fillStyle = colAccent;
+              ctx.fillRect(-4, -4, 8, 8);
+              ctx.restore();
+            } else {
+              // Oscillating Chrono-Saw Drone
+              const cx = ob.x + ob.w * 0.5;
+              const cy = ob.y + ob.h * 0.5;
+              ctx.translate(cx, cy);
+              ctx.rotate(ob.phase * 1.4);
+              ctx.strokeStyle = colAccent;
+              ctx.lineWidth = 2.4;
+              ctx.beginPath();
+              for (let k = 0; k < 8; k++) {
+                const a = (k * Math.PI) / 4;
+                const r = k % 2 === 0 ? 22 : 13;
+                if (k === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+                else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+              }
+              ctx.closePath();
+              ctx.fillStyle = 'rgba(244, 63, 142, 0.25)';
+              ctx.fill();
+              ctx.stroke();
+
+              ctx.fillStyle = '#ffffff';
+              ctx.beginPath();
+              ctx.arc(0, 0, 5.5, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.restore();
+          }
+
+          // 7. 4D Chromatic Phantom Trail behind Dragon
+          const dragonX = mode === 'title' ? vw * 0.5 : player.x;
+          const dragonScale = mode === 'title' ? 1.45 : 1.0;
+
+          if (mode === 'playing' || mode === 'title') {
+            const trLen = player.trail.length;
+            for (let i = trLen - 1; i >= 2; i -= 3) {
+              const snap = player.trail[i];
+              const fade = (1 - i / trLen) * 0.26;
+              drawDragonModel(ctx, save.selected, {
+                x: (mode === 'title' ? vw * 0.5 - i * 8 : snap.x - i * 5),
+                y: snap.y,
+                scale: dragonScale,
+                time: worldTime,
+                vy: snap.vy,
+                onGround: snap.onGround,
+                wingPhase: snap.wingPhase,
+                squashX: snap.squashX,
+                squashY: snap.squashY,
+                isGhost: true,
+                ghostColor: i % 2 === 0 ? skin.trailA : skin.trailB,
+                alpha: fade,
+              });
+            }
+          }
+
+          // 8. Hero Dragon (with invulnerability blink if shield just triggered)
+          if (player.invulnTimer <= 0 || Math.floor(worldTime * 20) % 2 === 0) {
+            drawDragonModel(ctx, save.selected, {
+              x: dragonX,
+              y: player.y,
+              scale: dragonScale,
+              time: worldTime,
+              vy: player.vy,
+              onGround: player.onGround,
+              wingPhase: player.wingPhase,
+              squashX: player.squashX,
+              squashY: player.squashY,
+              isGhost: false,
+            });
+          }
+
+          // 9. Active Energy Shield Hex-Barrier around Dragon
+          if (mode === 'playing' && player.shieldReady) {
+            ctx.save();
+            ctx.translate(player.x + 6, player.y);
+            ctx.rotate(worldTime * 0.9);
+            ctx.strokeStyle = 'rgba(52, 211, 153, 0.78)';
+            ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            for (let i = 0; i < 6; i++) {
+              const a = (i * Math.PI) / 3;
+              const rx = Math.cos(a) * 44;
+              const ry = Math.sin(a) * 34;
+              if (i === 0) ctx.moveTo(rx, ry);
+              else ctx.lineTo(rx, ry);
+            }
+            ctx.closePath();
+            ctx.fillStyle = 'rgba(52, 211, 153, 0.09)';
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          // 10. Shockwave Rings & Particles
+          for (let i = 0; i < rings.length; i++) {
+            const r = rings[i];
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, r.alpha);
+            ctx.strokeStyle = r.color;
+            ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            ctx.ellipse(r.x, r.y, r.r, r.r * 0.45, 0, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, 1 - p.life / p.maxLife);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(p.x - p.size * 0.5, p.y - p.size * 0.5, p.size, p.size);
+            ctx.restore();
+          }
+
+          // Subtle edge chromatic vignette on dimension warp
+          if (warpPulse > 0.02) {
+            ctx.save();
+            ctx.strokeStyle = colAccent;
+            ctx.globalAlpha = warpPulse * 0.35;
+            ctx.lineWidth = 14 * warpPulse;
+            ctx.strokeRect(0, 0, vw, VH);
+            ctx.restore();
+          }
+
+          ctx.restore();
+        }
+
+        // ============================================================
+        // 12. HUD & SHOP LIVE MINI-CANVAS PREVIEWS
+        // ============================================================
+        function updateHud() {
+          const s = Math.floor(score);
+          const best = Math.max(save.bestScore, s);
+          hudScore.textContent = String(s).padStart(5, '0');
+          hudBest.textContent = 'РЕК ' + String(best).padStart(5, '0');
+          hudDim.textContent = DIMENSIONS[dimIndex].name;
+          hudCoins.textContent = String(save.coins);
+
+          pipJump1.classList.toggle('on', player.jumpsLeft >= 1);
+          pipJump2.classList.toggle('on', player.jumpsLeft >= 2);
+
+          // Render active perk indicators without emojis
+          const skin = getSkin(save.selected);
+          const chips = [];
+          if (skin.perks.magnet) {
+            chips.push('<span class="perk-chip">МАГНИТ</span>');
+          }
+          if (skin.perks.shield) {
+            if (player.shieldReady) {
+              chips.push('<span class="perk-chip ready">ЩИТ ГОТОВ</span>');
+            } else {
+              chips.push(`<span class="perk-chip recharging">ЩИТ ${Math.ceil(player.shieldRecharge)}с</span>`);
+            }
+          }
+          if (skin.perks.slow) {
+            chips.push('<span class="perk-chip">ВРЕМЯ -20%</span>');
+          }
+          if (skin.perks.x2) {
+            chips.push('<span class="perk-chip" style="color:#fde68a;border-color:rgba(251,191,36,0.4)">СФЕРЫ ×2</span>');
+          }
+          hudPerks.innerHTML = chips.join('');
+        }
+
+        function syncMuteUI() {
+          iconSoundOn.style.display = save.muted ? 'none' : 'block';
+          iconSoundOff.style.display = save.muted ? 'block' : 'none';
+          document.getElementById('titleSoundLabel').textContent = save.muted ? 'ЗВУК: ВЫКЛ' : 'ЗВУК: ВКЛ';
+        }
+        syncMuteUI();
+
+        const shopPreviewContexts = [];
+
+        function buildShopGrid() {
+          shopPreviewContexts.length = 0;
+          shopGrid.innerHTML = '';
+          document.getElementById('shopCoins').textContent = String(save.coins);
+
+          for (const skin of SKINS) {
+            const unlocked = save.unlocked.includes(skin.id);
+            const equipped = save.selected === skin.id;
+            const canBuy = !unlocked && save.coins >= skin.cost;
+
+            const card = document.createElement('div');
+            card.className = 'skin-card' + (equipped ? ' equipped' : '');
+
+            const previewWrap = document.createElement('div');
+            previewWrap.className = 'skin-preview-wrap';
+            const pCanvas = document.createElement('canvas');
+            pCanvas.className = 'skin-preview-canvas';
+            pCanvas.width = 240;
+            pCanvas.height = 128;
+            previewWrap.appendChild(pCanvas);
+
+            const styleTag = document.createElement('span');
+            styleTag.className = 'skin-style-tag';
+            styleTag.textContent = skin.styleTag;
+            previewWrap.appendChild(styleTag);
+
+            const nameEl = document.createElement('div');
+            nameEl.className = 'skin-name';
+            nameEl.textContent = skin.name;
+
+            const descEl = document.createElement('div');
+            descEl.className = 'skin-desc';
+            descEl.textContent = skin.desc;
+
+            const perksEl = document.createElement('div');
+            perksEl.className = 'skin-perks';
+            if (!skin.perks.magnet && !skin.perks.shield && !skin.perks.slow && !skin.perks.x2) {
+              const tag = document.createElement('span');
+              tag.className = 'skin-perk-tag';
+              tag.textContent = 'Базовый 4D-рывок';
+              perksEl.appendChild(tag);
+            } else {
+              if (skin.perks.magnet) perksEl.appendChild(makePerkTag('Магнит сфер', ''));
+              if (skin.perks.shield) perksEl.appendChild(makePerkTag('Энерго-щит', 'shield'));
+              if (skin.perks.slow) perksEl.appendChild(makePerkTag('Замедление -20%', 'slow'));
+              if (skin.perks.x2) perksEl.appendChild(makePerkTag('Сферы ×2', 'gold'));
+            }
+
+            const btn = document.createElement('button');
+            if (equipped) {
+              btn.className = 'skin-action-btn equipped';
+              btn.textContent = 'ВЫБРАН';
+            } else if (unlocked) {
+              btn.className = 'skin-action-btn select';
+              btn.textContent = 'ВЫБРАТЬ';
+              btn.onclick = () => {
+                sfx.unlock();
+                sfx.coin(4);
+                save.selected = skin.id;
+                persistSave(save);
+                buildShopGrid();
+                updateHud();
+              };
+            } else {
+              btn.className = 'skin-action-btn buy';
+              btn.disabled = !canBuy;
+              btn.innerHTML = `
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.2" />
+                  <polygon points="12,6 16.5,12 12,18 7.5,12" fill="currentColor" />
+                </svg>
+                <span>КУПИТЬ · ${skin.cost}</span>
+              `;
+              btn.onclick = () => {
+                if (save.coins < skin.cost) return;
+                sfx.unlock();
+                sfx.buy();
+                save.coins -= skin.cost;
+                save.unlocked.push(skin.id);
+                save.selected = skin.id;
+                persistSave(save);
+                buildShopGrid();
+                updateHud();
+              };
+            }
+
+            card.append(previewWrap, nameEl, descEl, perksEl, btn);
+            shopGrid.appendChild(card);
+
+            const pCtx = pCanvas.getContext('2d');
+            shopPreviewContexts.push({ ctx: pCtx, skin, canvas: pCanvas });
+          }
+        }
+
+        function makePerkTag(label, cls) {
+          const s = document.createElement('span');
+          s.className = 'skin-perk-tag' + (cls ? ' ' + cls : '');
+          s.textContent = label;
+          return s;
+        }
+
+        function renderShopPreviews() {
+          if (shopOverlay.classList.contains('hidden')) return;
+          for (let i = 0; i < shopPreviewContexts.length; i++) {
+            const { ctx: pCtx, skin, canvas: pCan } = shopPreviewContexts[i];
+            const w = pCan.width;
+            const h = pCan.height;
+            pCtx.clearRect(0, 0, w, h);
+
+            // Mini 4D background tesseract in each shop card
+            drawTesseract(pCtx, w * 0.72, h * 0.5, 24, worldTime + i * 0.7, skin.trailA, skin.trailB, 0);
+
+            // Mini 4D ghost + live animated dragon!
+            const bob = Math.sin(worldTime * 3.2 + i) * 5;
+            drawDragonModel(pCtx, skin.id, {
+              x: w * 0.44,
+              y: h * 0.56 + bob,
+              scale: 1.08,
+              time: worldTime + i * 0.5,
+              vy: 0,
+              onGround: false,
+              wingPhase: worldTime * 7.5 + i,
+              isGhost: true,
+              ghostColor: skin.trailA,
+              alpha: 0.25,
+            });
+            drawDragonModel(pCtx, skin.id, {
+              x: w * 0.48,
+              y: h * 0.56 + bob,
+              scale: 1.08,
+              time: worldTime + i * 0.5,
+              vy: 0,
+              onGround: false,
+              wingPhase: worldTime * 7.5 + i,
+              isGhost: false,
+            });
+          }
+        }
+
+        // ============================================================
+        // 13. STATE NAVIGATION & BUTTON HANDLERS
+        // ============================================================
+        function startGame() {
+          sfx.unlock();
+          resetRun();
+          mode = 'playing';
+          titleOverlay.classList.add('hidden');
+          pauseOverlay.classList.add('hidden');
+          gameOverOverlay.classList.add('hidden');
+          shopOverlay.classList.add('hidden');
+          hudLayer.style.display = 'flex';
+          sfx.jump();
+        }
+
+        function pauseGame() {
+          if (mode !== 'playing') return;
+          mode = 'paused';
+          document.getElementById('pauseCoins').textContent = String(save.coins);
+          pauseOverlay.classList.remove('hidden');
+        }
+
+        function resumeGame() {
+          if (mode !== 'paused') return;
+          mode = 'playing';
+          pauseOverlay.classList.add('hidden');
+        }
+
+        function goMenu() {
+          mode = 'title';
+          hudLayer.style.display = 'none';
+          pauseOverlay.classList.add('hidden');
+          gameOverOverlay.classList.add('hidden');
+          shopOverlay.classList.add('hidden');
+          titleOverlay.classList.remove('hidden');
+        }
+
+        function openShop(fromMode) {
+          sfx.unlock();
+          returnToAfterShop = fromMode;
+          titleOverlay.classList.add('hidden');
+          pauseOverlay.classList.add('hidden');
+          gameOverOverlay.classList.add('hidden');
+          buildShopGrid();
+          shopOverlay.classList.remove('hidden');
+        }
+
+        function closeShop() {
+          shopOverlay.classList.add('hidden');
+          if (returnToAfterShop === 'paused') {
+            document.getElementById('pauseCoins').textContent = String(save.coins);
+            pauseOverlay.classList.remove('hidden');
+          } else if (returnToAfterShop === 'gameover') {
+            document.getElementById('overTotalCoins').textContent = String(save.coins);
+            gameOverOverlay.classList.remove('hidden');
+          } else {
+            titleOverlay.classList.remove('hidden');
+          }
+        }
+
+        function toggleMute() {
+          sfx.unlock();
+          save.muted = !save.muted;
+          sfx.syncMute();
+          persistSave(save);
+          syncMuteUI();
+        }
+
+        document.getElementById('btnStart').onclick = startGame;
+        document.getElementById('btnRetry').onclick = startGame;
+        document.getElementById('btnPauseRestart').onclick = startGame;
+        document.getElementById('btnPause').onclick = pauseGame;
+        document.getElementById('btnResume').onclick = resumeGame;
+        document.getElementById('btnPauseMenu').onclick = goMenu;
+        document.getElementById('btnOverMenu').onclick = goMenu;
+        document.getElementById('btnTitleShop').onclick = () => openShop('title');
+        document.getElementById('btnPauseShop').onclick = () => openShop('paused');
+        document.getElementById('btnOverShop').onclick = () => openShop('gameover');
+        document.getElementById('btnCloseShop').onclick = closeShop;
+        document.getElementById('btnMute').onclick = toggleMute;
+        document.getElementById('btnTitleSound').onclick = toggleMute;
+        document.getElementById('btnDive').onclick = (e) => {
+          e.stopPropagation();
+          triggerDive();
+        };
+
+        // ============================================================
+        // 14. MAIN 60FPS ANIMATION LOOP
+        // ============================================================
+        function frame(ts) {
+          const dt = Math.max(0.001, (ts - lastTs) / 1000);
+          lastTs = ts;
+          update(dt);
+          render();
+          renderShopPreviews();
+          requestAnimationFrame(frame);
+        }
+
+        resetRun();
+        requestAnimationFrame(frame);
+      })();
+    </script>
+  </body>
+</html>
