@@ -1,0 +1,53 @@
+{
+  "entities": {
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Verified distance record for a real player in the global dragon runner leaderboard (contains no PII).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Authenticated Firebase user UID matching document ID.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "nickname": {
+          "type": "string",
+          "description": "Public player display nickname shown in the leaderboard.",
+          "minLength": 2,
+          "maxLength": 20
+        },
+        "bestDistance": {
+          "type": "number",
+          "description": "Best distance traveled on a dragon in meters."
+        },
+        "dragonId": {
+          "type": "string",
+          "description": "Identifier of the dragon model used for the record run.",
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "dragonName": {
+          "type": "string",
+          "description": "Localized display name of the dragon used for the record run.",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the record was last updated."
+        }
+      },
+      "required": ["uid", "nickname", "bestDistance", "dragonId", "dragonName", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/leaderboard/{userId}": {
+      "schema": {
+        "$ref": "#/entities/LeaderboardEntry"
+      },
+      "description": "Public distance leaderboard entries keyed by authenticated user UID."
+    }
+  }
+}
