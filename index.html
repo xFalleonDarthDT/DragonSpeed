@@ -787,6 +787,7 @@
       .wide-header {
         position: relative;
         z-index: 2;
+        flex-shrink: 0;
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -807,10 +808,14 @@
       .shop-grid {
         position: relative;
         z-index: 2;
+        flex: 1 1 auto;
+        min-height: 0;
         padding: 16px;
         overflow-y: auto;
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(254px, 1fr));
+        grid-auto-rows: max-content;
+        align-content: start;
         gap: 15px;
         -webkit-overflow-scrolling: touch;
       }
@@ -818,6 +823,8 @@
       .skin-card {
         position: relative;
         overflow: hidden;
+        height: auto;
+        min-height: max-content;
         background-color: #19202a;
         background-image:
           var(--tex-slate),
@@ -961,8 +968,10 @@
 
       .skin-preview-wrap {
         position: relative;
+        flex: 0 0 150px;
         width: 100%;
         height: 150px;
+        min-height: 150px;
         border-radius: 12px;
         overflow: hidden;
         background: linear-gradient(180deg, #273e5e 0%, #3d5672 58%, #1e2632 100%);
@@ -990,6 +999,7 @@
       }
 
       .skin-name {
+        flex-shrink: 0;
         font-family: var(--font-display);
         font-size: 16px;
         font-weight: 700;
@@ -998,6 +1008,7 @@
       }
 
       .skin-desc {
+        flex-shrink: 0;
         font-size: 12px;
         color: var(--muted);
         line-height: 1.4;
@@ -1005,6 +1016,7 @@
       }
 
       .skin-perks {
+        flex-shrink: 0;
         display: flex;
         flex-wrap: wrap;
         gap: 6px;
@@ -1041,6 +1053,7 @@
       }
 
       .skin-meta-line {
+        flex-shrink: 0;
         font-size: 11px;
         font-weight: 600;
         color: var(--gold-bright);
@@ -1048,6 +1061,7 @@
       }
 
       .upgrade-list {
+        flex-shrink: 0;
         display: flex;
         flex-direction: column;
         gap: 6px;
@@ -1114,6 +1128,7 @@
 
       .skin-action-btn {
         position: relative;
+        flex-shrink: 0;
         overflow: hidden;
         margin-top: auto;
         min-height: 44px;
@@ -1177,6 +1192,8 @@
       .quest-list {
         position: relative;
         z-index: 2;
+        flex: 1 1 auto;
+        min-height: 0;
         padding: 16px 20px 20px;
         display: flex;
         flex-direction: column;
@@ -1186,6 +1203,7 @@
 
       .quest-item {
         position: relative;
+        flex-shrink: 0;
         overflow: hidden;
         display: flex;
         align-items: center;
@@ -1293,6 +1311,8 @@
       .lb-body {
         position: relative;
         z-index: 2;
+        flex: 1 1 auto;
+        min-height: 0;
         padding: 16px 20px 20px;
         overflow-y: auto;
         display: flex;
@@ -1302,6 +1322,7 @@
       }
 
       .auth-box {
+        flex-shrink: 0;
         display: flex;
         flex-wrap: wrap;
         align-items: center;
@@ -5665,7 +5686,7 @@
             const pCan = document.createElement('canvas');
             pCan.className = 'skin-preview-canvas';
             pCan.width = 250;
-            pCan.height = 136;
+            pCan.height = 150;
             wrap.appendChild(pCan);
 
             const sizeNote = document.createElement('span');
@@ -6052,6 +6073,7 @@
           hideAllModals();
           buildShopGrid();
           shopOverlay.classList.remove('hidden');
+          renderShopPreviews();
         }
 
         function closeShop() {
