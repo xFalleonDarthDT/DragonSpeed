@@ -45,21 +45,8 @@
         0% {
           transform: translateX(-140%) skewX(-24deg);
         }
-        38%,
         100% {
           transform: translateX(260%) skewX(-24deg);
-        }
-      }
-
-      @keyframes prismBorder {
-        0% {
-          background-position: 0% 50%;
-        }
-        50% {
-          background-position: 100% 50%;
-        }
-        100% {
-          background-position: 0% 50%;
         }
       }
 
@@ -260,9 +247,8 @@
         content: '';
         position: absolute;
         inset: 0;
-        width: 45%;
-        background: linear-gradient(90deg, transparent, rgba(255, 244, 205, 0.18), transparent);
-        animation: sheenSweep 5.5s ease-in-out infinite;
+        border-radius: inherit;
+        background: linear-gradient(180deg, rgba(255, 244, 205, 0.14) 0%, transparent 48%);
         pointer-events: none;
       }
 
@@ -468,6 +454,34 @@
         transform: translateX(-50%) translateY(4px);
       }
 
+      /* Floating FPS Counter Badge (toggled in Settings) */
+      .fps-badge {
+        position: absolute;
+        top: max(10px, env(safe-area-inset-top));
+        right: max(14px, env(safe-area-inset-right));
+        z-index: 25;
+        pointer-events: none;
+        padding: 5px 10px;
+        border-radius: 9px;
+        background: rgba(12, 16, 24, 0.82);
+        border: 1px solid rgba(230, 184, 92, 0.36);
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        font-weight: 700;
+        color: #a7f3d0;
+        font-variant-numeric: tabular-nums;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.48);
+        transition: top 0.16s ease;
+      }
+
+      .fps-badge.in-hud {
+        top: max(62px, calc(env(safe-area-inset-top) + 52px));
+      }
+
+      .fps-badge.hidden {
+        display: none;
+      }
+
       /* Overlays */
       .overlay {
         position: absolute;
@@ -588,9 +602,14 @@
         left: 0;
         bottom: 0;
         width: 38%;
-        background: linear-gradient(90deg, transparent, rgba(255, 252, 235, 0.48), transparent);
-        animation: sheenSweep 3.8s ease-in-out infinite;
+        background: linear-gradient(90deg, transparent, rgba(255, 252, 235, 0.44), transparent);
+        transform: translateX(-140%) skewX(-24deg);
+        transition: transform 0.65s ease;
         pointer-events: none;
+      }
+
+      .btn-primary:hover::after {
+        transform: translateX(260%) skewX(-24deg);
       }
 
       .btn-primary:active {
@@ -846,10 +865,10 @@
       .skin-card::before {
         content: '';
         position: absolute;
-        inset: 0;
-        background: linear-gradient(115deg, transparent 22%, rgba(255, 242, 200, 0.08) 46%, transparent 66%);
-        background-size: 220% 220%;
-        animation: prismBorder 6.5s ease-in-out infinite;
+        inset: 5px;
+        border-radius: 11px;
+        border: 1px solid rgba(255, 240, 204, 0.13);
+        box-shadow: inset 0 1px 0 rgba(255, 250, 230, 0.1);
         pointer-events: none;
       }
 
@@ -1159,9 +1178,14 @@
         position: absolute;
         inset: 0;
         width: 44%;
-        background: linear-gradient(90deg, transparent, rgba(255, 255, 240, 0.45), transparent);
-        animation: sheenSweep 4.2s ease-in-out infinite;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 240, 0.4), transparent);
+        transform: translateX(-140%) skewX(-24deg);
+        transition: transform 0.6s ease;
         pointer-events: none;
+      }
+
+      .skin-action-btn.buy:not(:disabled):hover::after {
+        transform: translateX(260%) skewX(-24deg);
       }
 
       .skin-action-btn.buy:disabled {
@@ -1297,9 +1321,14 @@
         position: absolute;
         inset: 0;
         width: 45%;
-        background: linear-gradient(90deg, transparent, rgba(255, 252, 235, 0.45), transparent);
-        animation: sheenSweep 3.4s ease-in-out infinite;
+        background: linear-gradient(90deg, transparent, rgba(255, 252, 235, 0.4), transparent);
+        transform: translateX(-140%) skewX(-24deg);
+        transition: transform 0.55s ease;
         pointer-events: none;
+      }
+
+      .quest-btn.claimable:hover::after {
+        transform: translateX(260%) skewX(-24deg);
       }
 
       .quest-btn.done {
@@ -1307,18 +1336,149 @@
         color: #6ee7b7;
       }
 
-      /* Leaderboard Body */
+      /* Settings Modal Controls */
+      .settings-list {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+      }
+
+      .setting-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 11px 13px;
+        border-radius: 13px;
+        background-color: #19202b;
+        background-image: var(--tex-slate), linear-gradient(180deg, rgba(38, 48, 63, 0.9), rgba(18, 24, 33, 0.96));
+        background-size: 140px 140px, 100% 100%;
+        border: 1px solid rgba(214, 174, 104, 0.28);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      }
+
+      .setting-col {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 9px;
+      }
+
+      .setting-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
+      }
+
+      .setting-name {
+        font-size: 14px;
+        font-weight: 700;
+        color: #f8fafc;
+      }
+
+      .setting-hint {
+        font-size: 11.5px;
+        color: var(--muted);
+        line-height: 1.35;
+      }
+
+      .toggle-btn {
+        min-width: 86px;
+        min-height: 36px;
+        padding: 6px 12px;
+        border-radius: 9px;
+        border: 1px solid rgba(214, 174, 104, 0.4);
+        background: rgba(15, 20, 28, 0.9);
+        color: var(--muted);
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
+      }
+
+      .toggle-btn.on {
+        background: linear-gradient(180deg, rgba(52, 211, 153, 0.22), rgba(16, 185, 129, 0.16));
+        border-color: rgba(52, 211, 153, 0.65);
+        color: #a7f3d0;
+      }
+
+      .seg-group {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+      }
+
+      .seg-btn {
+        min-height: 36px;
+        padding: 6px 8px;
+        border-radius: 9px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(12, 16, 24, 0.84);
+        color: var(--muted);
+        font-family: var(--font-body);
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .seg-btn.active {
+        background: linear-gradient(135deg, rgba(248, 216, 130, 0.28), rgba(217, 119, 6, 0.24));
+        border-color: var(--gold-bright);
+        color: #fef3c7;
+        box-shadow: inset 0 1px 0 rgba(255, 244, 200, 0.25);
+      }
+
+      /* Cosmic Chamfered Leaderboard Body (Matches Reference Nebula & Crystalline Frame) */
+      .lb-card {
+        max-width: 720px !important;
+        background-color: #0b0818 !important;
+        background-image:
+          radial-gradient(ellipse at 18% 18%, rgba(168, 85, 247, 0.28) 0%, transparent 52%),
+          radial-gradient(ellipse at 85% 25%, rgba(99, 102, 241, 0.24) 0%, transparent 48%),
+          radial-gradient(ellipse at 50% 88%, rgba(217, 70, 239, 0.2) 0%, transparent 56%),
+          linear-gradient(165deg, #130c29 0%, #0a0918 54%, #110b22 100%) !important;
+        background-size: 100% 100% !important;
+        border: 2px solid rgba(196, 181, 253, 0.45) !important;
+        box-shadow:
+          inset 0 0 28px rgba(139, 92, 246, 0.22),
+          inset 0 1px 0 rgba(255, 255, 255, 0.3),
+          0 28px 80px rgba(0, 0, 0, 0.9) !important;
+      }
+
+      .lb-card::before {
+        border: 1px solid rgba(224, 231, 255, 0.16) !important;
+      }
+
+      .lb-card .wide-header {
+        background: linear-gradient(180deg, rgba(24, 17, 48, 0.92), rgba(14, 11, 30, 0.96)) !important;
+        border-bottom: 1px solid rgba(196, 181, 253, 0.25) !important;
+      }
+
+      .lb-cosmos-decor {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+        opacity: 0.9;
+      }
+
       .lb-body {
         position: relative;
         z-index: 2;
         flex: 1 1 auto;
         min-height: 0;
-        padding: 16px 20px 20px;
-        overflow-y: auto;
+        padding: 14px 18px 16px;
         display: flex;
         flex-direction: column;
-        gap: 14px;
-        -webkit-overflow-scrolling: touch;
+        gap: 11px;
+        overflow: hidden;
       }
 
       .auth-box {
@@ -1327,14 +1487,12 @@
         flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 10px;
-        padding: 13px 15px;
-        border-radius: 14px;
-        background-color: #1a212b;
-        background-image: var(--tex-slate), linear-gradient(180deg, rgba(40, 49, 64, 0.92), rgba(20, 25, 34, 0.96));
-        background-size: 140px 140px, 100% 100%;
-        border: 1px solid rgba(214, 174, 104, 0.32);
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        gap: 9px;
+        padding: 11px 14px;
+        border-radius: 12px;
+        background: rgba(18, 16, 36, 0.88);
+        border: 1px solid rgba(196, 181, 253, 0.26);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
       }
 
       .nick-form {
@@ -1346,16 +1504,16 @@
       }
 
       .nick-input {
-        height: 40px;
+        height: 38px;
         padding: 0 12px;
-        border-radius: 10px;
-        border: 1px solid rgba(214, 174, 104, 0.32);
-        background: rgba(10, 14, 20, 0.85);
+        border-radius: 9px;
+        border: 1px solid rgba(196, 181, 253, 0.34);
+        background: rgba(8, 7, 18, 0.9);
         color: #ffffff;
         font-family: var(--font-body);
-        font-size: 14px;
+        font-size: 13.5px;
         font-weight: 600;
-        min-width: 150px;
+        min-width: 140px;
         flex: 1;
       }
 
@@ -1365,76 +1523,152 @@
       }
 
       .btn-sm {
-        min-height: 40px;
-        padding: 8px 14px;
-        font-size: 13px;
-        border-radius: 10px;
+        min-height: 38px;
+        padding: 7px 13px;
+        font-size: 12.5px;
+        border-radius: 9px;
+      }
+
+      /* Chamfered Crystalline Frame Wrapping the Top-200 Scrollable List */
+      .lb-frame {
+        position: relative;
+        flex: 1 1 auto;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        padding: 10px;
+        background: linear-gradient(155deg, rgba(165, 180, 252, 0.22) 0%, rgba(255, 255, 255, 0.08) 45%, rgba(251, 211, 125, 0.18) 100%);
+        clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px);
+        box-shadow: inset 0 0 24px rgba(139, 92, 246, 0.25);
+      }
+
+      .lb-frame-inner {
+        position: relative;
+        flex: 1 1 auto;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        padding: 10px;
+        background: rgba(9, 8, 22, 0.88);
+        clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+      }
+
+      .lb-frame-inner::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(125deg, transparent 42%, rgba(255, 255, 255, 0.06) 50%, rgba(196, 181, 253, 0.05) 56%, transparent 65%);
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      .lb-table-wrap {
+        position: relative;
+        z-index: 2;
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+        padding-right: 4px;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .lb-table-wrap::-webkit-scrollbar {
+        width: 6px;
+      }
+
+      .lb-table-wrap::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.04);
+        border-radius: 6px;
+      }
+
+      .lb-table-wrap::-webkit-scrollbar-thumb {
+        background: rgba(196, 181, 253, 0.36);
+        border-radius: 6px;
       }
 
       .lb-table {
         display: flex;
         flex-direction: column;
-        gap: 7px;
+        gap: 8px;
       }
 
+      /* Individual Chamfered Glass Rows */
       .lb-row {
         position: relative;
-        overflow: hidden;
         display: grid;
-        grid-template-columns: 44px 1fr auto;
+        grid-template-columns: 74px 1fr auto;
         align-items: center;
-        gap: 12px;
-        padding: 11px 14px;
-        border-radius: 12px;
-        background-color: #19202a;
-        background-image: var(--tex-slate), linear-gradient(180deg, rgba(35, 43, 56, 0.9), rgba(18, 22, 30, 0.96));
-        background-size: 140px 140px, 100% 100%;
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        gap: 10px;
+        padding: 10px 14px;
+        background: linear-gradient(90deg, rgba(30, 26, 54, 0.88) 0%, rgba(15, 14, 30, 0.92) 55%, rgba(22, 18, 42, 0.88) 100%);
+        border: 1px solid rgba(165, 180, 252, 0.22);
+        clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
       }
 
-      .lb-row:nth-child(1) {
-        background-image: var(--tex-brass), linear-gradient(135deg, rgba(168, 118, 32, 0.34), rgba(44, 30, 12, 0.94));
-        background-blend-mode: soft-light, normal;
-        border-color: rgba(253, 224, 71, 0.62);
+      .lb-row.rank-1 {
+        background: linear-gradient(90deg, rgba(217, 152, 42, 0.34) 0%, rgba(36, 26, 16, 0.9) 34%, rgba(20, 18, 30, 0.92) 100%);
+        border-color: rgba(253, 224, 110, 0.82);
+        box-shadow: inset 0 0 18px rgba(251, 191, 36, 0.2), inset 0 1px 0 rgba(254, 249, 195, 0.45);
       }
 
-      .lb-row:nth-child(2) {
-        background-image: var(--tex-silver), linear-gradient(135deg, rgba(148, 163, 184, 0.25), rgba(30, 38, 48, 0.95));
-        background-blend-mode: soft-light, normal;
-        border-color: rgba(203, 213, 225, 0.45);
+      .lb-row.rank-2 {
+        background: linear-gradient(90deg, rgba(147, 197, 253, 0.26) 0%, rgba(26, 32, 52, 0.92) 34%, rgba(16, 18, 34, 0.94) 100%);
+        border-color: rgba(191, 219, 254, 0.72);
+        box-shadow: inset 0 0 16px rgba(147, 197, 253, 0.16), inset 0 1px 0 rgba(224, 242, 254, 0.38);
       }
 
-      .lb-row:nth-child(3) {
-        background-image: var(--tex-brass), linear-gradient(135deg, rgba(180, 100, 50, 0.28), rgba(36, 24, 18, 0.95));
-        background-blend-mode: soft-light, normal;
-        border-color: rgba(217, 155, 102, 0.45);
+      .lb-row.rank-3 {
+        background: linear-gradient(90deg, rgba(234, 138, 72, 0.26) 0%, rgba(38, 24, 20, 0.92) 34%, rgba(18, 16, 28, 0.94) 100%);
+        border-color: rgba(251, 178, 120, 0.72);
+        box-shadow: inset 0 0 16px rgba(234, 88, 12, 0.16), inset 0 1px 0 rgba(254, 215, 170, 0.35);
       }
 
       .lb-row.me {
-        border-color: var(--gold-bright);
-        box-shadow: inset 0 1px 0 rgba(253, 230, 138, 0.3), 0 0 14px rgba(230, 184, 92, 0.2);
+        border-color: #fde047;
+        box-shadow: inset 0 0 20px rgba(250, 204, 21, 0.24), inset 0 1px 0 rgba(254, 249, 195, 0.5);
       }
 
-      .lb-rank {
-        font-family: var(--font-mono);
-        font-size: 15px;
-        font-weight: 700;
-        color: var(--muted);
-        text-align: center;
+      .lb-rank-box {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 7px;
+        min-width: 0;
+      }
+
+      .lb-rank-num {
+        font-family: var(--font-display);
+        font-size: 21px;
+        font-weight: 800;
+        line-height: 1;
+        color: #cbd5e1;
         font-variant-numeric: tabular-nums;
       }
 
-      .lb-row:nth-child(1) .lb-rank {
+      .lb-row.rank-1 .lb-rank-num {
+        font-size: 25px;
         color: #fef08a;
+        text-shadow: 0 0 12px rgba(250, 204, 21, 0.85);
       }
 
-      .lb-row:nth-child(2) .lb-rank {
-        color: #e2e8f0;
+      .lb-row.rank-2 .lb-rank-num {
+        font-size: 23px;
+        color: #e0f2fe;
+        text-shadow: 0 0 10px rgba(147, 197, 253, 0.8);
       }
 
-      .lb-row:nth-child(3) .lb-rank {
-        color: #fdba74;
+      .lb-row.rank-3 .lb-rank-num {
+        font-size: 23px;
+        color: #fed7aa;
+        text-shadow: 0 0 10px rgba(251, 146, 60, 0.78);
+      }
+
+      .lb-emblem {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
       }
 
       .lb-player {
@@ -1451,25 +1685,67 @@
       }
 
       .lb-dragon {
-        font-size: 12px;
-        color: var(--muted);
-        margin-top: 1px;
+        font-size: 11.5px;
+        color: #a5b4fc;
+        margin-top: 2px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
       }
 
       .lb-dist {
         font-family: var(--font-mono);
-        font-size: 16px;
+        font-size: 15px;
         font-weight: 700;
         color: var(--gold-bright);
         font-variant-numeric: tabular-nums;
         white-space: nowrap;
       }
 
+      .lb-my-footer {
+        flex-shrink: 0;
+        padding: 10px 14px;
+        border-radius: 12px;
+        background: linear-gradient(90deg, rgba(230, 184, 92, 0.22) 0%, rgba(32, 24, 58, 0.94) 55%, rgba(20, 16, 40, 0.96) 100%);
+        border: 1.5px solid rgba(251, 211, 125, 0.72);
+        box-shadow: inset 0 1px 0 rgba(254, 240, 138, 0.3), 0 6px 18px rgba(0, 0, 0, 0.5);
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .lb-my-caption {
+        font-size: 11px;
+        font-weight: 700;
+        color: #fde68a;
+        letter-spacing: 0.4px;
+      }
+
+      .lb-my-row {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .lb-my-rank {
+        font-family: var(--font-mono);
+        font-size: 15px;
+        font-weight: 800;
+        color: #fef08a;
+        padding: 4px 10px;
+        border-radius: 8px;
+        background: rgba(10, 8, 22, 0.72);
+        border: 1px solid rgba(251, 211, 125, 0.42);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+
       .lb-status {
         font-size: 13px;
-        color: var(--muted);
+        color: #cbd5e1;
         text-align: center;
-        padding: 20px 10px;
+        padding: 24px 12px;
       }
 
       .inline-note {
@@ -1485,6 +1761,16 @@
         .modal-card {
           padding: 18px;
         }
+        .lb-row {
+          grid-template-columns: 58px 1fr auto;
+          padding: 9px 11px;
+        }
+        .lb-rank-num {
+          font-size: 18px;
+        }
+        .lb-row.rank-1 .lb-rank-num {
+          font-size: 21px;
+        }
       }
     </style>
   </head>
@@ -1492,6 +1778,7 @@
     <div id="app">
       <canvas id="gameCanvas"></canvas>
 
+      <div class="fps-badge hidden" id="fpsCornerBadge" aria-live="off">60 FPS</div>
       <div class="banner-toast" id="bannerToast"></div>
 
       <!-- HUD -->
@@ -1520,15 +1807,10 @@
               <span id="hudCoins">0</span>
             </div>
 
-            <button class="icon-btn" id="btnMusic" aria-label="Музыка" title="Музыка">
-              <svg id="iconMusicOn" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M9 18V5l12-2v13"></path>
-                <circle cx="6" cy="18" r="3"></circle>
-                <circle cx="18" cy="16" r="3"></circle>
-              </svg>
-              <svg id="iconMusicOff" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none" aria-hidden="true">
-                <path d="M9 18V5l12-2v13"></path>
-                <line x1="2" y1="2" x2="22" y2="22"></line>
+            <button class="icon-btn" id="btnHudSettings" aria-label="Настройки" title="Настройки">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.79 1.02 1.51 1H21a2 2 0 1 1 0 4h-.09c-.72-.02-1.25.4-1.51 1Z"></path>
               </svg>
             </button>
 
@@ -1558,10 +1840,6 @@
                 <line x1="14" y1="10" x2="21" y2="3"></line>
                 <line x1="3" y1="21" x2="10" y2="14"></line>
               </svg>
-            </button>
-
-            <button class="icon-btn" id="btnFps" aria-label="FPS Счетчик" title="FPS Счетчик" style="font-family:var(--font-mono); font-size:11px; font-weight:700; width:auto; padding:0 8px;">
-              <span id="hudFpsText">60 FPS</span>
             </button>
 
             <button class="icon-btn" id="btnPause" aria-label="Пауза" title="Пауза">
@@ -1652,11 +1930,8 @@
             </div>
 
             <div class="btn-row">
-              <button class="btn btn-secondary" style="min-height: 42px; font-size: 12.5px" id="btnTitleSound">
-                <span id="titleSoundLabel">Звук: вкл</span>
-              </button>
-              <button class="btn btn-secondary" style="min-height: 42px; font-size: 12.5px" id="btnTitleMusic">
-                <span id="titleMusicLabel">Музыка: вкл</span>
+              <button class="btn btn-secondary" style="min-height: 42px; font-size: 12.5px" id="btnTitleSettings">
+                <span>Настройки</span>
               </button>
               <button class="btn btn-secondary" style="min-height: 42px; font-size: 12.5px" id="btnTitleFullscreen">
                 <span id="titleFsLabel">Во весь экран</span>
@@ -1691,7 +1966,7 @@
             <button class="btn btn-secondary" id="btnPauseLb">Лидеры</button>
           </div>
           <div class="btn-row">
-            <button class="btn btn-secondary" id="btnPauseMusic">Музыка</button>
+            <button class="btn btn-secondary" id="btnPauseSettings">Настройки</button>
             <button class="btn btn-secondary" id="btnPauseRestart">Заново</button>
             <button class="btn btn-secondary" id="btnPauseMenu">В меню</button>
           </div>
@@ -1796,13 +2071,97 @@
         </div>
       </div>
 
+      <!-- Settings Modal -->
+      <div class="overlay hidden" id="settingsOverlay">
+        <div class="modal-card" role="dialog" aria-modal="true" aria-label="Настройки">
+          <div class="modal-head">
+            <h2 class="modal-title">Настройки</h2>
+            <button class="icon-btn" id="btnCloseSettings" aria-label="Закрыть настройки">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+
+          <div class="settings-list">
+            <div class="setting-row">
+              <div class="setting-meta">
+                <div class="setting-name">Счётчик FPS</div>
+                <div class="setting-hint">Показывать частоту кадров на экране</div>
+              </div>
+              <button class="toggle-btn" id="btnSetFps">Вкл</button>
+            </div>
+
+            <div class="setting-row setting-col">
+              <div class="setting-meta">
+                <div class="setting-name">Оптимизация графики</div>
+                <div class="setting-hint">Эко снижает нагрузку на слабых телефонах без потери контента</div>
+              </div>
+              <div class="seg-group" id="perfSegGroup">
+                <button class="seg-btn" data-perf="eco" id="btnPerfEco">Эко</button>
+                <button class="seg-btn" data-perf="auto" id="btnPerfAuto">Авто</button>
+                <button class="seg-btn" data-perf="ultra" id="btnPerfUltra">Максимум</button>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-meta">
+                <div class="setting-name">Звуковые эффекты</div>
+                <div class="setting-hint">Крылья, монеты, столкновения</div>
+              </div>
+              <button class="toggle-btn" id="btnSetSound">Вкл</button>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-meta">
+                <div class="setting-name">Музыка полёта</div>
+                <div class="setting-hint">Фоновые мелодии биомов</div>
+              </div>
+              <button class="toggle-btn" id="btnSetMusic">Вкл</button>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-meta">
+                <div class="setting-name">Полноэкранный режим</div>
+                <div class="setting-hint">Развернуть игру на весь экран</div>
+              </div>
+              <button class="toggle-btn" id="btnSetFs">Открыть</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- Real-Player Leaderboard Modal -->
       <div class="overlay hidden" id="leaderboardOverlay">
-        <div class="wide-card" style="max-width: 640px" role="dialog" aria-modal="true" aria-label="Таблица лидеров">
+        <div class="wide-card lb-card" role="dialog" aria-modal="true" aria-label="Таблица лидеров">
+          <svg class="lb-cosmos-decor" viewBox="0 0 720 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <g fill="#f8fafc" opacity="0.65">
+              <circle cx="48" cy="64" r="1.4" />
+              <circle cx="132" cy="110" r="1" />
+              <circle cx="640" cy="78" r="1.6" />
+              <circle cx="678" cy="164" r="1.1" />
+              <circle cx="88" cy="430" r="1.3" />
+              <circle cx="622" cy="410" r="1.5" />
+              <circle cx="320" cy="42" r="1" />
+              <circle cx="490" cy="472" r="1.2" />
+            </g>
+            <!-- Left Floating Sky Island Silhouette -->
+            <g opacity="0.46" fill="#0f0b24">
+              <path d="M12 318 L66 312 L52 356 L30 374 L18 344 Z" />
+              <path d="M22 314 L34 294 L46 312 Z" fill="#1b153d" />
+            </g>
+            <!-- Right Floating Sky Island Silhouette -->
+            <g opacity="0.46" fill="#0f0b24">
+              <path d="M646 308 L708 316 L690 364 L668 380 L654 342 Z" />
+              <path d="M662 311 L676 286 L692 312 Z" fill="#1b153d" />
+            </g>
+          </svg>
+
           <div class="wide-header">
             <div>
               <h2 class="modal-title" style="font-size: 20px">Таблица лидеров</h2>
-              <div class="wide-sub">Только настоящие игроки · рейтинг по пройденной дистанции (м)</div>
+              <div class="wide-sub">Топ 200 настоящих игроков · рейтинг по дистанции полёта</div>
             </div>
             <button class="icon-btn" id="btnCloseLb" aria-label="Закрыть таблицу лидеров">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
@@ -1814,9 +2173,16 @@
 
           <div class="lb-body">
             <div class="auth-box" id="lbAuthBox"></div>
-            <div class="lb-table" id="lbTable">
-              <div class="lb-status">Загрузка таблицы лидеров...</div>
+            <div class="lb-frame">
+              <div class="lb-frame-inner">
+                <div class="lb-table-wrap">
+                  <div class="lb-table" id="lbTable">
+                    <div class="lb-status">Загрузка таблицы лидеров (Топ 200)...</div>
+                  </div>
+                </div>
+              </div>
             </div>
+            <div id="lbMyFooterContainer"></div>
           </div>
         </div>
       </div>
@@ -1840,6 +2206,7 @@
         getDoc,
         getDocFromServer,
         getDocs,
+        getCountFromServer,
         setDoc,
         query,
         where,
@@ -1996,6 +2363,8 @@
           nickname: '',
           muted: false,
           musicMuted: false,
+          showFps: true,
+          perfMode: 'auto',
           upgrades: {},
           quests: null,
           stats: { totalBosses: 0 },
@@ -2033,6 +2402,7 @@
             if (!quests || quests.dayKey !== todayKey() || quests.items.some((q) => q.type === 'destroy')) {
               quests = buildFreshQuests(quests?.series || 1);
             }
+            const validPerf = p.perfMode === 'eco' || p.perfMode === 'ultra' || p.perfMode === 'auto' ? p.perfMode : 'auto';
             return {
               coins: typeof p.coins === 'number' && p.coins >= 0 ? Math.floor(p.coins) : 0,
               bestDistance: typeof p.bestDistance === 'number' && p.bestDistance >= 0 ? Math.floor(p.bestDistance) : 0,
@@ -2043,6 +2413,8 @@
               nickname: typeof p.nickname === 'string' ? p.nickname : '',
               muted: Boolean(p.muted),
               musicMuted: Boolean(p.musicMuted),
+              showFps: typeof p.showFps === 'boolean' ? p.showFps : true,
+              perfMode: validPerf,
               upgrades: sanitizeUpgrades(p.upgrades),
               quests,
               stats: {
@@ -2470,7 +2842,7 @@
               collection(fbDb, path),
               where('bestDistance', '>=', 0),
               orderBy('bestDistance', 'desc'),
-              limit(100)
+              limit(200)
             );
             const snap = await getDocs(q);
             cachedLeaderboard = snap.docs.map((d) => d.data());
@@ -2951,468 +3323,901 @@
           ctx.restore();
         }
 
-        // Shared anatomical winged wyvern base with rich gradients & scale shading
-        function drawAnatomicalDragonBody(ctx, t, wp, onGround, pal) {
-          const { lift, fold } = wingFlapParams(wp);
+        // Pre-rendered cosmic nebula galaxy pattern (128x128 cached once for nebula_stella wings)
+        let nebulaWingCanvas = null;
+        let nebulaWingPattern = null;
+        function getNebulaWingPattern(ctx) {
+          if (nebulaWingPattern) return nebulaWingPattern;
+          if (!nebulaWingCanvas) {
+            nebulaWingCanvas = document.createElement('canvas');
+            nebulaWingCanvas.width = 128;
+            nebulaWingCanvas.height = 128;
+            const g = nebulaWingCanvas.getContext('2d');
+            if (g) {
+              g.fillStyle = '#090418';
+              g.fillRect(0, 0, 128, 128);
+              const blobs = [
+                [38, 44, 46, 'rgba(168, 85, 247, 0.55)'],
+                [90, 74, 48, 'rgba(219, 39, 119, 0.42)'],
+                [64, 96, 40, 'rgba(79, 70, 229, 0.48)'],
+                [24, 92, 34, 'rgba(192, 132, 252, 0.42)'],
+                [96, 28, 36, 'rgba(147, 51, 234, 0.52)'],
+              ];
+              for (const [bx, by, br, col] of blobs) {
+                const rg = g.createRadialGradient(bx, by, 2, bx, by, br);
+                rg.addColorStop(0, col);
+                rg.addColorStop(1, 'rgba(9, 4, 24, 0)');
+                g.fillStyle = rg;
+                g.beginPath();
+                g.arc(bx, by, br, 0, Math.PI * 2);
+                g.fill();
+              }
+              // Crisp star clusters
+              for (let i = 0; i < 42; i++) {
+                const sx = (i * 53 + 17) % 126;
+                const sy = (i * 89 + 31) % 126;
+                const r = i % 7 === 0 ? 1.5 : 0.75;
+                g.fillStyle = i % 5 === 0 ? '#f5d0fe' : '#ffffff';
+                g.beginPath();
+                g.arc(sx, sy, r, 0, Math.PI * 2);
+                g.fill();
+              }
+            }
+          }
+          if (nebulaWingCanvas) nebulaWingPattern = ctx.createPattern(nebulaWingCanvas, 'repeat');
+          return nebulaWingPattern;
+        }
 
-          // 1. Far Wing (darkened for depth + subtle membrane ribs)
+        // Helper for drawing a sharp 4-point starburst flare
+        function drawStarFlare(ctx, x, y, rx, ry, colorCore = '#ffffff', colorGlow = '#e879f9') {
           ctx.save();
-          ctx.translate(-2, -8);
+          ctx.translate(x, y);
+          const rg = ctx.createRadialGradient(0, 0, 0.5, 0, 0, Math.max(rx, ry) * 0.7);
+          rg.addColorStop(0, colorCore);
+          rg.addColorStop(0.35, colorGlow);
+          rg.addColorStop(1, 'rgba(168, 85, 247, 0)');
+          ctx.fillStyle = rg;
+          ctx.beginPath();
+          ctx.arc(0, 0, Math.max(rx, ry) * 0.7, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = colorCore;
+          ctx.beginPath();
+          ctx.moveTo(0, -ry);
+          ctx.quadraticCurveTo(rx * 0.12, -ry * 0.12, rx, 0);
+          ctx.quadraticCurveTo(rx * 0.12, ry * 0.12, 0, ry);
+          ctx.quadraticCurveTo(-rx * 0.12, ry * 0.12, -rx, 0);
+          ctx.quadraticCurveTo(-rx * 0.12, -ry * 0.12, 0, -ry);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Shared sculptural anatomical dragon chassis supporting radical silhouette & wing variety
+        function drawAnatomicalDragonBody(ctx, t, wp, onGround, pal, geom = {}) {
+          const { lift, fold } = wingFlapParams(wp);
+          const bLen = geom.bodyLen || 24;
+          const bH = geom.bodyH || 13.2;
+          const nLen = geom.neckLen || 18;
+          const nLift = geom.neckLift || -15;
+          const hLen = geom.headLen || 24;
+          const hH = geom.headH || 12.5;
+          const wSpan = geom.wingSpan || 40;
+          const wArch = geom.wingArch || -30;
+          const wStyle = geom.wingStyle || 'bat';
+          const tailSegs = geom.tailSegs || 9;
+          const tailStep = geom.tailStep || 6.6;
+          const tailTip = geom.tailTip || 'spade';
+          const hornStyle = geom.hornStyle || 'curved';
+
+          const tx0 = -bLen * 0.74;
+          const nx0 = bLen * 0.56;
+          const hx = nx0 + nLen;
+          const hy = nLift;
+
+          // 1. Far Wing (Layered silhouette behind torso)
+          ctx.save();
+          ctx.translate(-bLen * 0.08, -bH * 0.58);
           ctx.fillStyle = pal.wingFar;
           ctx.beginPath();
           ctx.moveTo(0, 0);
-          ctx.quadraticCurveTo(-12 * fold, -24 + lift * 0.75, -36 * fold, -20 + lift * 0.9);
-          ctx.quadraticCurveTo(-28 * fold, -6 + lift * 0.45, -14, 5);
+          if (wStyle === 'leaf') {
+            ctx.quadraticCurveTo(-wSpan * 0.35 * fold, wArch * 0.85 + lift * 0.75, -wSpan * 0.82 * fold, wArch * 0.48 + lift * 0.85);
+            ctx.quadraticCurveTo(-wSpan * 0.55 * fold, 4 + lift * 0.4, -10, 6);
+          } else if (wStyle === 'feathered') {
+            ctx.lineTo(-wSpan * 0.28 * fold, wArch * 0.85 + lift * 0.75);
+            ctx.lineTo(-wSpan * 0.92 * fold, wArch * 0.6 + lift * 0.9);
+            ctx.lineTo(-wSpan * 0.65 * fold, lift * 0.45);
+            ctx.lineTo(-10, 6);
+          } else {
+            ctx.quadraticCurveTo(-wSpan * 0.32 * fold, wArch * 0.82 + lift * 0.75, -wSpan * 0.92 * fold, wArch * 0.66 + lift * 0.9);
+            ctx.quadraticCurveTo(-wSpan * 0.68 * fold, -4 + lift * 0.45, -13, 5);
+          }
           ctx.closePath();
           ctx.fill();
-          ctx.strokeStyle = 'rgba(0, 0, 0, 0.28)';
-          ctx.lineWidth = 1.1;
-          ctx.beginPath();
-          ctx.moveTo(-8 * fold, -16 + lift * 0.55);
-          ctx.lineTo(-24 * fold, -8 + lift * 0.45);
-          ctx.stroke();
           ctx.restore();
 
-          // 2. Muscular Segmented Tail with Dorsal Crests
+          // 2. Smooth Continuous Tapered Muscular Tail (fast layered fills, zero per-segment gradients)
           const pts = [];
-          for (let i = 0; i <= 8; i++) {
-            const tx = -18 - i * 6.5;
-            const ty = 4 + Math.sin(t * 8.5 - i * 0.58) * (2.2 + i * 0.65);
-            pts.push([tx, ty]);
+          for (let i = 0; i <= tailSegs; i++) {
+            const frac = i / tailSegs;
+            const px = tx0 - i * tailStep;
+            const py = 3 + Math.sin(t * 8.2 - i * 0.55) * (2.2 + i * 0.72) + frac * 1.5;
+            const rad = (bH * 0.62) * (1 - frac * 0.76);
+            pts.push({ x: px, y: py, r: rad });
           }
-          for (let i = 8; i >= 1; i--) {
-            const rad = 8.4 - i * 0.75;
-            const g = ctx.createRadialGradient(pts[i][0], pts[i][1] - rad * 0.35, 1, pts[i][0], pts[i][1], rad);
-            g.addColorStop(0, pal.scaleHi);
-            g.addColorStop(0.6, pal.bodyMid);
-            g.addColorStop(1, pal.bodyDark);
-            ctx.fillStyle = g;
-            ctx.beginPath();
-            ctx.arc(pts[i][0], pts[i][1], rad, 0, Math.PI * 2);
-            ctx.fill();
 
-            if (pal.spikes) {
-              ctx.fillStyle = pal.horn;
+          // Tail body polygon
+          ctx.fillStyle = pal.bodyMid;
+          ctx.strokeStyle = pal.bodyDark;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(pts[0].x, pts[0].y - pts[0].r);
+          for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y - pts[i].r);
+          for (let i = pts.length - 1; i >= 0; i--) ctx.lineTo(pts[i].x, pts[i].y + pts[i].r);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          // Tail sunlit dorsal highlight + ventral ridge
+          ctx.strokeStyle = pal.scaleHi;
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.moveTo(pts[0].x, pts[0].y - pts[0].r * 0.68);
+          for (let i = 1; i < pts.length - 1; i++) ctx.lineTo(pts[i].x, pts[i].y - pts[i].r * 0.65);
+          ctx.stroke();
+
+          ctx.strokeStyle = pal.belly;
+          ctx.lineWidth = 2.0;
+          ctx.beginPath();
+          ctx.moveTo(pts[0].x, pts[0].y + pts[0].r * 0.72);
+          for (let i = 1; i < pts.length - 1; i++) ctx.lineTo(pts[i].x, pts[i].y + pts[i].r * 0.72);
+          ctx.stroke();
+
+          if (pal.spikes) {
+            ctx.fillStyle = pal.horn;
+            for (let i = 1; i < pts.length - 1; i += 1) {
+              const p = pts[i];
               ctx.beginPath();
-              ctx.moveTo(pts[i][0] - 2.2, pts[i][1] - rad + 1);
-              ctx.lineTo(pts[i][0] - 1.5, pts[i][1] - rad - 5);
-              ctx.lineTo(pts[i][0] + 3, pts[i][1] - rad + 1);
+              ctx.moveTo(p.x - 2.4, p.y - p.r + 0.5);
+              ctx.lineTo(p.x - 4.2, p.y - p.r - (5.8 - i * 0.35));
+              ctx.lineTo(p.x + 2.6, p.y - p.r + 0.5);
+              ctx.closePath();
               ctx.fill();
             }
           }
-          // Tail fin / spade
-          const tip = pts[8];
+
+          // Tail Tip Geometry
+          const tip = pts[pts.length - 1];
           ctx.fillStyle = pal.wingNear;
           ctx.strokeStyle = pal.bodyDark;
-          ctx.lineWidth = 1;
+          ctx.lineWidth = 1.1;
           ctx.beginPath();
-          ctx.moveTo(tip[0] + 2, tip[1]);
-          ctx.quadraticCurveTo(tip[0] - 8, tip[1] - 8.5, tip[0] - 17, tip[1]);
-          ctx.quadraticCurveTo(tip[0] - 8, tip[1] + 8.5, tip[0] + 2, tip[1]);
+          if (tailTip === 'twin') {
+            ctx.moveTo(tip.x + 2, tip.y);
+            ctx.lineTo(tip.x - 16, tip.y - 10);
+            ctx.lineTo(tip.x - 8, tip.y);
+            ctx.lineTo(tip.x - 16, tip.y + 10);
+          } else if (tailTip === 'leaf' || tailTip === 'fan') {
+            ctx.moveTo(tip.x + 2, tip.y);
+            ctx.quadraticCurveTo(tip.x - 8, tip.y - 11, tip.x - 20, tip.y - 2);
+            ctx.quadraticCurveTo(tip.x - 8, tip.y + 11, tip.x + 2, tip.y);
+          } else if (tailTip === 'feather') {
+            ctx.moveTo(tip.x + 2, tip.y);
+            ctx.lineTo(tip.x - 17, tip.y - 8);
+            ctx.lineTo(tip.x - 12, tip.y - 2);
+            ctx.lineTo(tip.x - 21, tip.y);
+            ctx.lineTo(tip.x - 12, tip.y + 2);
+            ctx.lineTo(tip.x - 17, tip.y + 8);
+          } else {
+            ctx.moveTo(tip.x + 2, tip.y);
+            ctx.quadraticCurveTo(tip.x - 8, tip.y - 8.5, tip.x - 18, tip.y);
+            ctx.quadraticCurveTo(tip.x - 8, tip.y + 8.5, tip.x + 2, tip.y);
+          }
+          ctx.closePath();
           ctx.fill();
           ctx.stroke();
 
-          // 3. Running / Tucked Far Hind & Fore Limbs
+          // 3. Far Hind Leg (Darkened anatomical femur + shin + foot)
           const stride = onGround ? Math.sin(t * 14) * 7 : -3;
           ctx.strokeStyle = pal.bodyDark;
-          ctx.lineWidth = 6.2;
+          ctx.lineWidth = Math.max(4.5, bH * 0.45);
           ctx.lineCap = 'round';
           ctx.lineJoin = 'round';
           ctx.beginPath();
-          ctx.moveTo(-7, 10);
-          ctx.lineTo(-11 - stride * 0.5, 18);
-          ctx.lineTo(-5 - stride, 24);
+          ctx.moveTo(-bLen * 0.28, bH * 0.65);
+          ctx.lineTo(-bLen * 0.44 - stride * 0.45, bH * 1.25);
+          ctx.lineTo(-bLen * 0.22 - stride, bH * 1.72);
           ctx.stroke();
 
-          // 4. Muscular Chest & Torso with 3D Cylindrical Shading
-          const torsoGrad = ctx.createLinearGradient(-6, -15, 4, 17);
+          // 4. Sculpted Muscular Torso + Shoulder Deltoid + Plated Belly
+          const torsoGrad = ctx.createLinearGradient(-4, -bH * 1.1, 4, bH * 1.2);
           torsoGrad.addColorStop(0, pal.scaleHi);
-          torsoGrad.addColorStop(0.45, pal.bodyMid);
-          torsoGrad.addColorStop(0.85, pal.bodyDark);
+          torsoGrad.addColorStop(0.42, pal.bodyMid);
           torsoGrad.addColorStop(1, pal.bodyDark);
           ctx.fillStyle = torsoGrad;
           ctx.beginPath();
-          ctx.ellipse(0, 2, 23.5, 13.8, -0.14, 0, Math.PI * 2);
+          ctx.ellipse(0, 1.5, bLen, bH, -0.12, 0, Math.PI * 2);
           ctx.fill();
-
-          // Top dorsal rim highlight
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
-          ctx.lineWidth = 1.4;
-          ctx.beginPath();
-          ctx.ellipse(0, -1, 19, 8.5, -0.14, Math.PI * 1.12, Math.PI * 1.88);
+          ctx.strokeStyle = pal.bodyDark;
+          ctx.lineWidth = 1.25;
           ctx.stroke();
 
-          // Plated Belly Scutes
+          // Ribbed Plated Belly Scutes
           ctx.fillStyle = pal.belly;
-          for (let i = -2; i <= 2; i++) {
+          for (let i = -3; i <= 3; i++) {
+            const sx = (i / 3.4) * bLen * 0.72;
+            const sy = bH * 0.74 - Math.abs(i) * (bH * 0.09);
             ctx.beginPath();
-            ctx.ellipse(i * 6.5, 10.2 - Math.abs(i) * 0.9, 4.6, 2.3, -0.18, 0, Math.PI * 2);
+            ctx.ellipse(sx, sy, bLen * 0.14, bH * 0.17, -0.15, 0, Math.PI * 2);
             ctx.fill();
           }
 
-          // Layered Anatomical Scale Arcs on Flank
+          // Layered Overlapping Scales along Flank
           ctx.strokeStyle = pal.scaleLine;
           ctx.lineWidth = 1.05;
           for (let row = 0; row < 2; row++) {
-            for (let col = -12; col <= 10; col += 6) {
+            for (let col = -bLen * 0.55; col <= bLen * 0.48; col += 6.2) {
               ctx.beginPath();
-              ctx.arc(col + row * 3, -3 + row * 5, 3.2, 0.2, Math.PI - 0.2);
+              ctx.arc(col + row * 3, -bH * 0.24 + row * (bH * 0.34), 3.1, 0.2, Math.PI - 0.2);
               ctx.stroke();
             }
           }
 
-          // Near muscular hind leg + claws
+          // Muscular Thigh + Articulated Ankle + 3-Claw Talons
+          ctx.fillStyle = pal.bodyMid;
+          ctx.beginPath();
+          ctx.ellipse(-bLen * 0.3, bH * 0.48, bLen * 0.24, bH * 0.42, 0.25, 0, Math.PI * 2);
+          ctx.fill();
           ctx.strokeStyle = pal.bodyMid;
-          ctx.lineWidth = 6.6;
+          ctx.lineWidth = Math.max(4.8, bH * 0.48);
           ctx.beginPath();
-          ctx.moveTo(-6, 10);
-          ctx.lineTo(-10 + stride * 0.5, 18);
-          ctx.lineTo(-4 + stride, 24);
-          ctx.stroke();
-          // Forearm tucked / striding
-          ctx.lineWidth = 4.2;
-          ctx.beginPath();
-          ctx.moveTo(11, 8);
-          ctx.lineTo(15 + (onGround ? -stride * 0.35 : -2), 16);
-          ctx.lineTo(19 + (onGround ? -stride * 0.5 : 1), 20);
-          ctx.stroke();
-          ctx.strokeStyle = pal.horn;
-          ctx.lineWidth = 1.8;
-          ctx.beginPath();
-          ctx.moveTo(-4 + stride, 24);
-          ctx.lineTo(2 + stride, 25);
-          ctx.moveTo(19 + (onGround ? -stride * 0.5 : 1), 20);
-          ctx.lineTo(23 + (onGround ? -stride * 0.5 : 1), 21);
+          ctx.moveTo(-bLen * 0.28, bH * 0.7);
+          ctx.lineTo(-bLen * 0.42 + stride * 0.45, bH * 1.28);
+          ctx.lineTo(-bLen * 0.18 + stride, bH * 1.72);
           ctx.stroke();
 
-          // 5. Curved Muscular Neck with Throat Plates & Sculpted Head
-          const neckGrad = ctx.createLinearGradient(12, -17, 28, 7);
+          // Forelimb Shoulder + Clawed Hand
+          ctx.lineWidth = Math.max(3.4, bH * 0.31);
+          ctx.beginPath();
+          ctx.moveTo(bLen * 0.42, bH * 0.5);
+          ctx.lineTo(bLen * 0.58 + (onGround ? -stride * 0.35 : -2), bH * 1.15);
+          ctx.lineTo(bLen * 0.72 + (onGround ? -stride * 0.5 : 2), bH * 1.46);
+          ctx.stroke();
+
+          // Sharp Talons on Fore & Hind Feet
+          ctx.strokeStyle = pal.horn;
+          ctx.lineWidth = 1.7;
+          ctx.beginPath();
+          ctx.moveTo(-bLen * 0.18 + stride, bH * 1.72);
+          ctx.lineTo(-bLen * 0.18 + stride + 5.5, bH * 1.8);
+          ctx.moveTo(-bLen * 0.18 + stride, bH * 1.72);
+          ctx.lineTo(-bLen * 0.18 + stride + 4, bH * 1.88);
+          ctx.moveTo(bLen * 0.72 + (onGround ? -stride * 0.5 : 2), bH * 1.46);
+          ctx.lineTo(bLen * 0.72 + (onGround ? -stride * 0.5 : 2) + 4.5, bH * 1.54);
+          ctx.stroke();
+
+          // 5. Curved Muscular Neck + Armored Throat Scutes
+          const neckGrad = ctx.createLinearGradient(nx0, hy, hx, 6);
           neckGrad.addColorStop(0, pal.scaleHi);
-          neckGrad.addColorStop(0.6, pal.bodyMid);
+          neckGrad.addColorStop(0.55, pal.bodyMid);
           neckGrad.addColorStop(1, pal.bodyDark);
           ctx.fillStyle = neckGrad;
           ctx.beginPath();
-          ctx.moveTo(13, -3);
-          ctx.quadraticCurveTo(22, -15, 29, -15);
-          ctx.lineTo(31, -5);
-          ctx.quadraticCurveTo(21, 5, 14, 9);
+          ctx.moveTo(nx0 - 3, -bH * 0.38);
+          ctx.quadraticCurveTo(nx0 + nLen * 0.45, hy - 3, hx + 2, hy - 2);
+          ctx.lineTo(hx + 4, hy + 8);
+          ctx.quadraticCurveTo(nx0 + nLen * 0.45, 7, nx0 - 1, bH * 0.62);
           ctx.closePath();
           ctx.fill();
+          ctx.strokeStyle = pal.bodyDark;
+          ctx.lineWidth = 1.1;
+          ctx.stroke();
 
-          // Head & Jaw with 3D Gradient
-          const headGrad = ctx.createLinearGradient(22, -19, 47, -2);
+          // Neck Throat Scute Plates
+          ctx.strokeStyle = pal.belly;
+          ctx.lineWidth = 1.6;
+          for (let i = 1; i <= 3; i++) {
+            const frac = i / 4;
+            const sx = nx0 + nLen * frac;
+            const sy = (1 - frac) * (bH * 0.45) + frac * (hy + 6);
+            ctx.beginPath();
+            ctx.moveTo(sx - 2, sy - 1.5);
+            ctx.lineTo(sx + 3, sy + 2);
+            ctx.stroke();
+          }
+
+          // 6. Sculpted Anatomical Dragon Skull, Brow Ridge, Snout & Fangs
+          const headGrad = ctx.createLinearGradient(hx - 4, hy - hH * 0.75, hx + hLen, hy + hH * 0.55);
           headGrad.addColorStop(0, pal.scaleHi);
           headGrad.addColorStop(0.55, pal.bodyMid);
           headGrad.addColorStop(1, pal.bodyDark);
           ctx.fillStyle = headGrad;
           ctx.beginPath();
-          ctx.moveTo(22, -18.5);
-          ctx.lineTo(44.5, -14.2);
-          ctx.lineTo(47.5, -9);
-          ctx.lineTo(33.5, -7);
-          ctx.lineTo(43.5, -3);
-          ctx.lineTo(24, -4);
+          ctx.moveTo(hx - 5, hy - hH * 0.68);
+          ctx.lineTo(hx + hLen * 0.78, hy - hH * 0.38);
+          ctx.lineTo(hx + hLen * 0.96, hy + hH * 0.04);
+          ctx.lineTo(hx + hLen * 0.36, hy + hH * 0.16);
+          ctx.lineTo(hx + hLen * 0.76, hy + hH * 0.46);
+          ctx.lineTo(hx - 3, hy + hH * 0.42);
           ctx.closePath();
           ctx.fill();
           ctx.strokeStyle = pal.bodyDark;
           ctx.lineWidth = 1.25;
           ctx.stroke();
 
-          // Subtle Snout Fangs + Brow Ridge + Cheek Spike
+          // Interlocking Sharp Fangs
           ctx.fillStyle = '#f8fafc';
           ctx.beginPath();
-          ctx.moveTo(39, -7.8);
-          ctx.lineTo(40.2, -5.2);
-          ctx.lineTo(41.5, -7.8);
-          ctx.moveTo(43.5, -8.2);
-          ctx.lineTo(44.6, -5.8);
-          ctx.lineTo(45.7, -8.2);
+          ctx.moveTo(hx + hLen * 0.52, hy + hH * 0.12);
+          ctx.lineTo(hx + hLen * 0.57, hy + hH * 0.34);
+          ctx.lineTo(hx + hLen * 0.62, hy + hH * 0.12);
+          ctx.moveTo(hx + hLen * 0.72, hy + hH * 0.08);
+          ctx.lineTo(hx + hLen * 0.77, hy + hH * 0.28);
+          ctx.lineTo(hx + hLen * 0.82, hy + hH * 0.08);
           ctx.fill();
 
+          // Sculpted Brow Ridge + Nostril
           ctx.strokeStyle = pal.scaleHi;
           ctx.lineWidth = 1.5;
           ctx.beginPath();
-          ctx.moveTo(28, -15.2);
-          ctx.lineTo(37, -14.5);
+          ctx.moveTo(hx + 2, hy - hH * 0.38);
+          ctx.lineTo(hx + hLen * 0.48, hy - hH * 0.32);
           ctx.stroke();
 
-          // Nostril
           ctx.fillStyle = pal.bodyDark;
           ctx.beginPath();
-          ctx.arc(43.5, -12, 1.2, 0, Math.PI * 2);
+          ctx.arc(hx + hLen * 0.78, hy - hH * 0.16, 1.25, 0, Math.PI * 2);
           ctx.fill();
 
-          // Horns + Cheek Spur
+          // Species-Specific Horn Crowns
           ctx.strokeStyle = pal.horn;
-          ctx.lineWidth = 3.2;
+          ctx.lineCap = 'round';
+          ctx.lineWidth = 3.1;
           ctx.beginPath();
-          ctx.moveTo(25, -17);
-          ctx.quadraticCurveTo(16, -29.5, 7, -28.5);
-          ctx.moveTo(29, -16);
-          ctx.quadraticCurveTo(23, -24.5, 16, -25.5);
+          if (hornStyle === 'antler') {
+            ctx.moveTo(hx - 1, hy - hH * 0.55);
+            ctx.quadraticCurveTo(hx - 9, hy - hH * 1.45, hx - 16, hy - hH * 1.65);
+            ctx.moveTo(hx - 7, hy - hH * 1.15);
+            ctx.lineTo(hx - 2, hy - hH * 1.6);
+            ctx.moveTo(hx - 11, hy - hH * 1.4);
+            ctx.lineTo(hx - 19, hy - hH * 1.25);
+          } else if (hornStyle === 'crown' || hornStyle === 'diadem') {
+            ctx.moveTo(hx - 1, hy - hH * 0.55);
+            ctx.quadraticCurveTo(hx - 11, hy - hH * 1.65, hx - 23, hy - hH * 1.55);
+            ctx.moveTo(hx + 3, hy - hH * 0.5);
+            ctx.quadraticCurveTo(hx - 3, hy - hH * 1.35, hx - 13, hy - hH * 1.25);
+            ctx.moveTo(hx + 6, hy - hH * 0.45);
+            ctx.lineTo(hx + 1, hy - hH * 1.15);
+          } else if (hornStyle === 'swept') {
+            ctx.moveTo(hx, hy - hH * 0.55);
+            ctx.quadraticCurveTo(hx - 14, hy - hH * 0.9, hx - 26, hy - hH * 0.72);
+            ctx.moveTo(hx + 3, hy - hH * 0.45);
+            ctx.quadraticCurveTo(hx - 7, hy - hH * 0.65, hx - 17, hy - hH * 0.52);
+          } else if (hornStyle === 'icicle') {
+            ctx.moveTo(hx, hy - hH * 0.55);
+            ctx.lineTo(hx - 17, hy - hH * 1.65);
+            ctx.moveTo(hx + 3, hy - hH * 0.48);
+            ctx.lineTo(hx - 9, hy - hH * 1.35);
+          } else {
+            ctx.moveTo(hx - 1, hy - hH * 0.55);
+            ctx.quadraticCurveTo(hx - 10, hy - hH * 1.45, hx - 19, hy - hH * 1.35);
+            ctx.moveTo(hx + 3, hy - hH * 0.48);
+            ctx.quadraticCurveTo(hx - 4, hy - hH * 1.15, hx - 11, hy - hH * 1.18);
+          }
           ctx.stroke();
+
+          // Cheek Spur
           ctx.lineWidth = 2;
           ctx.beginPath();
-          ctx.moveTo(24, -8);
-          ctx.lineTo(18, -6);
+          ctx.moveTo(hx - 2, hy + hH * 0.14);
+          ctx.lineTo(hx - 9, hy + hH * 0.3);
           ctx.stroke();
 
-          drawRealisticEye(ctx, 33, -12.5, 2.8, pal.eye, true, t);
+          drawRealisticEye(ctx, hx + hLen * 0.28, hy - hH * 0.15, 2.75, pal.eye, hornStyle !== 'crown', t);
 
-          // 6. Near Wing (Translucent Subsurface Membrane + Capillary Veins + Articulated Finger Spars)
+          // 7. Near Wing (Species-specific geometry: Bat / Leaf / Swallow / Feathered / Aquatic / Seraph)
           ctx.save();
-          ctx.translate(-1, -6);
-          const wingGrad = ctx.createLinearGradient(0, -28 + lift, -36, 4);
+          ctx.translate(-1, -bH * 0.44);
+          const wingGrad = ctx.createLinearGradient(0, wArch + lift, -wSpan, 5);
           wingGrad.addColorStop(0, pal.wingNear);
           wingGrad.addColorStop(1, pal.wingEdge);
           ctx.fillStyle = wingGrad;
-          ctx.beginPath();
-          ctx.moveTo(0, 0);
-          ctx.lineTo(-10 * fold, -29 + lift);
-          ctx.quadraticCurveTo(-24 * fold, -27 + lift * 1.1, -39 * fold, -21 + lift * 1.15);
-          ctx.quadraticCurveTo(-30 * fold, -12 + lift * 0.75, -29 * fold, -7 + lift * 0.65);
-          ctx.quadraticCurveTo(-21 * fold, -5 + lift * 0.45, -19 * fold, -2 + lift * 0.4);
-          ctx.quadraticCurveTo(-12, 2, -9, 5);
-          ctx.closePath();
-          ctx.fill();
 
-          // Subtle Wing Membrane Veins
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
-          ctx.lineWidth = 0.9;
-          ctx.beginPath();
-          ctx.moveTo(-16 * fold, -20 + lift * 0.72);
-          ctx.quadraticCurveTo(-22 * fold, -13 + lift * 0.62, -26 * fold, -8 + lift * 0.55);
-          ctx.moveTo(-12 * fold, -14 + lift * 0.5);
-          ctx.quadraticCurveTo(-15 * fold, -7 + lift * 0.42, -16 * fold, -1 + lift * 0.35);
-          ctx.stroke();
+          if (wStyle === 'leaf') {
+            // Broad botanical veined leaf wing
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.quadraticCurveTo(-wSpan * 0.32 * fold, wArch * 1.05 + lift, -wSpan * 0.92 * fold, wArch * 0.45 + lift * 1.1);
+            ctx.quadraticCurveTo(-wSpan * 0.65 * fold, 8 + lift * 0.55, -8, 6);
+            ctx.closePath();
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(236, 252, 203, 0.42)';
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.quadraticCurveTo(-wSpan * 0.45 * fold, wArch * 0.42 + lift * 0.6, -wSpan * 0.88 * fold, wArch * 0.45 + lift * 1.08);
+            ctx.moveTo(-wSpan * 0.32 * fold, wArch * 0.45 + lift * 0.5);
+            ctx.lineTo(-wSpan * 0.46 * fold, wArch * 0.8 + lift * 0.8);
+            ctx.moveTo(-wSpan * 0.48 * fold, wArch * 0.44 + lift * 0.68);
+            ctx.lineTo(-wSpan * 0.58 * fold, lift * 0.55 + 2);
+            ctx.stroke();
+          } else if (wStyle === 'swallow') {
+            // Razor-sharp swept desert glider wing
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(-wSpan * 0.24 * fold, wArch * 0.92 + lift);
+            ctx.quadraticCurveTo(-wSpan * 0.62 * fold, wArch * 0.88 + lift * 1.1, -wSpan * 1.08 * fold, wArch * 0.58 + lift * 1.18);
+            ctx.quadraticCurveTo(-wSpan * 0.68 * fold, -4 + lift * 0.6, -wSpan * 0.36 * fold, 2 + lift * 0.4);
+            ctx.lineTo(-9, 5);
+            ctx.closePath();
+            ctx.fill();
+          } else if (wStyle === 'feathered') {
+            // Layered eagle/falcon feathered wing with fingered pinions
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(-wSpan * 0.28 * fold, wArch * 0.96 + lift);
+            ctx.lineTo(-wSpan * 0.98 * fold, wArch * 0.72 + lift * 1.15);
+            ctx.lineTo(-wSpan * 0.82 * fold, wArch * 0.36 + lift * 0.9);
+            ctx.lineTo(-wSpan * 0.9 * fold, wArch * 0.16 + lift * 0.78);
+            ctx.lineTo(-wSpan * 0.62 * fold, lift * 0.55);
+            ctx.lineTo(-wSpan * 0.38 * fold, 4 + lift * 0.35);
+            ctx.lineTo(-10, 5);
+            ctx.closePath();
+            ctx.fill();
+            // Layered covert feather arcs
+            ctx.strokeStyle = 'rgba(224, 242, 254, 0.42)';
+            ctx.lineWidth = 1.25;
+            for (let row = 0; row < 2; row++) {
+              ctx.beginPath();
+              for (let f = 1; f <= 4; f++) {
+                const fx = -f * (wSpan * 0.18) * fold;
+                const fy = (wArch * (0.68 - row * 0.24)) + lift * (0.75 - row * 0.15) + f * 2;
+                ctx.moveTo(fx, fy);
+                ctx.lineTo(fx - 7 * fold, fy + 8);
+              }
+              ctx.stroke();
+            }
+          } else if (wStyle === 'aquatic') {
+            // Fanning webbed sea-fin wing with glowing fin rays
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.quadraticCurveTo(-wSpan * 0.22 * fold, wArch * 0.95 + lift, -wSpan * 0.9 * fold, wArch * 0.65 + lift * 1.1);
+            ctx.quadraticCurveTo(-wSpan * 0.76 * fold, wArch * 0.22 + lift * 0.7, -wSpan * 0.62 * fold, lift * 0.45 + 3);
+            ctx.quadraticCurveTo(-wSpan * 0.35 * fold, 7 + lift * 0.25, -10, 6);
+            ctx.closePath();
+            ctx.fill();
+            ctx.strokeStyle = pal.horn;
+            ctx.lineWidth = 1.3;
+            ctx.beginPath();
+            for (let r = 1; r <= 4; r++) {
+              ctx.moveTo(-2, -1);
+              ctx.quadraticCurveTo(
+                -wSpan * 0.35 * fold,
+                wArch * (1 - r * 0.2) * 0.6 + lift * 0.65,
+                -wSpan * (0.9 - r * 0.14) * fold,
+                wArch * (0.72 - r * 0.18) + lift * (1.1 - r * 0.16)
+              );
+            }
+            ctx.stroke();
+          } else {
+            // Classic scalloped wyvern/seraph bat wing with articulated fingers
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(-wSpan * 0.25 * fold, wArch + lift);
+            ctx.quadraticCurveTo(-wSpan * 0.62 * fold, wArch * 0.92 + lift * 1.1, -wSpan * fold, wArch * 0.72 + lift * 1.15);
+            ctx.quadraticCurveTo(-wSpan * 0.76 * fold, wArch * 0.4 + lift * 0.75, -wSpan * 0.73 * fold, wArch * 0.22 + lift * 0.65);
+            ctx.quadraticCurveTo(-wSpan * 0.54 * fold, wArch * 0.18 + lift * 0.45, -wSpan * 0.48 * fold, -2 + lift * 0.4);
+            ctx.quadraticCurveTo(-12, 3, -9, 5);
+            ctx.closePath();
+            ctx.fill();
 
-          // Wing arm & finger bones + leading edge sheen
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
+            ctx.lineWidth = 0.95;
+            ctx.beginPath();
+            ctx.moveTo(-wSpan * 0.4 * fold, wArch * 0.66 + lift * 0.72);
+            ctx.quadraticCurveTo(-wSpan * 0.55 * fold, wArch * 0.42 + lift * 0.62, -wSpan * 0.65 * fold, wArch * 0.26 + lift * 0.55);
+            ctx.stroke();
+          }
+
+          // Wing Leading Bone Spar + Highlight + Finger Ribs + Thumb Spur
           ctx.strokeStyle = pal.bodyDark;
           ctx.lineWidth = 2.8;
           ctx.beginPath();
           ctx.moveTo(0, 0);
-          ctx.lineTo(-10 * fold, -29 + lift);
-          ctx.lineTo(-39 * fold, -21 + lift * 1.15);
+          ctx.lineTo(-wSpan * 0.25 * fold, wArch + lift);
+          ctx.lineTo(-wSpan * fold, wArch * 0.72 + lift * 1.15);
           ctx.stroke();
+
           ctx.strokeStyle = pal.scaleHi;
           ctx.lineWidth = 1.1;
           ctx.beginPath();
           ctx.moveTo(-1, -1);
-          ctx.lineTo(-10 * fold, -29 + lift);
+          ctx.lineTo(-wSpan * 0.25 * fold, wArch + lift);
           ctx.stroke();
-          ctx.strokeStyle = pal.bodyDark;
-          ctx.lineWidth = 1.4;
-          ctx.beginPath();
-          ctx.moveTo(-10 * fold, -29 + lift);
-          ctx.lineTo(-29 * fold, -7 + lift * 0.65);
-          ctx.moveTo(-10 * fold, -29 + lift);
-          ctx.lineTo(-19 * fold, -2 + lift * 0.4);
-          ctx.stroke();
-          // Wing thumb claw
+
+          if (wStyle === 'bat' || wStyle === 'seraph' || wStyle === 'swallow') {
+            ctx.strokeStyle = pal.bodyDark;
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.moveTo(-wSpan * 0.25 * fold, wArch + lift);
+            ctx.lineTo(-wSpan * 0.73 * fold, wArch * 0.22 + lift * 0.65);
+            ctx.moveTo(-wSpan * 0.25 * fold, wArch + lift);
+            ctx.lineTo(-wSpan * 0.48 * fold, -2 + lift * 0.4);
+            ctx.stroke();
+          }
+
+          // Wing Thumb Claw Spur
           ctx.fillStyle = pal.horn;
           ctx.beginPath();
-          ctx.moveTo(-10 * fold, -29 + lift);
-          ctx.lineTo(-6 * fold, -34 + lift);
-          ctx.lineTo(-12 * fold, -27 + lift);
+          ctx.moveTo(-wSpan * 0.25 * fold, wArch + lift);
+          ctx.lineTo(-wSpan * 0.15 * fold, wArch - 5 + lift);
+          ctx.lineTo(-wSpan * 0.3 * fold, wArch + 2 + lift);
+          ctx.closePath();
           ctx.fill();
           ctx.restore();
         }
 
-        // 1. FOREST LEAF DRAKE (Small 0.74x — mossy bark + leafy veined wings + branch antlers)
+        // 1. FOREST LEAF DRAKE (Small 0.74x — compact body, veined leaf wings, stag antlers + foliage buds)
         function renderLeafDrake(ctx, t, wp, onGround) {
-          drawAnatomicalDragonBody(ctx, t, wp * 1.25, onGround, {
-            scaleHi: '#4d7c49',
-            bodyMid: '#2f5c39',
-            bodyDark: '#1b3824',
-            belly: '#a3b18a',
-            scaleLine: 'rgba(187, 247, 208, 0.25)',
-            wingNear: 'rgba(101, 163, 13, 0.82)',
-            wingEdge: 'rgba(217, 119, 6, 0.72)',
-            wingFar: 'rgba(54, 83, 20, 0.72)',
-            horn: '#854d0e',
-            eye: '#fde047',
-            spikes: true,
-          });
-          // Extra leafy antler twigs
-          ctx.strokeStyle = '#78350f';
-          ctx.lineWidth = 2;
+          drawAnatomicalDragonBody(
+            ctx,
+            t,
+            wp * 1.25,
+            onGround,
+            {
+              scaleHi: '#65a30d',
+              bodyMid: '#2f5c39',
+              bodyDark: '#14301d',
+              belly: '#bef264',
+              scaleLine: 'rgba(187, 247, 208, 0.28)',
+              wingNear: 'rgba(101, 163, 13, 0.88)',
+              wingEdge: 'rgba(217, 119, 6, 0.76)',
+              wingFar: 'rgba(54, 83, 20, 0.75)',
+              horn: '#92400e',
+              eye: '#fde047',
+              spikes: false,
+            },
+            {
+              bodyLen: 18,
+              bodyH: 10.5,
+              neckLen: 13,
+              neckLift: -11,
+              headLen: 20,
+              headH: 10.8,
+              wingSpan: 34,
+              wingArch: -25,
+              wingStyle: 'leaf',
+              tailSegs: 6,
+              tailStep: 6.2,
+              tailTip: 'leaf',
+              hornStyle: 'antler',
+            }
+          );
+          // Leaf buds on antlers
+          ctx.fillStyle = '#84cc16';
           ctx.beginPath();
-          ctx.moveTo(16, -25);
-          ctx.lineTo(12, -33);
-          ctx.moveTo(14, -29);
-          ctx.lineTo(20, -32);
-          ctx.stroke();
+          ctx.ellipse(15, -28, 3.2, 1.7, -0.4, 0, Math.PI * 2);
+          ctx.ellipse(23, -27, 2.8, 1.5, 0.3, 0, Math.PI * 2);
+          ctx.fill();
         }
 
-        // 2. SAND SWIFT (Small+ 0.84x — sleek golden-ochre + swallow wings + turquoise crest)
+        // 2. SAND SWIFT (Small+ 0.84x — slim aerodynamic desert glider, huge swallow wings, turquoise crest)
         function renderSandSwift(ctx, t, wp, onGround) {
           const { lift } = wingFlapParams(wp * 1.15);
-          drawAnatomicalDragonBody(ctx, t, wp * 1.15, onGround, {
-            scaleHi: '#eab308',
-            bodyMid: '#b45309',
-            bodyDark: '#78350f',
-            belly: '#fde68a',
-            scaleLine: 'rgba(254, 243, 199, 0.3)',
-            wingNear: 'rgba(217, 119, 6, 0.84)',
-            wingEdge: 'rgba(20, 184, 166, 0.72)',
-            wingFar: 'rgba(120, 53, 15, 0.72)',
-            horn: '#0d9488',
-            eye: '#38bdf8',
-            spikes: false,
-          });
-          // Swept crest sail behind head
-          ctx.fillStyle = 'rgba(20, 184, 166, 0.8)';
+          drawAnatomicalDragonBody(
+            ctx,
+            t,
+            wp * 1.15,
+            onGround,
+            {
+              scaleHi: '#facc15',
+              bodyMid: '#b45309',
+              bodyDark: '#682c0b',
+              belly: '#fef08a',
+              scaleLine: 'rgba(254, 243, 199, 0.34)',
+              wingNear: 'rgba(217, 119, 6, 0.86)',
+              wingEdge: 'rgba(20, 184, 166, 0.82)',
+              wingFar: 'rgba(120, 53, 15, 0.75)',
+              horn: '#0d9488',
+              eye: '#38bdf8',
+              spikes: false,
+            },
+            {
+              bodyLen: 21,
+              bodyH: 9.6,
+              neckLen: 21,
+              neckLift: -13,
+              headLen: 27,
+              headH: 10.5,
+              wingSpan: 48,
+              wingArch: -32,
+              wingStyle: 'swallow',
+              tailSegs: 10,
+              tailStep: 7.2,
+              tailTip: 'spade',
+              hornStyle: 'swept',
+            }
+          );
+          // Turquoise aerodynamic head crest sail
+          ctx.fillStyle = 'rgba(20, 184, 166, 0.85)';
           ctx.beginPath();
-          ctx.moveTo(22, -16);
-          ctx.lineTo(6, -24 + lift * 0.1);
-          ctx.lineTo(18, -8);
+          ctx.moveTo(31, -17);
+          ctx.lineTo(10, -24 + lift * 0.08);
+          ctx.lineTo(25, -8);
           ctx.closePath();
           ctx.fill();
         }
 
-        // 3. CLIFF WYVERN (Medium 1.0x — classic granite & crimson mountain dragon)
+        // 3. CLIFF WYVERN (Medium 1.0x — heavy muscular alpine wyvern with serrated granite & crimson scales)
         function renderCliffWyvern(ctx, t, wp, onGround, boostGlow) {
-          drawAnatomicalDragonBody(ctx, t, wp, onGround, {
-            scaleHi: '#b91c1c',
-            bodyMid: '#7f1d1d',
-            bodyDark: '#3f1518',
-            belly: '#d6a36b',
-            scaleLine: 'rgba(252, 165, 165, 0.25)',
-            wingNear: 'rgba(185, 28, 28, 0.86)',
-            wingEdge: 'rgba(245, 158, 11, 0.72)',
-            wingFar: 'rgba(69, 10, 10, 0.8)',
-            horn: '#e7e5e4',
-            eye: '#fbbf24',
-            spikes: true,
-          });
+          drawAnatomicalDragonBody(
+            ctx,
+            t,
+            wp,
+            onGround,
+            {
+              scaleHi: '#dc2626',
+              bodyMid: '#7f1d1d',
+              bodyDark: '#3b1114',
+              belly: '#eab38f',
+              scaleLine: 'rgba(252, 165, 165, 0.28)',
+              wingNear: 'rgba(185, 28, 28, 0.9)',
+              wingEdge: 'rgba(245, 158, 11, 0.78)',
+              wingFar: 'rgba(69, 10, 10, 0.82)',
+              horn: '#e7e5e4',
+              eye: '#fbbf24',
+              spikes: true,
+            },
+            {
+              bodyLen: 24.5,
+              bodyH: 14,
+              neckLen: 16.5,
+              neckLift: -15,
+              headLen: 24,
+              headH: 13,
+              wingSpan: 41,
+              wingArch: -30,
+              wingStyle: 'bat',
+              tailSegs: 8,
+              tailStep: 6.8,
+              tailTip: 'spade',
+              hornStyle: 'curved',
+            }
+          );
           if (boostGlow > 0) {
-            ctx.fillStyle = `rgba(251, 146, 60, ${boostGlow * 0.7})`;
+            ctx.fillStyle = `rgba(251, 146, 60, ${boostGlow * 0.65})`;
             ctx.beginPath();
-            ctx.arc(46, -8, 6, 0, Math.PI * 2);
+            ctx.arc(46, -8, 6.5, 0, Math.PI * 2);
             ctx.fill();
           }
         }
 
-        // 4. STORM FALCON (Medium 1.06x — sleek feathered/scaled indigo storm hunter)
+        // 4. EMERALD LEVIATHAN (Medium 0.94x — long sinuous aquatic serpent-wyvern with sea-fin wings & sail crest)
+        function renderEmeraldLeviathan(ctx, t, wp, onGround) {
+          // Dorsal undulating sea-serpent sail crest behind neck & spine
+          ctx.fillStyle = 'rgba(45, 212, 191, 0.72)';
+          ctx.strokeStyle = '#99f6e4';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(-20, -6);
+          ctx.quadraticCurveTo(-2, -22 + Math.sin(t * 7) * 2, 14, -14);
+          ctx.quadraticCurveTo(25, -24, 34, -19);
+          ctx.lineTo(22, -4);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          drawAnatomicalDragonBody(
+            ctx,
+            t,
+            wp * 1.08,
+            onGround,
+            {
+              scaleHi: '#2dd4bf',
+              bodyMid: '#0f766e',
+              bodyDark: '#042f2e',
+              belly: '#99f6e4',
+              scaleLine: 'rgba(153, 246, 228, 0.36)',
+              wingNear: 'rgba(20, 184, 166, 0.88)',
+              wingEdge: 'rgba(103, 232, 249, 0.8)',
+              wingFar: 'rgba(17, 94, 89, 0.82)',
+              horn: '#5eead4',
+              eye: '#a5f3fc',
+              spikes: false,
+            },
+            {
+              bodyLen: 26,
+              bodyH: 10.6,
+              neckLen: 24,
+              neckLift: -15,
+              headLen: 25,
+              headH: 11.2,
+              wingSpan: 38,
+              wingArch: -28,
+              wingStyle: 'aquatic',
+              tailSegs: 11,
+              tailStep: 7.1,
+              tailTip: 'fan',
+              hornStyle: 'swept',
+            }
+          );
+          // Sea-serpent whiskers
+          ctx.strokeStyle = '#99f6e4';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(52, -13);
+          ctx.quadraticCurveTo(58, -19 + Math.sin(t * 8) * 3, 64, -14);
+          ctx.stroke();
+        }
+
+        // 5. STORM FALCON (Medium 1.06x — feathered raptor hunter with electric plumes & fanned tail)
         function renderStormFalcon(ctx, t, wp, onGround) {
-          const { lift, fold } = wingFlapParams(wp * 1.1);
-          drawAnatomicalDragonBody(ctx, t, wp * 1.1, onGround, {
-            scaleHi: '#475569',
-            bodyMid: '#1e3a5f',
-            bodyDark: '#0f172a',
-            belly: '#94a3b8',
-            scaleLine: 'rgba(125, 211, 252, 0.28)',
-            wingNear: 'rgba(51, 65, 85, 0.92)',
-            wingEdge: 'rgba(125, 211, 252, 0.75)',
-            wingFar: 'rgba(15, 23, 42, 0.88)',
-            horn: '#bae6fd',
-            eye: '#7dd3fc',
-            spikes: false,
-          });
-          // Feathered primary pinions along trailing edge of wing
-          ctx.strokeStyle = '#cbd5e1';
+          drawAnatomicalDragonBody(
+            ctx,
+            t,
+            wp * 1.1,
+            onGround,
+            {
+              scaleHi: '#64748b',
+              bodyMid: '#1e3a5f',
+              bodyDark: '#0f172a',
+              belly: '#cbd5e1',
+              scaleLine: 'rgba(125, 211, 252, 0.32)',
+              wingNear: 'rgba(51, 65, 85, 0.94)',
+              wingEdge: 'rgba(56, 189, 248, 0.82)',
+              wingFar: 'rgba(15, 23, 42, 0.9)',
+              horn: '#7dd3fc',
+              eye: '#bae6fd',
+              spikes: false,
+            },
+            {
+              bodyLen: 22,
+              bodyH: 11.8,
+              neckLen: 17,
+              neckLift: -14,
+              headLen: 25,
+              headH: 12,
+              wingSpan: 45,
+              wingArch: -32,
+              wingStyle: 'feathered',
+              tailSegs: 7,
+              tailStep: 6.5,
+              tailTip: 'feather',
+              hornStyle: 'swept',
+            }
+          );
+          // Hooked raptor beak tip highlight + crest plumes
+          ctx.strokeStyle = '#38bdf8';
           ctx.lineWidth = 2;
           ctx.beginPath();
-          for (let f = 1; f <= 4; f++) {
-            const fx = -10 * fold - f * 6.5 * fold;
-            const fy = -26 + lift + f * 2;
-            ctx.moveTo(fx, fy);
-            ctx.lineTo(fx - 7, fy + 8);
-          }
+          ctx.moveTo(31, -19);
+          ctx.lineTo(18, -28);
+          ctx.moveTo(29, -17);
+          ctx.lineTo(15, -23);
           ctx.stroke();
         }
 
-        // 5. SKY LUNG (Long 1.12x — True Wingless Eastern Dragon with Serpentine Wave & Pearl)
+        // 6. SKY LUNG (Long 1.12x — Seamless Serpentine Wingless Eastern Celestial Dragon + Flowing Mane & Pearl)
         function renderSkyLung(ctx, t, wp) {
-          const segs = 13;
+          const segs = 16;
           const pts = [];
           for (let i = 0; i < segs; i++) {
-            const sx = 20 - i * 6.6;
-            const sy = Math.sin(t * 7.8 + i * 0.52) * (5 + Math.sin(wp) * 1.4);
-            pts.push([sx, sy]);
-          }
-          // Flowing mane ribbon
-          ctx.strokeStyle = '#b91c1c';
-          ctx.lineWidth = 3;
-          ctx.beginPath();
-          ctx.moveTo(19, pts[0][1] - 5);
-          for (let i = 1; i < 8; i++) {
-            ctx.lineTo(19 - i * 8, pts[0][1] - 9 + Math.sin(t * 9 + i * 0.8) * 5.5);
-          }
-          ctx.stroke();
-
-          for (let i = segs - 1; i >= 0; i--) {
-            const [sx, sy] = pts[i];
-            const rad = i < 2 ? 10.5 : Math.max(3.2, 11 - i * 0.72);
-            // Dorsal crimson flame fins
-            ctx.fillStyle = '#dc2626';
-            ctx.beginPath();
-            ctx.moveTo(sx - 2, sy - rad + 1);
-            ctx.lineTo(sx - 6, sy - rad - 6);
-            ctx.lineTo(sx + 3, sy - rad + 1);
-            ctx.fill();
-
-            const g = ctx.createRadialGradient(sx, sy - rad * 0.3, 1, sx, sy, rad);
-            g.addColorStop(0, '#fef08a');
-            g.addColorStop(0.55, '#d97706');
-            g.addColorStop(1, '#78350f');
-            ctx.fillStyle = g;
-            ctx.beginPath();
-            ctx.arc(sx, sy, rad, 0, Math.PI * 2);
-            ctx.fill();
+            const frac = i / (segs - 1);
+            const sx = 24 - i * 6.4;
+            const sy = Math.sin(t * 7.8 + i * 0.48) * (5.2 + Math.sin(wp) * 1.4);
+            const rad = i < 2 ? 10.2 : Math.max(2.8, 10.8 * (1 - frac * 0.72));
+            pts.push({ x: sx, y: sy, r: rad });
           }
 
-          // Tucked taloned fore & hind claws
-          ctx.strokeStyle = '#f59e0b';
+          // Flowing crimson silk dorsal mane streaming back from head
+          ctx.strokeStyle = '#dc2626';
           ctx.lineWidth = 3.2;
+          ctx.lineCap = 'round';
           ctx.beginPath();
-          ctx.moveTo(10, pts[1][1] + 7);
-          ctx.lineTo(14, pts[1][1] + 17);
-          ctx.lineTo(20, pts[1][1] + 16);
-          ctx.moveTo(-22, pts[6][1] + 6);
-          ctx.lineTo(-19, pts[6][1] + 15);
-          ctx.lineTo(-13, pts[6][1] + 14);
+          ctx.moveTo(22, pts[0].y - 6);
+          for (let i = 1; i < 10; i++) {
+            ctx.lineTo(22 - i * 7.5, pts[0].y - 10 + Math.sin(t * 9 + i * 0.7) * 5.2);
+          }
           ctx.stroke();
 
-          // Lion-dragon head + mane + stag antlers + whiskers
-          const hx = pts[0][0] + 4;
-          const hy = pts[0][1] - 4;
+          // Continuous curved golden serpent torso
+          const bodyGrad = ctx.createLinearGradient(0, -14, 0, 14);
+          bodyGrad.addColorStop(0, '#fef08a');
+          bodyGrad.addColorStop(0.5, '#d97706');
+          bodyGrad.addColorStop(1, '#78350f');
+          ctx.fillStyle = bodyGrad;
+          ctx.strokeStyle = '#713f12';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(pts[0].x, pts[0].y - pts[0].r);
+          for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y - pts[i].r);
+          for (let i = pts.length - 1; i >= 0; i--) ctx.lineTo(pts[i].x, pts[i].y + pts[i].r);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          // Belly cream scute ribbon & crimson dorsal flame crests
+          ctx.strokeStyle = '#fef9c3';
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.moveTo(pts[0].x, pts[0].y + pts[0].r * 0.72);
+          for (let i = 1; i < pts.length - 1; i++) ctx.lineTo(pts[i].x, pts[i].y + pts[i].r * 0.72);
+          ctx.stroke();
+
+          ctx.fillStyle = '#dc2626';
+          for (let i = 1; i < segs - 1; i += 2) {
+            const p = pts[i];
+            ctx.beginPath();
+            ctx.moveTo(p.x - 2, p.y - p.r);
+            ctx.lineTo(p.x - 8, p.y - p.r - 6.5);
+            ctx.lineTo(p.x + 3, p.y - p.r);
+            ctx.closePath();
+            ctx.fill();
+          }
+
+          // Tail crimson flame tuft
+          const tip = pts[segs - 1];
+          ctx.fillStyle = '#ef4444';
+          ctx.beginPath();
+          ctx.moveTo(tip.x, tip.y);
+          ctx.quadraticCurveTo(tip.x - 10, tip.y - 9, tip.x - 20, tip.y - 2);
+          ctx.quadraticCurveTo(tip.x - 10, tip.y + 9, tip.x, tip.y);
+          ctx.fill();
+
+          // Taloned golden fore & hind limbs
+          ctx.strokeStyle = '#f59e0b';
+          ctx.lineWidth = 3.4;
+          ctx.beginPath();
+          ctx.moveTo(pts[2].x, pts[2].y + 7);
+          ctx.lineTo(pts[2].x + 5, pts[2].y + 17);
+          ctx.lineTo(pts[2].x + 11, pts[2].y + 16);
+          ctx.moveTo(pts[8].x, pts[8].y + 6);
+          ctx.lineTo(pts[8].x + 4, pts[8].y + 15);
+          ctx.lineTo(pts[8].x + 10, pts[8].y + 14);
+          ctx.stroke();
+
+          // Detailed Lion-Dragon Skull + Crimson Mane + Stag Antlers + Whiskers
+          const hx = pts[0].x + 4;
+          const hy = pts[0].y - 5;
           ctx.fillStyle = '#991b1b';
           ctx.beginPath();
           ctx.arc(hx, hy, 12.5, 0, Math.PI * 2);
           ctx.fill();
 
           ctx.fillStyle = '#eab308';
+          ctx.strokeStyle = '#78350f';
+          ctx.lineWidth = 1.2;
           ctx.beginPath();
-          ctx.moveTo(hx, hy - 8);
-          ctx.lineTo(hx + 23, hy - 5);
-          ctx.lineTo(hx + 25, hy + 2);
-          ctx.lineTo(hx + 5, hy + 6);
+          ctx.moveTo(hx - 2, hy - 9);
+          ctx.lineTo(hx + 24, hy - 5);
+          ctx.lineTo(hx + 26, hy + 2);
+          ctx.lineTo(hx + 5, hy + 7);
           ctx.closePath();
           ctx.fill();
-
-          ctx.strokeStyle = '#fef3c7';
-          ctx.lineWidth = 2.5;
-          ctx.beginPath();
-          ctx.moveTo(hx + 2, hy - 8);
-          ctx.lineTo(hx - 9, hy - 24);
-          ctx.moveTo(hx - 4, hy - 16);
-          ctx.lineTo(hx + 4, hy - 22);
           ctx.stroke();
 
-          // Whiskers
+          ctx.strokeStyle = '#fef3c7';
+          ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          ctx.moveTo(hx + 1, hy - 8);
+          ctx.lineTo(hx - 11, hy - 25);
+          ctx.moveTo(hx - 5, hy - 17);
+          ctx.lineTo(hx + 4, hy - 23);
+          ctx.stroke();
+
           ctx.strokeStyle = '#fde68a';
           ctx.lineWidth = 1.5;
           ctx.beginPath();
-          ctx.moveTo(hx + 18, hy - 2);
-          ctx.quadraticCurveTo(hx + 27, hy - 9 + Math.sin(t * 8) * 3, hx + 33, hy - 2);
+          ctx.moveTo(hx + 20, hy - 2);
+          ctx.quadraticCurveTo(hx + 29, hy - 10 + Math.sin(t * 8) * 3, hx + 35, hy - 3);
           ctx.stroke();
 
           drawRealisticEye(ctx, hx + 11, hy - 4, 2.5, '#34d399', false, t);
 
           // Luminous Pearl ahead of snout
-          const px = hx + 35;
-          const py = hy - 10 + Math.sin(t * 5.5) * 3;
+          const px = hx + 36;
+          const py = hy - 11 + Math.sin(t * 5.5) * 3;
           const pg = ctx.createRadialGradient(px - 1, py - 1, 1, px, py, 6);
           pg.addColorStop(0, '#ffffff');
           pg.addColorStop(0.5, '#6ee7b7');
@@ -3423,562 +4228,1105 @@
           ctx.fill();
         }
 
-        // 6. POLAR FROST WYRM (Large 1.18x — icy scales, snowy neck ruff, crystal horns)
+        // 7. POLAR FROST WYRM (Large 1.18x — heavy glacial predator, arctic fur collar, icicle horns)
         function renderFrostWyrm(ctx, t, wp, onGround) {
-          drawAnatomicalDragonBody(ctx, t, wp * 0.92, onGround, {
-            scaleHi: '#e0f2fe',
-            bodyMid: '#38bdf8',
-            bodyDark: '#1e3a8a',
-            belly: '#f8fafc',
-            scaleLine: 'rgba(255, 255, 255, 0.4)',
-            wingNear: 'rgba(125, 211, 252, 0.78)',
-            wingEdge: 'rgba(224, 242, 254, 0.85)',
-            wingFar: 'rgba(30, 58, 138, 0.75)',
-            horn: '#bae6fd',
-            eye: '#f0f9ff',
-            spikes: true,
-          });
-          // Fluffy snowy fur ruff around neck
-          ctx.fillStyle = '#f1f5f9';
-          for (let i = 0; i < 4; i++) {
+          drawAnatomicalDragonBody(
+            ctx,
+            t,
+            wp * 0.92,
+            onGround,
+            {
+              scaleHi: '#e0f2fe',
+              bodyMid: '#38bdf8',
+              bodyDark: '#1e3a8a',
+              belly: '#f8fafc',
+              scaleLine: 'rgba(255, 255, 255, 0.42)',
+              wingNear: 'rgba(125, 211, 252, 0.82)',
+              wingEdge: 'rgba(224, 242, 254, 0.88)',
+              wingFar: 'rgba(30, 58, 138, 0.78)',
+              horn: '#bae6fd',
+              eye: '#f0f9ff',
+              spikes: true,
+            },
+            {
+              bodyLen: 27,
+              bodyH: 14.5,
+              neckLen: 18,
+              neckLift: -15,
+              headLen: 25,
+              headH: 13.5,
+              wingSpan: 44,
+              wingArch: -32,
+              wingStyle: 'bat',
+              tailSegs: 9,
+              tailStep: 6.8,
+              tailTip: 'spade',
+              hornStyle: 'icicle',
+            }
+          );
+          // Thick snowy fur ruff wrapping neck base
+          ctx.fillStyle = '#f8fafc';
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.lineWidth = 1;
+          for (let i = 0; i < 5; i++) {
             ctx.beginPath();
-            ctx.arc(16 + i * 3, -6 - i * 2.5, 5.5 - i * 0.5, 0, Math.PI * 2);
+            ctx.arc(16 + i * 3.4, -4 - i * 2.5, 6 - i * 0.45, 0, Math.PI * 2);
             ctx.fill();
+            ctx.stroke();
           }
         }
 
-        // 7. BONE LORD (Large 1.22x — Skeletal Spine, Ribcage, Soul-Ember Heart, Torn Wings)
+        // 8. OBSIDIAN SHADOW (Large 1.15x — stealth swept delta wings, viper snout, split twin-scythe tail)
+        function renderObsidianShadow(ctx, t, wp, onGround) {
+          const { lift, fold } = wingFlapParams(wp * 1.04);
+          drawAnatomicalDragonBody(
+            ctx,
+            t,
+            wp * 1.04,
+            onGround,
+            {
+              scaleHi: '#475569',
+              bodyMid: '#1e1b2e',
+              bodyDark: '#090910',
+              belly: '#6d28d9',
+              scaleLine: 'rgba(192, 132, 252, 0.36)',
+              wingNear: 'rgba(30, 27, 46, 0.95)',
+              wingEdge: 'rgba(168, 85, 247, 0.85)',
+              wingFar: 'rgba(9, 9, 16, 0.92)',
+              horn: '#c4b5fd',
+              eye: '#d8b4fe',
+              spikes: true,
+            },
+            {
+              bodyLen: 25,
+              bodyH: 11.2,
+              neckLen: 22,
+              neckLift: -16,
+              headLen: 29,
+              headH: 11.5,
+              wingSpan: 50,
+              wingArch: -34,
+              wingStyle: 'swallow',
+              tailSegs: 10,
+              tailStep: 7.2,
+              tailTip: 'twin',
+              hornStyle: 'swept',
+            }
+          );
+          // Glowing violet wing edge veins
+          ctx.strokeStyle = 'rgba(192, 132, 252, 0.72)';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(-1, -5);
+          ctx.lineTo(-12 * fold, -38 + lift);
+          ctx.lineTo(-50 * fold, -29 + lift * 1.15);
+          ctx.stroke();
+        }
+
+        // 9. BONE LORD (Large 1.22x — Sculpted Anatomical Skeletal Wyvern + Vertebrae + Soul-Heart + Skull)
         function renderBoneLord(ctx, t, wp, onGround) {
           const { lift, fold } = wingFlapParams(wp * 0.95);
-          const bone = '#e7e5e4';
-          const boneShadow = '#a8a29e';
+          const bone = '#f5f5f4';
+          const boneMid = '#d6d3d1';
+          const boneDark = '#78716c';
           const ember = '#34d399';
 
-          // Spine vertebrae tail
-          for (let i = 0; i < 8; i++) {
-            const tx = -18 - i * 6.6;
-            const ty = 2 + Math.sin(t * 8 - i * 0.6) * (2.2 + i * 0.65);
-            const sz = 4.6 - i * 0.35;
-            ctx.fillStyle = i % 2 === 0 ? bone : boneShadow;
+          // Articulated Spine Vertebrae Tail
+          for (let i = 0; i < 9; i++) {
+            const tx = -20 - i * 6.8;
+            const ty = 2 + Math.sin(t * 8 - i * 0.6) * (2.2 + i * 0.7);
+            const sz = 4.8 - i * 0.36;
+            ctx.fillStyle = boneMid;
+            ctx.strokeStyle = boneDark;
+            ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.roundRect(tx - sz, ty - sz * 0.55, sz * 2, sz * 1.1, 2);
             ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = bone;
+            ctx.beginPath();
+            ctx.moveTo(tx - 1, ty - sz * 0.55);
+            ctx.lineTo(tx - 2, ty - sz * 0.55 - 4);
+            ctx.lineTo(tx + 2, ty - sz * 0.55);
+            ctx.fill();
           }
 
-          // Spine arc & glowing spirit core inside ribcage
+          // Arched Spine Column + Neck Vertebrae
           ctx.strokeStyle = bone;
-          ctx.lineWidth = 4;
+          ctx.lineWidth = 4.5;
+          ctx.lineCap = 'round';
           ctx.beginPath();
-          ctx.moveTo(-18, 0);
-          ctx.quadraticCurveTo(0, -10, 18, -5);
+          ctx.moveTo(-20, 1);
+          ctx.quadraticCurveTo(0, -11, 22, -6);
+          ctx.quadraticCurveTo(30, -13, 35, -14);
           ctx.stroke();
 
-          const pulse = 6.5 + Math.sin(t * 8) * 1.4;
-          const cg = ctx.createRadialGradient(0, 2, 1, 0, 2, pulse + 3);
+          // Glowing Necromantic Soul Heart inside open ribcage
+          const pulse = 7 + Math.sin(t * 8) * 1.5;
+          const cg = ctx.createRadialGradient(0, 2, 1, 0, 2, pulse + 5);
           cg.addColorStop(0, '#ecfdf5');
-          cg.addColorStop(0.55, ember);
+          cg.addColorStop(0.5, ember);
           cg.addColorStop(1, 'rgba(16, 185, 129, 0)');
           ctx.fillStyle = cg;
           ctx.beginPath();
-          ctx.arc(0, 2, pulse + 3, 0, Math.PI * 2);
+          ctx.arc(0, 2, pulse + 5, 0, Math.PI * 2);
           ctx.fill();
 
-          // Curved Ribs
+          // Curved Ribcage + Sternum
           ctx.strokeStyle = bone;
-          ctx.lineWidth = 2.6;
-          for (let r = -12; r <= 12; r += 6) {
+          ctx.lineWidth = 2.8;
+          for (let r = -14; r <= 14; r += 6) {
             ctx.beginPath();
-            ctx.moveTo(r, -6);
-            ctx.quadraticCurveTo(r + 4, 8, r - 2, 13);
+            ctx.moveTo(r, -7);
+            ctx.quadraticCurveTo(r + 6, 6, r - 1, 14);
             ctx.stroke();
           }
-
-          // Bone Legs
-          const stride = onGround ? Math.sin(t * 13) * 6 : -3;
-          ctx.strokeStyle = boneShadow;
-          ctx.lineWidth = 3.2;
+          ctx.strokeStyle = boneMid;
+          ctx.lineWidth = 2.2;
           ctx.beginPath();
-          ctx.moveTo(-8, 8);
-          ctx.lineTo(-10 + stride, 23);
-          ctx.lineTo(-3 + stride, 25);
+          ctx.moveTo(-8, 13);
+          ctx.lineTo(13, 12);
           ctx.stroke();
 
-          // Skull + Jaw
-          ctx.fillStyle = bone;
+          // Skeletal Pelvis, Femur, Tibia & Claws
+          const stride = onGround ? Math.sin(t * 13) * 6 : -3;
+          ctx.strokeStyle = boneDark;
+          ctx.lineWidth = 3.6;
           ctx.beginPath();
-          ctx.moveTo(21, -17);
-          ctx.lineTo(44, -13);
-          ctx.lineTo(42, -8);
-          ctx.lineTo(26, -7);
-          ctx.lineTo(39, -3);
-          ctx.lineTo(24, -4);
+          ctx.moveTo(-12, 6);
+          ctx.lineTo(-16 + stride * 0.5, 15);
+          ctx.lineTo(-9 + stride, 24);
+          ctx.lineTo(-2 + stride, 25);
+          ctx.stroke();
+          ctx.strokeStyle = bone;
+          ctx.lineWidth = 2.8;
+          ctx.beginPath();
+          ctx.moveTo(14, 4);
+          ctx.lineTo(19, 13);
+          ctx.lineTo(24, 19);
+          ctx.stroke();
+
+          // Anatomical Dragon Skull + Nasal Cavity + Fangs + Horns
+          ctx.fillStyle = bone;
+          ctx.strokeStyle = boneDark;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(27, -20);
+          ctx.lineTo(52, -15);
+          ctx.lineTo(53, -9);
+          ctx.lineTo(36, -8);
+          ctx.lineTo(49, -3);
+          ctx.lineTo(29, -4);
           ctx.closePath();
           ctx.fill();
+          ctx.stroke();
+
           ctx.fillStyle = '#0f172a';
           ctx.beginPath();
-          ctx.arc(32, -12, 3.1, 0, Math.PI * 2);
+          ctx.arc(38, -14, 3.2, 0, Math.PI * 2);
+          ctx.arc(48, -13, 1.5, 0, Math.PI * 2);
           ctx.fill();
           ctx.fillStyle = ember;
           ctx.beginPath();
-          ctx.arc(32.5, -12, 1.7, 0, Math.PI * 2);
+          ctx.arc(38.5, -14, 1.8, 0, Math.PI * 2);
           ctx.fill();
 
-          ctx.strokeStyle = boneShadow;
-          ctx.lineWidth = 3;
+          ctx.strokeStyle = boneMid;
+          ctx.lineWidth = 3.2;
           ctx.beginPath();
-          ctx.moveTo(24, -17);
-          ctx.quadraticCurveTo(15, -28, 7, -26);
+          ctx.moveTo(30, -19);
+          ctx.quadraticCurveTo(20, -31, 10, -29);
           ctx.stroke();
 
-          // Torn Spectral Membrane + Bone Wing Struts
+          // Tattered Spectral Wing Membrane + Skeletal Phalanges
           ctx.save();
-          ctx.translate(-2, -6);
-          ctx.fillStyle = 'rgba(52, 211, 153, 0.35)';
+          ctx.translate(-2, -7);
+          ctx.fillStyle = 'rgba(52, 211, 153, 0.32)';
           ctx.beginPath();
           ctx.moveTo(0, 0);
-          ctx.lineTo(-11 * fold, -28 + lift);
-          ctx.lineTo(-36 * fold, -20 + lift * 1.1);
-          ctx.lineTo(-27 * fold, -11 + lift * 0.7);
-          ctx.lineTo(-30 * fold, -3 + lift * 0.5);
+          ctx.lineTo(-12 * fold, -30 + lift);
+          ctx.lineTo(-42 * fold, -22 + lift * 1.12);
+          ctx.lineTo(-30 * fold, -11 + lift * 0.7);
+          ctx.lineTo(-34 * fold, -2 + lift * 0.5);
           ctx.lineTo(-16, 4);
           ctx.closePath();
           ctx.fill();
 
           ctx.strokeStyle = bone;
-          ctx.lineWidth = 2.4;
+          ctx.lineWidth = 2.6;
           ctx.beginPath();
           ctx.moveTo(0, 0);
-          ctx.lineTo(-11 * fold, -28 + lift);
-          ctx.lineTo(-36 * fold, -20 + lift * 1.1);
-          ctx.moveTo(-11 * fold, -28 + lift);
-          ctx.lineTo(-30 * fold, -3 + lift * 0.5);
+          ctx.lineTo(-12 * fold, -30 + lift);
+          ctx.lineTo(-42 * fold, -22 + lift * 1.12);
+          ctx.moveTo(-12 * fold, -30 + lift);
+          ctx.lineTo(-34 * fold, -2 + lift * 0.5);
+          ctx.moveTo(-12 * fold, -30 + lift);
+          ctx.lineTo(-22 * fold, 1 + lift * 0.35);
           ctx.stroke();
           ctx.restore();
         }
 
-        // 8. VOLCANIC TITAN (Heavy 1.32x — Cracked Basalt Plates + Molten Seams + Mace Tail)
+        // 10. VOLCANIC TITAN (Heavy 1.32x — Hulking Basalt Behemoth + Molten Veins + Anvil Jaw + Mace Tail)
         function renderMagmaTitan(ctx, t, wp, onGround) {
           const { lift, fold } = wingFlapParams(wp * 0.85);
           const lava = '#f97316';
-          const rock = '#292524';
+          const lavaBright = '#fef08a';
+          const rock = '#1c1917';
           const rockEdge = '#57534e';
 
-          // Glowing magma core under plates
+          // Glowing Molten Magma Core under cracked armor
           ctx.fillStyle = lava;
           ctx.beginPath();
-          ctx.ellipse(0, 2, 22, 13.5, 0, 0, Math.PI * 2);
+          ctx.ellipse(0, 2, 26, 15, 0, 0, Math.PI * 2);
           ctx.fill();
 
-          // Heavy Mace Tail
+          // Heavy Spiked Obsidian Mace Tail
           const pts = [];
           for (let i = 0; i <= 5; i++) {
-            pts.push([-18 - i * 8, 4 + Math.sin(t * 7 - i * 0.65) * (2 + i * 0.8)]);
+            pts.push([-22 - i * 8.2, 4 + Math.sin(t * 7 - i * 0.65) * (2 + i * 0.8)]);
           }
           ctx.strokeStyle = lava;
-          ctx.lineWidth = 4;
+          ctx.lineWidth = 5;
           ctx.beginPath();
           ctx.moveTo(pts[0][0], pts[0][1]);
           for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
           ctx.stroke();
+          ctx.strokeStyle = rock;
+          ctx.lineWidth = 2.4;
+          ctx.stroke();
+
           const end = pts[5];
           ctx.fillStyle = rock;
-          ctx.strokeStyle = '#fde047';
+          ctx.strokeStyle = lavaBright;
           ctx.lineWidth = 2;
           ctx.beginPath();
-          ctx.arc(end[0] - 5, end[1], 8, 0, Math.PI * 2);
+          ctx.arc(end[0] - 6, end[1], 9, 0, Math.PI * 2);
           ctx.fill();
           ctx.stroke();
 
-          // Cracked Obsidian Armor Plates
+          // Overlapping Cracked Basalt Armor Plates
           const plate = (px, py, pw, ph, rot) => {
             ctx.save();
             ctx.translate(px, py);
             ctx.rotate(rot);
             ctx.fillStyle = rock;
             ctx.strokeStyle = rockEdge;
-            ctx.lineWidth = 1.5;
+            ctx.lineWidth = 1.6;
             ctx.beginPath();
-            ctx.moveTo(-pw * 0.5, -ph * 0.4);
-            ctx.lineTo(pw * 0.35, -ph * 0.55);
-            ctx.lineTo(pw * 0.55, ph * 0.38);
-            ctx.lineTo(-pw * 0.4, ph * 0.5);
+            ctx.moveTo(-pw * 0.52, -ph * 0.42);
+            ctx.lineTo(pw * 0.38, -ph * 0.56);
+            ctx.lineTo(pw * 0.56, ph * 0.38);
+            ctx.lineTo(-pw * 0.42, ph * 0.52);
             ctx.closePath();
             ctx.fill();
             ctx.stroke();
             ctx.restore();
           };
-          plate(-8, 0, 19, 17, -0.18);
-          plate(8, 2, 20, 18, 0.14);
+          plate(-11, 0, 21, 18, -0.2);
+          plate(8, 1, 22, 19, 0.14);
 
+          // Heavy Stomping Basalt Limbs
           const stride = onGround ? Math.sin(t * 11) * 5 : -2;
           ctx.fillStyle = rock;
-          ctx.fillRect(-12 + stride, 13, 8, 12);
-          ctx.fillRect(6 - stride, 13, 8, 12);
+          ctx.strokeStyle = rockEdge;
+          ctx.lineWidth = 1.4;
+          ctx.fillRect(-13 + stride, 13, 9, 13);
+          ctx.strokeRect(-13 + stride, 13, 9, 13);
+          ctx.fillRect(8 - stride, 13, 9, 13);
+          ctx.strokeRect(8 - stride, 13, 9, 13);
 
-          // Anvil Jaw Head + Bull Horns
+          // Massive Armored Anvil Skull + Bull Horns + Molten Eye
           ctx.fillStyle = rock;
           ctx.strokeStyle = lava;
-          ctx.lineWidth = 1.5;
+          ctx.lineWidth = 1.6;
           ctx.beginPath();
-          ctx.moveTo(16, -12);
-          ctx.lineTo(44, -15);
-          ctx.lineTo(46, 2);
-          ctx.lineTo(22, 6);
+          ctx.moveTo(19, -14);
+          ctx.lineTo(48, -17);
+          ctx.lineTo(50, 2);
+          ctx.lineTo(24, 7);
           ctx.closePath();
           ctx.fill();
           ctx.stroke();
 
           ctx.fillStyle = rockEdge;
           ctx.beginPath();
-          ctx.moveTo(24, -14);
-          ctx.lineTo(13, -30);
-          ctx.lineTo(31, -15);
+          ctx.moveTo(26, -15);
+          ctx.quadraticCurveTo(18, -32, 8, -29);
+          ctx.lineTo(31, -16);
           ctx.closePath();
           ctx.fill();
-          drawRealisticEye(ctx, 34, -9, 2.8, '#fde047', true, t);
+          drawRealisticEye(ctx, 37, -10, 2.9, lavaBright, true, t);
 
-          // Heavy Volcanic Wings
+          // Heavy Molten-Vein Basalt Wings
           ctx.save();
-          ctx.translate(-2, -7);
-          ctx.fillStyle = 'rgba(234, 88, 12, 0.65)';
+          ctx.translate(-2, -8);
+          ctx.fillStyle = 'rgba(234, 88, 12, 0.72)';
           ctx.strokeStyle = rock;
-          ctx.lineWidth = 3;
+          ctx.lineWidth = 3.2;
           ctx.beginPath();
           ctx.moveTo(0, 0);
-          ctx.lineTo(-12 * fold, -28 + lift);
-          ctx.lineTo(-37 * fold, -18 + lift * 1.1);
-          ctx.lineTo(-18, 4);
+          ctx.lineTo(-14 * fold, -30 + lift);
+          ctx.lineTo(-40 * fold, -19 + lift * 1.1);
+          ctx.lineTo(-20, 5);
           ctx.closePath();
           ctx.fill();
           ctx.stroke();
           ctx.restore();
         }
 
-        // 9. ELDER GOLD EMPEROR (Grand Titan 1.38x — Twin Gold Wings + Crown + Aura)
-        function renderGoldEmperor(ctx, t, wp, onGround) {
-          // Subtle warm golden aura behind elder dragon
-          const ag = ctx.createRadialGradient(2, -2, 6, 2, -2, 46);
-          ag.addColorStop(0, 'rgba(253, 224, 71, 0.25)');
-          ag.addColorStop(1, 'rgba(217, 119, 6, 0)');
-          ctx.fillStyle = ag;
-          ctx.beginPath();
-          ctx.arc(2, -2, 46, 0, Math.PI * 2);
-          ctx.fill();
-
-          drawAnatomicalDragonBody(ctx, t, wp * 0.85, onGround, {
-            scaleHi: '#fef08a',
-            bodyMid: '#ca8a04',
-            bodyDark: '#713f12',
-            belly: '#fef9c3',
-            scaleLine: 'rgba(255, 255, 255, 0.45)',
-            wingNear: 'rgba(234, 179, 8, 0.9)',
-            wingEdge: 'rgba(254, 240, 138, 0.86)',
-            wingFar: 'rgba(133, 77, 14, 0.8)',
-            horn: '#fffbeb',
-            eye: '#fffbeb',
-            spikes: true,
-          });
-
-          // Secondary Royal Upper Pinion Wing Pair
-          const { lift, fold } = wingFlapParams(wp * 0.85 + 0.5);
+        // 11. CRYSTAL SERAPH (Mighty 1.28x — 4 Faceted Prism Quartz Wings + Tall Swan Neck + Crown Spires)
+        function renderCrystalSeraph(ctx, t, wp, onGround) {
+          const { lift, fold } = wingFlapParams(wp * 0.9 + 0.6);
+          // Upper prism crystal wing pair
           ctx.save();
-          ctx.translate(4, -9);
-          ctx.fillStyle = 'rgba(254, 240, 138, 0.75)';
-          ctx.beginPath();
-          ctx.moveTo(0, 0);
-          ctx.lineTo(-14 * fold, -22 + lift * 0.7);
-          ctx.lineTo(-28 * fold, -12 + lift * 0.5);
-          ctx.closePath();
-          ctx.fill();
-          ctx.restore();
-        }
-
-        // 10. EMERALD LEVIATHAN (Medium 0.94x — Aquatic Crest Sail + Webbed Sea-Wings)
-        function renderEmeraldLeviathan(ctx, t, wp, onGround) {
-          // Dorsal undulating sea-serpent sail crest behind neck & spine
-          ctx.fillStyle = 'rgba(45, 212, 191, 0.68)';
-          ctx.strokeStyle = '#5eead4';
+          ctx.translate(4, -12);
+          ctx.fillStyle = 'rgba(224, 231, 255, 0.78)';
+          ctx.strokeStyle = '#ffffff';
           ctx.lineWidth = 1.2;
           ctx.beginPath();
-          ctx.moveTo(-18, -6);
-          ctx.quadraticCurveTo(-5, -20 + Math.sin(t * 7) * 2, 10, -14);
-          ctx.quadraticCurveTo(20, -23, 27, -17);
-          ctx.lineTo(18, -4);
-          ctx.closePath();
-          ctx.fill();
-          ctx.stroke();
-
-          drawAnatomicalDragonBody(ctx, t, wp * 1.08, onGround, {
-            scaleHi: '#2dd4bf',
-            bodyMid: '#0f766e',
-            bodyDark: '#042f2e',
-            belly: '#99f6e4',
-            scaleLine: 'rgba(153, 246, 228, 0.35)',
-            wingNear: 'rgba(20, 184, 166, 0.85)',
-            wingEdge: 'rgba(103, 232, 249, 0.78)',
-            wingFar: 'rgba(17, 94, 89, 0.8)',
-            horn: '#5eead4',
-            eye: '#a5f3fc',
-            spikes: false,
-          });
-        }
-
-        // 11. OBSIDIAN SHADOW (Large 1.15x — Stealth Swept Wings + Split Tail Rudder + Amethyst Veins)
-        function renderObsidianShadow(ctx, t, wp, onGround) {
-          const { lift, fold } = wingFlapParams(wp * 1.04);
-          drawAnatomicalDragonBody(ctx, t, wp * 1.04, onGround, {
-            scaleHi: '#475569',
-            bodyMid: '#1e1b2e',
-            bodyDark: '#090910',
-            belly: '#6d28d9',
-            scaleLine: 'rgba(192, 132, 252, 0.34)',
-            wingNear: 'rgba(30, 27, 46, 0.94)',
-            wingEdge: 'rgba(168, 85, 247, 0.82)',
-            wingFar: 'rgba(9, 9, 16, 0.92)',
-            horn: '#c4b5fd',
-            eye: '#d8b4fe',
-            spikes: true,
-          });
-          // Twin Split Tail Fins
-          const tailY = 4 + Math.sin(t * 8.5 - 8 * 0.58) * 7.4;
-          ctx.fillStyle = 'rgba(168, 85, 247, 0.75)';
-          ctx.beginPath();
-          ctx.moveTo(-70, tailY);
-          ctx.lineTo(-86, tailY - 10);
-          ctx.lineTo(-78, tailY);
-          ctx.lineTo(-86, tailY + 10);
-          ctx.closePath();
-          ctx.fill();
-          // Glowing wing vein highlight
-          ctx.strokeStyle = 'rgba(192, 132, 252, 0.65)';
-          ctx.lineWidth = 1.3;
-          ctx.beginPath();
-          ctx.moveTo(-1, -6);
-          ctx.lineTo(-10 * fold, -34 + lift);
-          ctx.lineTo(-39 * fold, -26 + lift * 1.15);
-          ctx.stroke();
-        }
-
-        // 12. CRYSTAL SERAPH (Mighty 1.28x — 4 Shimmering Quartz Wings + Back Crystals)
-        function renderCrystalSeraph(ctx, t, wp, onGround) {
-          const ag = ctx.createRadialGradient(0, -4, 4, 0, -4, 42);
-          ag.addColorStop(0, 'rgba(196, 181, 253, 0.28)');
-          ag.addColorStop(1, 'rgba(99, 102, 241, 0)');
-          ctx.fillStyle = ag;
-          ctx.beginPath();
-          ctx.arc(0, -4, 42, 0, Math.PI * 2);
-          ctx.fill();
-
-          // Upper seraph crystal wing pair
-          const { lift, fold } = wingFlapParams(wp * 0.9 + 0.6);
-          ctx.save();
-          ctx.translate(2, -10);
-          ctx.fillStyle = 'rgba(221, 214, 254, 0.75)';
-          ctx.strokeStyle = '#ffffff';
-          ctx.lineWidth = 1.1;
-          ctx.beginPath();
           ctx.moveTo(0, 0);
-          ctx.lineTo(-16 * fold, -28 + lift * 0.8);
-          ctx.lineTo(-36 * fold, -14 + lift * 0.55);
-          ctx.lineTo(-14, 2);
+          ctx.lineTo(-18 * fold, -32 + lift * 0.8);
+          ctx.lineTo(-42 * fold, -16 + lift * 0.55);
+          ctx.lineTo(-16, 2);
           ctx.closePath();
           ctx.fill();
           ctx.stroke();
           ctx.restore();
 
-          drawAnatomicalDragonBody(ctx, t, wp * 0.9, onGround, {
-            scaleHi: '#e0e7ff',
-            bodyMid: '#6366f1',
-            bodyDark: '#312e81',
-            belly: '#f5f3ff',
-            scaleLine: 'rgba(255, 255, 255, 0.48)',
-            wingNear: 'rgba(165, 180, 252, 0.85)',
-            wingEdge: 'rgba(244, 114, 182, 0.78)',
-            wingFar: 'rgba(67, 56, 202, 0.78)',
-            horn: '#f5f3ff',
-            eye: '#fdf4ff',
-            spikes: false,
-          });
+          drawAnatomicalDragonBody(
+            ctx,
+            t,
+            wp * 0.9,
+            onGround,
+            {
+              scaleHi: '#eef2ff',
+              bodyMid: '#6366f1',
+              bodyDark: '#312e81',
+              belly: '#f5f3ff',
+              scaleLine: 'rgba(255, 255, 255, 0.48)',
+              wingNear: 'rgba(165, 180, 252, 0.86)',
+              wingEdge: 'rgba(244, 114, 182, 0.8)',
+              wingFar: 'rgba(67, 56, 202, 0.8)',
+              horn: '#f8fafc',
+              eye: '#fdf4ff',
+              spikes: false,
+            },
+            {
+              bodyLen: 25,
+              bodyH: 12.2,
+              neckLen: 25,
+              neckLift: -20,
+              headLen: 26,
+              headH: 12,
+              wingSpan: 46,
+              wingArch: -34,
+              wingStyle: 'seraph',
+              tailSegs: 10,
+              tailStep: 7.2,
+              tailTip: 'lance',
+              hornStyle: 'diadem',
+            }
+          );
 
-          // Faceted quartz dorsal crystals
+          // Faceted Dorsal Quartz Crystals
           ctx.fillStyle = '#ddd6fe';
           ctx.strokeStyle = '#ffffff';
           ctx.lineWidth = 1;
-          for (let c = -12; c <= 10; c += 8) {
+          for (let c = -14; c <= 12; c += 8.5) {
             ctx.beginPath();
-            ctx.moveTo(c - 3, -9);
-            ctx.lineTo(c + 1, -20 - (c === 4 ? 3 : 0));
-            ctx.lineTo(c + 4, -8);
+            ctx.moveTo(c - 3.5, -10);
+            ctx.lineTo(c + 1, -22 - (c === 3 ? 3 : 0));
+            ctx.lineTo(c + 4.5, -9);
             ctx.closePath();
             ctx.fill();
             ctx.stroke();
           }
         }
 
-        // 13. VOID CENTIPEDE (Reference 1: Multi-Segmented Amethyst Armored Centipede Dragon)
+        // 12. VOID CENTIPEDE (1:1 Match to Reference Art _____________23__ce914cc4.jpg:
+        // Glossy metallic silver-lilac chevron carapace over deep violet S-curved centipede torso,
+        // 12 pairs of articulated multi-jointed exoskeleton legs, dark violet feathery dorsal mane & spines,
+        // crackling white-lavender lightning arcs, curved hooked stinger tail, horned silver-armored demon skull + mandibles)
         function renderVoidCentipede(ctx, t, wp) {
-          const segs = 16;
+          const segs = 15;
           const pts = [];
           for (let i = 0; i < segs; i++) {
-            const sx = 26 - i * 6.2;
-            const sy = Math.sin(t * 8.5 + i * 0.45) * (7 + Math.sin(wp) * 2);
-            pts.push([sx, sy]);
-          }
-          // Amethyst lightning arcs along body
-          ctx.strokeStyle = '#d8b4fe';
-          ctx.lineWidth = 1.6;
-          ctx.beginPath();
-          ctx.moveTo(pts[0][0], pts[0][1]);
-          for (let i = 2; i < segs; i += 3) ctx.lineTo(pts[i][0], pts[i][1] + (i % 2 === 0 ? -6 : 6));
-          ctx.stroke();
-
-          for (let i = segs - 1; i >= 0; i--) {
-            const [sx, sy] = pts[i];
-            const rad = i === 0 ? 11 : Math.max(3.8, 10.5 - i * 0.42);
-            // Joint legs & armor plates
-            if (i > 0 && i < segs - 1) {
-              ctx.strokeStyle = '#a855f7';
-              ctx.lineWidth = 2.4;
-              ctx.beginPath();
-              ctx.moveTo(sx, sy);
-              ctx.lineTo(sx - 4, sy + 14);
-              ctx.lineTo(sx - 10, sy + 20);
-              ctx.moveTo(sx, sy);
-              ctx.lineTo(sx - 4, sy - 14);
-              ctx.lineTo(sx - 10, sy - 20);
-              ctx.stroke();
-            }
-
-            const plateGrad = ctx.createRadialGradient(sx, sy - rad * 0.3, 1, sx, sy, rad);
-            plateGrad.addColorStop(0, '#f3e8ff');
-            plateGrad.addColorStop(0.5, '#9333ea');
-            plateGrad.addColorStop(1, '#3b0764');
-            ctx.fillStyle = plateGrad;
-            ctx.beginPath();
-            ctx.arc(sx, sy, rad, 0, Math.PI * 2);
-            ctx.fill();
-
-            // Dorsal spiked armor plates
-            ctx.fillStyle = '#e9d5ff';
-            ctx.beginPath();
-            ctx.moveTo(sx - 2, sy - rad);
-            ctx.lineTo(sx - 1, sy - rad - 6.5);
-            ctx.lineTo(sx + 3, sy - rad);
-            ctx.fill();
+            const frac = i / (segs - 1);
+            // Graceful S-curved centipede body wave
+            const sx = 28 - i * 6.4;
+            const sy = Math.sin(t * 7.8 + i * 0.48) * (7.5 + Math.sin(wp) * 1.8) - (i < 3 ? (3 - i) * 2.2 : 0) + (i > 10 ? (i - 10) * 1.6 : 0);
+            const rad = i === 0 ? 11.5 : Math.max(3.2, 12.2 * (1 - frac * 0.72));
+            pts.push({ x: sx, y: sy, r: rad });
           }
 
-          // Ferocious horned head
-          const hx = pts[0][0] + 6;
-          const hy = pts[0][1] - 4;
-          ctx.fillStyle = '#581c87';
+          // Flowing dark-violet feathery dorsal energy plumes behind body ridge
+          ctx.fillStyle = 'rgba(88, 28, 135, 0.56)';
           ctx.beginPath();
-          ctx.arc(hx, hy, 13, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.strokeStyle = '#f3e8ff';
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.moveTo(hx + 2, hy - 9);
-          ctx.quadraticCurveTo(hx - 2, hy - 24, hx - 12, hy - 22);
-          ctx.moveTo(hx + 6, hy - 8);
-          ctx.quadraticCurveTo(hx + 14, hy - 20, hx + 22, hy - 18);
-          ctx.stroke();
-          drawRealisticEye(ctx, hx + 8, hy - 3, 2.6, '#f3e8ff', true, t);
-        }
-
-        // 14. NEBULA STELLA DRAGON (Reference 2: Cosmic Nebula Wings + Glowing Heart Core)
-        function renderNebulaStella(ctx, t, wp, onGround, boostGlow) {
-          const { lift, fold } = wingFlapParams(wp);
-          // Cosmic galaxy aura wings
-          ctx.save();
-          ctx.translate(-2, -6);
-          const wingG = ctx.createLinearGradient(0, -32 + lift, -44, 6);
-          wingG.addColorStop(0, 'rgba(192, 132, 252, 0.9)');
-          wingG.addColorStop(0.5, 'rgba(126, 34, 206, 0.82)');
-          wingG.addColorStop(1, 'rgba(30, 27, 75, 0.95)');
-          ctx.fillStyle = wingG;
-          ctx.beginPath();
-          ctx.moveTo(0, 0);
-          ctx.lineTo(-12 * fold, -34 + lift);
-          ctx.quadraticCurveTo(-28 * fold, -30 + lift * 1.15, -46 * fold, -22 + lift * 1.2);
-          ctx.quadraticCurveTo(-34 * fold, -10 + lift * 0.75, -22, 6);
+          ctx.moveTo(pts[0].x, pts[0].y - pts[0].r);
+          for (let i = 1; i < segs - 1; i++) {
+            const p = pts[i];
+            ctx.lineTo(p.x - 4, p.y - p.r - 12 - Math.sin(t * 9 + i) * 2);
+            ctx.lineTo(p.x - 1, p.y - p.r - 5);
+          }
+          ctx.lineTo(pts[segs - 1].x, pts[segs - 1].y);
+          for (let i = segs - 1; i >= 0; i--) ctx.lineTo(pts[i].x, pts[i].y - pts[i].r * 0.4);
           ctx.closePath();
           ctx.fill();
 
-          // Star dots inside nebula wings
-          ctx.fillStyle = '#ffffff';
-          for (let s = 0; s < 5; s++) {
-            const sx = -8 * fold - s * 7 * fold + Math.sin(t * 5 + s) * 2;
-            const sy = -12 + lift * 0.5 + s * 4;
-            ctx.fillRect(sx, sy, 1.5, 1.5);
+          // Articulated Exoskeleton Centipede Legs (12 pairs along upper & lower flanks, multi-jointed)
+          for (let i = 1; i < segs - 1; i++) {
+            const p = pts[i];
+            const legWave = Math.sin(t * 12 - i * 0.65) * 3.5;
+            const legReach = Math.max(9, 17 - i * 0.55);
+
+            // Upper dorsal-flank chitinous spine-legs
+            ctx.strokeStyle = '#3b0764';
+            ctx.lineWidth = 2.6;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.beginPath();
+            ctx.moveTo(p.x + 1, p.y - p.r * 0.55);
+            ctx.lineTo(p.x - 3, p.y - p.r - legReach * 0.45);
+            ctx.lineTo(p.x - 11 - legWave * 0.4, p.y - p.r - legReach * 0.85);
+            ctx.stroke();
+
+            ctx.strokeStyle = '#c084fc';
+            ctx.lineWidth = 1.1;
+            ctx.stroke();
+
+            // Lower articulated 3-joint centipede legs with silver knee highlight
+            ctx.strokeStyle = '#2e064a';
+            ctx.lineWidth = 2.8;
+            ctx.beginPath();
+            ctx.moveTo(p.x + 1, p.y + p.r * 0.65);
+            ctx.lineTo(p.x - 2 + legWave * 0.35, p.y + p.r + legReach * 0.48);
+            ctx.lineTo(p.x - 9 + legWave, p.y + p.r + legReach * 0.96);
+            ctx.stroke();
+
+            ctx.strokeStyle = '#e9d5ff';
+            ctx.lineWidth = 1.25;
+            ctx.beginPath();
+            ctx.moveTo(p.x + 1, p.y + p.r * 0.65);
+            ctx.lineTo(p.x - 2 + legWave * 0.35, p.y + p.r + legReach * 0.48);
+            ctx.stroke();
           }
-          ctx.restore();
 
-          drawAnatomicalDragonBody(ctx, t, wp, onGround, {
-            scaleHi: '#e9d5ff',
-            bodyMid: '#7c3aed',
-            bodyDark: '#2e1065',
-            belly: '#f3e8ff',
-            scaleLine: 'rgba(255, 255, 255, 0.38)',
-            wingNear: 'rgba(168, 85, 247, 0.88)',
-            wingEdge: 'rgba(243, 232, 255, 0.9)',
-            wingFar: 'rgba(46, 16, 101, 0.85)',
-            horn: '#ffffff',
-            eye: '#fbcfe8',
-            spikes: true,
-          });
-
-          // Glowing stellar heart core in chest
-          const hPulse = 4.5 + Math.sin(t * 9) * 1.5;
-          const hg = ctx.createRadialGradient(4, 2, 0.5, 4, 2, hPulse + 4);
-          hg.addColorStop(0, '#ffffff');
-          hg.addColorStop(0.5, '#e879f9');
-          hg.addColorStop(1, 'rgba(168, 85, 247, 0)');
-          ctx.fillStyle = hg;
+          // Continuous Royal Amethyst Under-Body
+          const underGrad = ctx.createLinearGradient(0, -14, 0, 14);
+          underGrad.addColorStop(0, '#7e22ce');
+          underGrad.addColorStop(0.55, '#4c1d95');
+          underGrad.addColorStop(1, '#1e0536');
+          ctx.fillStyle = underGrad;
           ctx.beginPath();
-          ctx.arc(4, 2, hPulse + 4, 0, Math.PI * 2);
+          ctx.moveTo(pts[0].x, pts[0].y - pts[0].r);
+          for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y - pts[i].r);
+          for (let i = pts.length - 1; i >= 0; i--) ctx.lineTo(pts[i].x, pts[i].y + pts[i].r);
+          ctx.closePath();
           ctx.fill();
+
+          // Glossy Metallic Silver-Lilac Chevron Carapace Armor Plates (Back to Front overlap)
+          for (let i = segs - 1; i >= 0; i--) {
+            const p = pts[i];
+            const pw = p.r * 0.95;
+
+            // Curved Silver-Lilac Chevron Armor Plate
+            ctx.fillStyle = i % 2 === 0 ? '#e2e8f0' : '#cbd5e1';
+            ctx.strokeStyle = '#3b0764';
+            ctx.lineWidth = 1.1;
+            ctx.beginPath();
+            ctx.moveTo(p.x + 3.5, p.y - p.r * 0.98);
+            ctx.lineTo(p.x + 5.5, p.y + p.r * 0.25);
+            ctx.lineTo(p.x - 2.5, p.y + p.r * 0.45);
+            ctx.lineTo(p.x - 4.5, p.y - p.r * 0.85);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Purple metallic sheen & crisp white rim on plate
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 0.95;
+            ctx.beginPath();
+            ctx.moveTo(p.x - 3.5, p.y - p.r * 0.85);
+            ctx.lineTo(p.x + 3.5, p.y - p.r * 0.95);
+            ctx.stroke();
+
+            // Sharp swept dorsal blade-spine per plate
+            ctx.fillStyle = '#581c87';
+            ctx.strokeStyle = '#f3e8ff';
+            ctx.lineWidth = 0.9;
+            ctx.beginPath();
+            ctx.moveTo(p.x - 1, p.y - p.r * 0.88);
+            ctx.quadraticCurveTo(p.x - 6, p.y - p.r - 8.5, p.x - 11, p.y - p.r - 10.5);
+            ctx.lineTo(p.x + 3, p.y - p.r * 0.82);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+          }
+
+          // Hooked Armored Stinger Tail
+          const tip = pts[segs - 1];
+          ctx.fillStyle = '#6b21a8';
+          ctx.strokeStyle = '#f3e8ff';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(tip.x + 2, tip.y - 2);
+          ctx.quadraticCurveTo(tip.x - 10, tip.y + 8, tip.x - 18, tip.y + 1);
+          ctx.quadraticCurveTo(tip.x - 11, tip.y + 13, tip.x + 1, tip.y + 3);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          // Crackling Electric White-Violet Lightning Arcs Weaving Around Segments
+          ctx.strokeStyle = '#f5d0fe';
+          ctx.lineWidth = 1.35;
+          ctx.beginPath();
+          ctx.moveTo(pts[1].x, pts[1].y);
+          for (let i = 2; i < segs - 1; i += 2) {
+            const p = pts[i];
+            const j = Math.sin(t * 28 + i * 2.1) * 5;
+            ctx.lineTo(p.x, p.y + (i % 4 === 0 ? -p.r - 3 + j : p.r + 3 - j));
+          }
+          ctx.stroke();
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 0.7;
+          ctx.stroke();
+
+          // Ferocious Metallic-Silver Horned Centipede Demon Skull + Ringed Horns + Mandibles
+          const hx = pts[0].x + 5;
+          const hy = pts[0].y - 5;
+
+          // Deep violet neck armor under head
+          ctx.fillStyle = '#3b0764';
+          ctx.beginPath();
+          ctx.ellipse(hx, hy + 2, 13, 11.5, -0.2, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Glossy Silver Skull Faceplate & Snarling Jaw
+          ctx.fillStyle = '#e2e8f0';
+          ctx.strokeStyle = '#1e0536';
+          ctx.lineWidth = 1.3;
+          ctx.beginPath();
+          ctx.moveTo(hx - 6, hy - 11);
+          ctx.lineTo(hx + 16, hy - 8);
+          ctx.lineTo(hx + 20, hy - 1);
+          ctx.lineTo(hx + 7, hy + 2);
+          ctx.lineTo(hx + 16, hy + 7);
+          ctx.lineTo(hx - 2, hy + 8);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          // Sharp white fangs
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.moveTo(hx + 11, hy + 1);
+          ctx.lineTo(hx + 12.5, hy + 4.5);
+          ctx.lineTo(hx + 14, hy + 1);
+          ctx.moveTo(hx + 15, hy + 0.5);
+          ctx.lineTo(hx + 16.5, hy + 4);
+          ctx.lineTo(hx + 18, hy + 0.5);
+          ctx.fill();
+
+          // Paired Segmented Curved Centipede Mandibles Flanking Jaws
+          ctx.strokeStyle = '#c084fc';
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.moveTo(hx + 5, hy + 6);
+          ctx.quadraticCurveTo(hx + 12, hy + 16, hx + 20, hy + 12);
+          ctx.moveTo(hx + 9, hy + 2);
+          ctx.quadraticCurveTo(hx + 18, hy + 11, hx + 24, hy + 6);
+          ctx.stroke();
+
+          // Tall Upward-Curved Ringed Devil Horns + Swept Brow Spikes
+          ctx.strokeStyle = '#4c1d95';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(hx + 2, hy - 10);
+          ctx.quadraticCurveTo(hx + 6, hy - 26, hx + 16, hy - 28);
+          ctx.moveTo(hx - 2, hy - 9);
+          ctx.quadraticCurveTo(hx - 7, hy - 25, hx - 16, hy - 26);
+          ctx.stroke();
+          ctx.strokeStyle = '#e9d5ff';
+          ctx.lineWidth = 1.8;
+          ctx.stroke();
+
+          // Glowing White-Violet Slit Eye
+          drawRealisticEye(ctx, hx + 10, hy - 4, 2.7, '#f5d0fe', true, t);
         }
 
-        // 15. NETHER SPECTRAL WYVERN (Reference 3: Purple Flame-Edge Crests + Elegant Curved Horns)
-        function renderNetherSpectral(ctx, t, wp, onGround) {
-          const { lift, fold } = wingFlapParams(wp * 1.08);
-          // Flaming ethereal aura
-          ctx.fillStyle = 'rgba(217, 70, 239, 0.32)';
+        // 13. NEBULA STELLA DRAGON (1:1 Match to Reference Art _____________22__d03586b4.jpg:
+        // Upright-chest obsidian-black cosmic armor wyvern with silver edge rims,
+        // colossal upward-sweeping tattered cosmic nebula wings (galaxy pattern + ink splatter flecks),
+        // blazing 4-point white-magenta starburst core in chest, ribbed lilac belly scutes,
+        // and long sweeping curved obsidian armored tail lined with pale lavender dorsal spines)
+        function renderNebulaStella(ctx, t, wp, onGround, boostGlow) {
+          const { lift, fold } = wingFlapParams(wp * 0.92);
+          const nebPat = getNebulaWingPattern(ctx);
+
+          // 1. Far Colossal Nebula Wing (tattered galaxy edge + stars)
+          ctx.save();
+          ctx.translate(2, -10);
+          ctx.fillStyle = nebPat || '#1e1b4b';
+          ctx.strokeStyle = '#090418';
+          ctx.lineWidth = 2;
           ctx.beginPath();
-          ctx.ellipse(14, -14, 18, 12, 0, 0, Math.PI * 2);
+          ctx.moveTo(0, 0);
+          ctx.lineTo(-14 * fold, -46 + lift * 0.85);
+          ctx.lineTo(-42 * fold, -34 + lift * 0.95);
+          ctx.lineTo(-34 * fold, -18 + lift * 0.65);
+          ctx.lineTo(-38 * fold, -6 + lift * 0.45);
+          ctx.lineTo(-18, 6);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+
+          // 2. Long Sweeping Curved Obsidian Tail lined with Pale Lavender Dorsal Spines
+          const tailPts = [];
+          for (let i = 0; i <= 11; i++) {
+            const frac = i / 11;
+            const px = -14 - i * 6.5;
+            const py = 7 + Math.sin(frac * 2.3 + t * 4.5) * (8 + frac * 7);
+            const r = 7.5 * (1 - frac * 0.78);
+            tailPts.push({ x: px, y: py, r });
+          }
+          ctx.fillStyle = '#0f0a1e';
+          ctx.strokeStyle = '#e2e8f0';
+          ctx.lineWidth = 1.25;
+          ctx.beginPath();
+          ctx.moveTo(tailPts[0].x, tailPts[0].y - tailPts[0].r);
+          for (let i = 1; i < tailPts.length; i++) ctx.lineTo(tailPts[i].x, tailPts[i].y - tailPts[i].r);
+          for (let i = tailPts.length - 1; i >= 0; i--) ctx.lineTo(tailPts[i].x, tailPts[i].y + tailPts[i].r);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          // Crisp Pale Lavender Dorsal Tail Spines
+          ctx.fillStyle = '#f3e8ff';
+          for (let i = 1; i < tailPts.length - 1; i++) {
+            const tp = tailPts[i];
+            ctx.beginPath();
+            ctx.moveTo(tp.x - 2, tp.y - tp.r);
+            ctx.lineTo(tp.x - 5, tp.y - tp.r - (7 - i * 0.45));
+            ctx.lineTo(tp.x + 2.5, tp.y - tp.r);
+            ctx.closePath();
+            ctx.fill();
+          }
+
+          // 3. Spiked Obsidian Armored Torso + Thigh Plates + Silver Rim Edges
+          ctx.fillStyle = '#090614';
+          ctx.strokeStyle = '#f1f5f9';
+          ctx.lineWidth = 1.35;
+          ctx.beginPath();
+          ctx.ellipse(2, 1, 21, 13.5, -0.22, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          // Glowing Pink-Lilac Ribbed Belly & Throat Scutes
+          ctx.fillStyle = '#f5d0fe';
+          for (let i = -2; i <= 2; i++) {
+            ctx.beginPath();
+            ctx.ellipse(i * 5.2 + 2, 10 - i * 1.4, 4.4, 2.2, -0.25, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Sharp Silver-Edged Obsidian Shoulder & Thigh Armor Pauldrons
+          const drawObsPlate = (px, py, rot, sz) => {
+            ctx.save();
+            ctx.translate(px, py);
+            ctx.rotate(rot);
+            ctx.fillStyle = '#0f0a1e';
+            ctx.strokeStyle = '#f8fafc';
+            ctx.lineWidth = 1.3;
+            ctx.beginPath();
+            ctx.moveTo(-sz, -sz * 0.5);
+            ctx.lineTo(sz * 0.4, -sz * 0.9);
+            ctx.lineTo(sz * 1.1, sz * 0.3);
+            ctx.lineTo(-sz * 0.4, sz * 0.7);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+          };
+          drawObsPlate(11, -3, 0.3, 8.5);
+          drawObsPlate(-10, 6, -0.2, 8);
+
+          // Clawed Obsidian Forelimbs & Hind Talons
+          const stride = onGround ? Math.sin(t * 13) * 6 : -3;
+          ctx.strokeStyle = '#090614';
+          ctx.lineWidth = 5;
+          ctx.beginPath();
+          ctx.moveTo(-9, 10);
+          ctx.lineTo(-12 + stride * 0.5, 19);
+          ctx.lineTo(-6 + stride, 26);
+          ctx.moveTo(14, 6);
+          ctx.lineTo(20, 15);
+          ctx.lineTo(25, 18);
+          ctx.stroke();
+          ctx.strokeStyle = '#e2e8f0';
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+
+          // 4. Majestic Neck + Ribbed Lavender Throat + Angular Obsidian Head
+          ctx.fillStyle = '#090614';
+          ctx.strokeStyle = '#f1f5f9';
+          ctx.lineWidth = 1.25;
+          ctx.beginPath();
+          ctx.moveTo(12, -5);
+          ctx.quadraticCurveTo(22, -18, 28, -22);
+          ctx.lineTo(34, -14);
+          ctx.quadraticCurveTo(24, 1, 15, 9);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          // Throat lilac ribs
+          ctx.strokeStyle = '#f5d0fe';
+          ctx.lineWidth = 1.8;
+          for (let i = 0; i < 4; i++) {
+            ctx.beginPath();
+            ctx.moveTo(18 + i * 3, 2 - i * 3.5);
+            ctx.lineTo(23 + i * 3, -1 - i * 3.5);
+            ctx.stroke();
+          }
+
+          // Angular Obsidian Head + Multi-Spiked Horns
+          ctx.fillStyle = '#090614';
+          ctx.strokeStyle = '#f8fafc';
+          ctx.lineWidth = 1.3;
+          ctx.beginPath();
+          ctx.moveTo(25, -24);
+          ctx.lineTo(48, -19);
+          ctx.lineTo(50, -13);
+          ctx.lineTo(35, -12);
+          ctx.lineTo(45, -8);
+          ctx.lineTo(27, -9);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.strokeStyle = '#f1f5f9';
+          ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          ctx.moveTo(28, -23);
+          ctx.lineTo(14, -36);
+          ctx.moveTo(31, -22);
+          ctx.lineTo(21, -33);
+          ctx.stroke();
+          drawRealisticEye(ctx, 37, -17, 2.5, '#f472b6', true, t);
+
+          // 5. Blazing 4-Point White-Magenta Starburst Core in Chest
+          const flareR = 13 + Math.sin(t * 7.5) * 2.2 + boostGlow * 5;
+          drawStarFlare(ctx, 13, 1, flareR * 1.15, flareR * 1.35, '#ffffff', '#e879f9');
+
+          // 6. Near Colossal Tattered Galaxy Wing + Armored Wing Bone + Ink-Splatter Flecks
+          ctx.save();
+          ctx.translate(0, -8);
+          ctx.fillStyle = nebPat || '#3b0764';
+          ctx.strokeStyle = '#05020d';
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(-16 * fold, -48 + lift);
+          ctx.lineTo(-48 * fold, -36 + lift * 1.12);
+          ctx.lineTo(-39 * fold, -22 + lift * 0.85);
+          ctx.lineTo(-44 * fold, -12 + lift * 0.72);
+          ctx.lineTo(-31 * fold, -5 + lift * 0.52);
+          ctx.lineTo(-22, 6);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          // Armored Obsidian Wing Arm + Silver Rim Highlight + Elbow Spur
+          ctx.strokeStyle = '#090614';
+          ctx.lineWidth = 4.2;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(-16 * fold, -48 + lift);
+          ctx.lineTo(-48 * fold, -36 + lift * 1.12);
+          ctx.stroke();
+          ctx.strokeStyle = '#f8fafc';
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+
+          // Sharp Elbow Bone Spur
+          ctx.fillStyle = '#e2e8f0';
+          ctx.beginPath();
+          ctx.moveTo(-16 * fold, -48 + lift);
+          ctx.lineTo(-11 * fold, -55 + lift);
+          ctx.lineTo(-19 * fold, -44 + lift);
+          ctx.closePath();
           ctx.fill();
 
-          drawAnatomicalDragonBody(ctx, t, wp * 1.08, onGround, {
-            scaleHi: '#f5d0fe',
-            bodyMid: '#a21caf',
-            bodyDark: '#4a044e',
-            belly: '#fae8ff',
-            scaleLine: 'rgba(240, 171, 252, 0.4)',
-            wingNear: 'rgba(192, 38, 211, 0.88)',
-            wingEdge: 'rgba(240, 171, 252, 0.92)',
-            wingFar: 'rgba(74, 4, 78, 0.86)',
-            horn: '#fae8ff',
-            eye: '#fbcfe8',
-            spikes: true,
-          });
+          // Signature Cosmic Ink-Splatter Flecks & Twinkling Stars around wingtip
+          ctx.fillStyle = '#090418';
+          const flecks = [
+            [-50, -40, 2.2],
+            [-44, -46, 1.5],
+            [-53, -30, 1.8],
+            [-36, -50, 1.4],
+          ];
+          for (const [fx, fy, fr] of flecks) {
+            ctx.beginPath();
+            ctx.arc(fx * fold, fy + lift * 1.05, fr, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(-26 * fold, -28 + lift * 0.75, 2, 2);
+          ctx.fillRect(-35 * fold, -18 + lift * 0.55, 1.8, 1.8);
+          ctx.restore();
+        }
 
-          // Elegant swept ethereal horns
-          ctx.strokeStyle = '#fae8ff';
-          ctx.lineWidth = 2.8;
+        // 14. NETHER SPECTRAL WYVERN (1:1 Match to Reference Art _____________21__bfc9a188.jpg:
+        // Dark-plum muscular wyvern leaning forward, iconic pale glowing lavender ribbed neck & throat scutes,
+        // 5-blade tall curved flaming translucent lavender wings with wispy flame tips,
+        // long sweeping glowing lavender horns, and flaming spectral-blade tail fins)
+        function renderNetherSpectral(ctx, t, wp, onGround) {
+          const { lift, fold } = wingFlapParams(wp * 1.05);
+          const plumDark = '#1a022b';
+          const plumMid = '#4a044e';
+          const lilacBright = '#fae8ff';
+          const lilacSoft = '#d8b4fe';
+
+          // 1. Long Whipping Dark-Plum Tail with Flaming Spectral Tail Blade
+          const tailPts = [];
+          for (let i = 0; i <= 10; i++) {
+            const frac = i / 10;
+            const px = -16 - i * 6.8;
+            const py = 5 + Math.sin(t * 7.6 - i * 0.55) * (4 + i * 0.9);
+            const r = 7.4 * (1 - frac * 0.74);
+            tailPts.push({ x: px, y: py, r });
+          }
+          ctx.fillStyle = plumMid;
+          ctx.strokeStyle = plumDark;
+          ctx.lineWidth = 1.2;
           ctx.beginPath();
-          ctx.moveTo(27, -18);
-          ctx.quadraticCurveTo(18, -34, 4, -32);
+          ctx.moveTo(tailPts[0].x, tailPts[0].y - tailPts[0].r);
+          for (let i = 1; i < tailPts.length; i++) ctx.lineTo(tailPts[i].x, tailPts[i].y - tailPts[i].r);
+          for (let i = tailPts.length - 1; i >= 0; i--) ctx.lineTo(tailPts[i].x, tailPts[i].y + tailPts[i].r);
+          ctx.closePath();
+          ctx.fill();
           ctx.stroke();
+
+          // Flaming jagged spectral tail fin blades
+          const tEnd = tailPts[tailPts.length - 1];
+          ctx.fillStyle = 'rgba(216, 180, 254, 0.85)';
+          ctx.beginPath();
+          ctx.moveTo(tEnd.x + 2, tEnd.y);
+          ctx.quadraticCurveTo(tEnd.x - 10, tEnd.y - 14, tEnd.x - 24, tEnd.y - 6);
+          ctx.lineTo(tEnd.x - 13, tEnd.y);
+          ctx.quadraticCurveTo(tEnd.x - 10, tEnd.y + 13, tEnd.x - 22, tEnd.y + 7);
+          ctx.closePath();
+          ctx.fill();
+
+          // 2. Muscular Dark-Plum Forelimbs & Hind Legs (Forward Predatory Stance)
+          const stride = onGround ? Math.sin(t * 13) * 6 : -3;
+          ctx.strokeStyle = plumMid;
+          ctx.lineWidth = 5.4;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(-10, 8);
+          ctx.lineTo(-14 + stride * 0.45, 18);
+          ctx.lineTo(-7 + stride, 25);
+          ctx.moveTo(14, 7);
+          ctx.lineTo(22, 16);
+          ctx.lineTo(28, 20);
+          ctx.stroke();
+          ctx.strokeStyle = lilacBright;
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.moveTo(-7 + stride, 25);
+          ctx.lineTo(-2 + stride, 26);
+          ctx.moveTo(28, 20);
+          ctx.lineTo(33, 21);
+          ctx.stroke();
+
+          // 3. Dark-Plum Torso & Muscular Rib/Shoulder Ridges
+          ctx.fillStyle = plumMid;
+          ctx.strokeStyle = plumDark;
+          ctx.lineWidth = 1.3;
+          ctx.beginPath();
+          ctx.ellipse(2, 2, 24, 13.5, -0.1, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          // 4. Outstretched Muscular Neck + Pale Glowing Lilac Ribbed Throat Scutes
+          ctx.fillStyle = plumMid;
+          ctx.beginPath();
+          ctx.moveTo(14, -4);
+          ctx.quadraticCurveTo(28, -16, 40, -14);
+          ctx.lineTo(41, -5);
+          ctx.quadraticCurveTo(28, 6, 15, 11);
+          ctx.closePath();
+          ctx.fill();
+          ctx.strokeStyle = plumDark;
+          ctx.stroke();
+
+          // Signature Glowing Pale Lilac Ribbed Throat & Chest Scutes!
+          ctx.fillStyle = lilacBright;
+          ctx.strokeStyle = '#c084fc';
+          ctx.lineWidth = 1;
+          for (let i = 0; i < 6; i++) {
+            const sx = 12 + i * 4.8;
+            const sy = 9 - i * 2.8;
+            ctx.beginPath();
+            ctx.ellipse(sx, sy, 3.6, 2.2, -0.45, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+          }
+
+          // Jagged Dorsal Neck/Back Crest Spikes
+          ctx.fillStyle = '#3b0764';
+          ctx.strokeStyle = lilacSoft;
+          ctx.lineWidth = 0.9;
+          for (let i = 0; i < 6; i++) {
+            const sx = 12 + i * 4.5;
+            const sy = -7 - i * 1.4;
+            ctx.beginPath();
+            ctx.moveTo(sx - 2, sy);
+            ctx.lineTo(sx - 5, sy - 6.5);
+            ctx.lineTo(sx + 2, sy);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+          }
+
+          // 5. Snarling Dark-Plum Skull + Long Swept Glowing Lavender Horns
+          ctx.fillStyle = plumDark;
+          ctx.strokeStyle = lilacSoft;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(35, -18);
+          ctx.lineTo(59, -12);
+          ctx.lineTo(60, -7);
+          ctx.lineTo(44, -6);
+          ctx.lineTo(56, -2);
+          ctx.lineTo(36, -4);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          // Long swept ethereal glowing lavender horns + cheek spur
+          ctx.strokeStyle = lilacBright;
+          ctx.lineWidth = 3.2;
+          ctx.beginPath();
+          ctx.moveTo(39, -17);
+          ctx.quadraticCurveTo(28, -32, 12, -29);
+          ctx.moveTo(41, -15);
+          ctx.quadraticCurveTo(32, -27, 20, -24);
+          ctx.stroke();
+          drawRealisticEye(ctx, 47, -11, 2.4, '#f5d0fe', true, t);
+
+          // 6. Iconic 5-Blade Swept Flaming Translucent Lavender Spectral Wings
+          ctx.save();
+          ctx.translate(2, -5);
+          const bladeGrad = ctx.createLinearGradient(0, 6, -34, -46);
+          bladeGrad.addColorStop(0, '#3b0764');
+          bladeGrad.addColorStop(0.55, 'rgba(192, 132, 252, 0.85)');
+          bladeGrad.addColorStop(1, 'rgba(250, 232, 255, 0.94)');
+          ctx.fillStyle = bladeGrad;
+          ctx.strokeStyle = lilacBright;
+          ctx.lineWidth = 1.1;
+
+          // 5 curved tall flame-wing finger blades fanning upward & backward
+          const blades = [
+            [-12 * fold, -46 + lift, -20 * fold, -30 + lift * 0.7],
+            [-23 * fold, -44 + lift * 1.05, -27 * fold, -24 + lift * 0.75],
+            [-33 * fold, -39 + lift * 1.1, -33 * fold, -18 + lift * 0.65],
+            [-41 * fold, -30 + lift * 1.08, -36 * fold, -10 + lift * 0.5],
+            [-46 * fold, -17 + lift * 0.9, -24, 5],
+          ];
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          for (let b = 0; b < blades.length; b++) {
+            const [tx, ty, vx, vy] = blades[b];
+            ctx.quadraticCurveTo(vx * 0.6, ty * 0.65, tx, ty);
+            ctx.lineTo(vx, vy);
+          }
+          ctx.lineTo(-10, 6);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          // Leading wing rib spines + wispy smoky flame tendrils off tips
+          ctx.strokeStyle = '#3b0764';
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(-12 * fold, -46 + lift);
+          ctx.moveTo(0, 2);
+          ctx.lineTo(-33 * fold, -39 + lift * 1.1);
+          ctx.stroke();
+
+          ctx.strokeStyle = 'rgba(250, 232, 255, 0.58)';
+          ctx.lineWidth = 1.3;
+          ctx.beginPath();
+          ctx.moveTo(-12 * fold, -46 + lift);
+          ctx.quadraticCurveTo(-18 * fold, -53 + lift + Math.sin(t * 9) * 3, -24 * fold, -51 + lift);
+          ctx.moveTo(-23 * fold, -44 + lift * 1.05);
+          ctx.quadraticCurveTo(-29 * fold, -51 + lift, -35 * fold, -48 + lift);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // 15. ELDER GOLD EMPEROR (Grand Titan 1.38x — 4 Majestic Imperial Gold Wings + Sovereign Crown + Warm Aura)
+        function renderGoldEmperor(ctx, t, wp, onGround) {
+          const { lift, fold } = wingFlapParams(wp * 0.85 + 0.5);
+          // Secondary Royal Upper Celestial Wing Pair
+          ctx.save();
+          ctx.translate(4, -11);
+          ctx.fillStyle = 'rgba(254, 240, 138, 0.8)';
+          ctx.strokeStyle = '#b45309';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(-16 * fold, -26 + lift * 0.72);
+          ctx.lineTo(-34 * fold, -14 + lift * 0.52);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+
+          drawAnatomicalDragonBody(
+            ctx,
+            t,
+            wp * 0.85,
+            onGround,
+            {
+              scaleHi: '#fef08a',
+              bodyMid: '#ca8a04',
+              bodyDark: '#713f12',
+              belly: '#fef9c3',
+              scaleLine: 'rgba(255, 255, 255, 0.45)',
+              wingNear: 'rgba(234, 179, 8, 0.92)',
+              wingEdge: 'rgba(254, 240, 138, 0.88)',
+              wingFar: 'rgba(133, 77, 14, 0.82)',
+              horn: '#fffbeb',
+              eye: '#fffbeb',
+              spikes: true,
+            },
+            {
+              bodyLen: 29,
+              bodyH: 15,
+              neckLen: 24,
+              neckLift: -20,
+              headLen: 28,
+              headH: 14,
+              wingSpan: 48,
+              wingArch: -36,
+              wingStyle: 'bat',
+              tailSegs: 11,
+              tailStep: 7.2,
+              tailTip: 'lance',
+              hornStyle: 'crown',
+            }
+          );
         }
         function drawSkyBoss(ctx, b, time) {
           ctx.save();
           ctx.translate(b.x, b.y);
           // Mirror horizontally so boss faces left toward the player
           ctx.scale(-1.25, 1.25);
-
-          if (b.hitFlash > 0) {
-            ctx.filter = 'brightness(1.7)';
-          }
 
           const flap = Math.sin(time * 7.5) * 24;
           if (b.kind === 'griffin') {
@@ -4073,6 +5421,17 @@
             ctx.fill();
           }
 
+          // Fast additive hit flash without expensive CSS ctx.filter on mobile
+          if (b.hitFlash > 0) {
+            ctx.save();
+            ctx.globalAlpha = Math.min(0.65, b.hitFlash * 4.5);
+            ctx.fillStyle = '#fef9c3';
+            ctx.beginPath();
+            ctx.ellipse(2, 0, 34, 20, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+
           ctx.restore();
         }
 
@@ -4080,7 +5439,93 @@
         // 7. GAME ENGINE, WORLD, BIOMES, WEATHER, UPDRAFTS & BOSSES
         // ============================================================
         const canvas = document.getElementById('gameCanvas');
-        const ctx = canvas.getContext('2d');
+        const ctx = canvas.getContext('2d', { alpha: false }) || canvas.getContext('2d');
+
+        // Pre-rendered coin sprite & gradient cache for high mobile FPS
+        const coinSprite = document.createElement('canvas');
+        coinSprite.width = 40;
+        coinSprite.height = 40;
+        {
+          const cgCtx = coinSprite.getContext('2d');
+          const cg = cgCtx.createRadialGradient(16, 16, 2, 20, 20, 16);
+          cg.addColorStop(0, '#fef9c3');
+          cg.addColorStop(0.55, '#eab308');
+          cg.addColorStop(1, '#92400e');
+          cgCtx.fillStyle = cg;
+          cgCtx.beginPath();
+          cgCtx.arc(20, 20, 16, 0, Math.PI * 2);
+          cgCtx.fill();
+          cgCtx.strokeStyle = '#fde68a';
+          cgCtx.lineWidth = 2;
+          cgCtx.stroke();
+        }
+
+        const shopBgCanvas = document.createElement('canvas');
+        shopBgCanvas.width = 250;
+        shopBgCanvas.height = 150;
+        {
+          const sbCtx = shopBgCanvas.getContext('2d');
+          const w = 250, h = 150;
+          const sunG = sbCtx.createRadialGradient(w * 0.82, h * 0.24, 4, w * 0.82, h * 0.24, 68);
+          sunG.addColorStop(0, 'rgba(254, 240, 199, 0.72)');
+          sunG.addColorStop(1, 'rgba(254, 240, 199, 0)');
+          sbCtx.fillStyle = sunG;
+          sbCtx.fillRect(0, 0, w, h);
+
+          sbCtx.fillStyle = 'rgba(24, 36, 56, 0.72)';
+          sbCtx.beginPath();
+          sbCtx.moveTo(0, h);
+          sbCtx.lineTo(w * 0.25, h * 0.62);
+          sbCtx.lineTo(w * 0.55, h * 0.78);
+          sbCtx.lineTo(w * 0.82, h * 0.54);
+          sbCtx.lineTo(w, h * 0.75);
+          sbCtx.lineTo(w, h);
+          sbCtx.closePath();
+          sbCtx.fill();
+
+          sbCtx.strokeStyle = 'rgba(226, 232, 240, 0.35)';
+          sbCtx.lineWidth = 1.2;
+          sbCtx.beginPath();
+          sbCtx.moveTo(0, h * 0.86);
+          sbCtx.lineTo(w * 0.25, h * 0.62);
+          sbCtx.lineTo(w * 0.55, h * 0.78);
+          sbCtx.lineTo(w * 0.82, h * 0.54);
+          sbCtx.lineTo(w, h * 0.75);
+          sbCtx.stroke();
+        }
+
+        const renderCache = {
+          key: '',
+          skyGrad: null,
+          haloGrad: null,
+          mistGrad: null,
+          rockGrad: null,
+          sunX: 0,
+          sunY: 0,
+          sunCol: '#fff',
+          skyCol: '#000',
+          cloudCol: '#fff',
+          mtnFarCol: '#445',
+          mtnFarRidge: '#889',
+          mtnFarSnow: '#eee',
+          mtnMidCol: '#334',
+          mtnMidRidge: '#778',
+          mtnMidSnow: '#ddd',
+          mtnNearCol: '#223',
+          groundTopCol: '#474',
+          mistBotCol: '#ccc',
+        };
+
+        function getEffectiveQuality() {
+          if (save.perfMode === 'eco') return 'eco';
+          if (save.perfMode === 'ultra') return 'ultra';
+          const isMobile =
+            window.innerWidth < 768 ||
+            window.matchMedia('(pointer: coarse)').matches ||
+            /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+          const lowCores = typeof navigator.hardwareConcurrency === 'number' && navigator.hardwareConcurrency <= 4;
+          return isMobile || lowCores ? 'eco' : 'balanced';
+        }
 
         const hudLayer = document.getElementById('hudLayer');
         const hudDist = document.getElementById('hudDist');
@@ -4099,15 +5544,15 @@
         const bannerToast = document.getElementById('bannerToast');
         const iconSoundOn = document.getElementById('iconSoundOn');
         const iconSoundOff = document.getElementById('iconSoundOff');
-        const iconMusicOn = document.getElementById('iconMusicOn');
-        const iconMusicOff = document.getElementById('iconMusicOff');
 
         const titleOverlay = document.getElementById('titleOverlay');
         const pauseOverlay = document.getElementById('pauseOverlay');
         const gameOverOverlay = document.getElementById('gameOverOverlay');
         const shopOverlay = document.getElementById('shopOverlay');
         const questsOverlay = document.getElementById('questsOverlay');
+        const settingsOverlay = document.getElementById('settingsOverlay');
         const leaderboardOverlay = document.getElementById('leaderboardOverlay');
+        const fpsCornerBadge = document.getElementById('fpsCornerBadge');
         const shopGrid = document.getElementById('shopGrid');
         const questsList = document.getElementById('questsList');
 
@@ -4215,13 +5660,16 @@
         function resizeCanvas() {
           const w = window.innerWidth;
           const h = window.innerHeight;
-          dpr = Math.min(window.devicePixelRatio || 1, 2);
-          canvas.width = Math.floor(w * dpr);
-          canvas.height = Math.floor(h * dpr);
+          const qual = getEffectiveQuality();
+          const rawDpr = window.devicePixelRatio || 1;
+          dpr = qual === 'eco' ? 1 : qual === 'balanced' ? Math.min(rawDpr, 1.35) : Math.min(rawDpr, 2);
+          canvas.width = Math.max(1, Math.floor(w * dpr));
+          canvas.height = Math.max(1, Math.floor(h * dpr));
           vw = (w / Math.max(1, h)) * VH;
           groundY = vw < 480 ? VH * 0.77 : VH * 0.8;
           player.x = vw < 480 ? Math.max(76, vw * 0.2) : Math.min(185, vw * 0.2);
           if (player.onGround) player.y = groundY - 26 * getDragon(save.selected).scale;
+          renderCache.key = '';
         }
         window.addEventListener('resize', resizeCanvas);
         resizeCanvas();
@@ -4357,11 +5805,11 @@
           { passive: true }
         );
 
-        window.addEventListener('touchend', () => {
-          jumpHeld = false;
+        window.addEventListener('touchend', (e) => {
+          if (!e.touches || e.touches.length === 0) jumpHeld = false;
         });
-        window.addEventListener('touchcancel', () => {
-          jumpHeld = false;
+        window.addEventListener('touchcancel', (e) => {
+          if (!e.touches || e.touches.length === 0) jumpHeld = false;
         });
 
         canvas.addEventListener('mousedown', (e) => {
@@ -4393,6 +5841,7 @@
             const anyModalOpen =
               !shopOverlay.classList.contains('hidden') ||
               !questsOverlay.classList.contains('hidden') ||
+              !settingsOverlay.classList.contains('hidden') ||
               !leaderboardOverlay.classList.contains('hidden');
             if (anyModalOpen) return;
             if (mode === 'playing') triggerJump();
@@ -4403,9 +5852,17 @@
           } else if (e.code === 'Escape' || e.code === 'KeyP') {
             if (!shopOverlay.classList.contains('hidden')) closeShop();
             else if (!questsOverlay.classList.contains('hidden')) closeQuests();
+            else if (!settingsOverlay.classList.contains('hidden')) closeSettings();
             else if (!leaderboardOverlay.classList.contains('hidden')) closeLeaderboard();
             else if (mode === 'playing') pauseGame();
             else if (mode === 'paused') resumeGame();
+          }
+        });
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) {
+            jumpHeld = false;
+            if (mode === 'playing') pauseGame();
           }
         });
 
@@ -4700,11 +6157,21 @@
 
           updateWeatherAndClouds(dt, speed);
 
-          // Mobile-friendly frame pacing & dynamic particle / cloud culling for weak devices
-          const isMobile = window.innerWidth < 650 || /Mobi|Android/i.test(navigator.userAgent);
-          const maxParticles = isMobile ? 32 : 90;
+          // Quality-adaptive particle & weather budgets (keeps every game feature intact)
+          const qual = getEffectiveQuality();
+          const maxParticles = qual === 'eco' ? 24 : qual === 'balanced' ? 54 : 96;
           if (particles.length > maxParticles) particles.length = maxParticles;
-          if (weatherDrops.length > (isMobile ? 35 : 90)) weatherDrops.length = isMobile ? 35 : 90;
+          const targetDrops = qual === 'eco' ? 28 : qual === 'balanced' ? 52 : 90;
+          while (weatherDrops.length < targetDrops) {
+            weatherDrops.push({
+              x: Math.random() * (vw + 160),
+              y: Math.random() * VH,
+              len: 10 + Math.random() * 14,
+              spd: 420 + Math.random() * 240,
+              drift: (Math.random() - 0.5) * 40,
+            });
+          }
+          if (weatherDrops.length > targetDrops) weatherDrops.length = targetDrops;
           if (!boss) {
             nextObstacleDist -= speed * dt;
             if (nextObstacleDist <= 0) {
@@ -5156,31 +6623,62 @@
             ctx.translate((Math.random() - 0.5) * shakeMag, (Math.random() - 0.5) * shakeMag);
           }
 
+          const qual = getEffectiveQuality();
           const bA = BIOMES[prevBiomeIdx];
           const bB = BIOMES[biomeIdx];
           const t = biomeBlend;
+          const qStep = Math.round(t * 32);
+          const sunX = vw * 0.72;
+          const sunY = groundY * (bA.sunY + (bB.sunY - bA.sunY) * t);
+          const cacheKey = `${prevBiomeIdx}_${biomeIdx}_${qStep}_${Math.round(groundY)}_${Math.round(vw)}`;
 
-          // 1. Atmospheric Sky Gradient
-          const sky = ctx.createLinearGradient(0, 0, 0, groundY);
-          sky.addColorStop(0, mixRgb(bA.skyTop, bB.skyTop, t));
-          sky.addColorStop(0.58, mixRgb(bA.skyMid, bB.skyMid, t));
-          sky.addColorStop(1, mixRgb(bA.skyBot, bB.skyBot, t));
-          ctx.fillStyle = sky;
+          if (renderCache.key !== cacheKey) {
+            renderCache.key = cacheKey;
+            const sky = ctx.createLinearGradient(0, 0, 0, groundY);
+            sky.addColorStop(0, mixRgb(bA.skyTop, bB.skyTop, t));
+            sky.addColorStop(0.58, mixRgb(bA.skyMid, bB.skyMid, t));
+            sky.addColorStop(1, mixRgb(bA.skyBot, bB.skyBot, t));
+            renderCache.skyGrad = sky;
+
+            const halo = ctx.createRadialGradient(sunX, sunY, 10, sunX, sunY, 130);
+            halo.addColorStop(0, mixRgb(bA.sunCol, bB.sunCol, t, 0.75));
+            halo.addColorStop(0.35, mixRgb(bA.sunCol, bB.sunCol, t, 0.22));
+            halo.addColorStop(1, 'rgba(255,255,255,0)');
+            renderCache.haloGrad = halo;
+
+            const mist = ctx.createLinearGradient(0, groundY - 96, 0, groundY);
+            mist.addColorStop(0, 'rgba(255,255,255,0)');
+            mist.addColorStop(0.55, mixRgb(bA.skyBot, bB.skyBot, t, 0.22));
+            mist.addColorStop(1, mixRgb(bA.skyBot, bB.skyBot, t, 0.52));
+            renderCache.mistGrad = mist;
+
+            const rockGrad = ctx.createLinearGradient(0, groundY, 0, VH);
+            rockGrad.addColorStop(0, mixRgb(bA.groundRock, bB.groundRock, t));
+            rockGrad.addColorStop(1, '#090c11');
+            renderCache.rockGrad = rockGrad;
+
+            renderCache.sunCol = mixRgb(bA.sunCol, bB.sunCol, t);
+            renderCache.cloudCol = mixRgb(bA.cloudCol, bB.cloudCol, t, 0.42);
+            renderCache.mtnFarCol = mixRgb(bA.mtnFar, bB.mtnFar, t);
+            renderCache.mtnFarRidge = mixRgb(bA.sunCol, bB.sunCol, t, 0.26);
+            renderCache.mtnFarSnow = mixRgb(bA.sunCol, [241, 245, 249], 0.55, 0.28);
+            renderCache.mtnMidCol = mixRgb(bA.mtnMid, bB.mtnMid, t);
+            renderCache.mtnMidRidge = mixRgb(bA.sunCol, bB.sunCol, t, 0.16);
+            renderCache.mtnMidSnow = mixRgb(bA.sunCol, [226, 232, 240], 0.45, 0.18);
+            renderCache.mtnNearCol = mixRgb(bA.mtnNear, bB.mtnNear, t);
+            renderCache.groundTopCol = mixRgb(bA.groundTop, bB.groundTop, t);
+          }
+
+          // 1. Atmospheric Sky Gradient (cached)
+          ctx.fillStyle = renderCache.skyGrad;
           ctx.fillRect(-30, -30, vw + 60, groundY + 40);
 
           // Sun / Moon Disk with warm atmospheric halo
-          const sunX = vw * 0.72;
-          const sunY = groundY * (bA.sunY + (bB.sunY - bA.sunY) * t);
-          const sunCol = mixRgb(bA.sunCol, bB.sunCol, t);
-          const halo = ctx.createRadialGradient(sunX, sunY, 10, sunX, sunY, 130);
-          halo.addColorStop(0, mixRgb(bA.sunCol, bB.sunCol, t, 0.75));
-          halo.addColorStop(0.35, mixRgb(bA.sunCol, bB.sunCol, t, 0.22));
-          halo.addColorStop(1, 'rgba(255,255,255,0)');
-          ctx.fillStyle = halo;
+          ctx.fillStyle = renderCache.haloGrad;
           ctx.beginPath();
           ctx.arc(sunX, sunY, 130, 0, Math.PI * 2);
           ctx.fill();
-          ctx.fillStyle = sunCol;
+          ctx.fillStyle = renderCache.sunCol;
           ctx.beginPath();
           ctx.arc(sunX, sunY, 34, 0, Math.PI * 2);
           ctx.fill();
@@ -5201,10 +6699,11 @@
             }
           }
 
-          // 2. Volumetric Layered Clouds
-          for (let i = 0; i < clouds.length; i++) {
+          // 2. Volumetric Layered Clouds (budgeted by quality)
+          const cloudLimit = qual === 'eco' ? Math.min(6, clouds.length) : clouds.length;
+          ctx.fillStyle = renderCache.cloudCol;
+          for (let i = 0; i < cloudLimit; i++) {
             const cl = clouds[i];
-            ctx.fillStyle = mixRgb(bA.cloudCol, bB.cloudCol, t, 0.42);
             ctx.beginPath();
             ctx.ellipse(cl.x, cl.y, cl.w * 0.46, cl.h * 0.55, 0, 0, Math.PI * 2);
             ctx.ellipse(cl.x - cl.w * 0.25, cl.y + 6, cl.w * 0.32, cl.h * 0.42, 0, 0, Math.PI * 2);
@@ -5219,9 +6718,9 @@
             groundY - 12,
             195,
             115,
-            mixRgb(bA.mtnFar, bB.mtnFar, t),
-            mixRgb(bA.sunCol, bB.sunCol, t, 0.26),
-            mixRgb(bA.sunCol, [241, 245, 249], 0.55, 0.28)
+            renderCache.mtnFarCol,
+            renderCache.mtnFarRidge,
+            renderCache.mtnFarSnow
           );
           drawMountainRange(
             ctx,
@@ -5229,9 +6728,9 @@
             groundY - 4,
             125,
             85,
-            mixRgb(bA.mtnMid, bB.mtnMid, t),
-            mixRgb(bA.sunCol, bB.sunCol, t, 0.16),
-            mixRgb(bA.sunCol, [226, 232, 240], 0.45, 0.18)
+            renderCache.mtnMidCol,
+            renderCache.mtnMidRidge,
+            renderCache.mtnMidSnow
           );
           drawMountainRange(
             ctx,
@@ -5239,16 +6738,12 @@
             groundY + 2,
             68,
             64,
-            mixRgb(bA.mtnNear, bB.mtnNear, t),
+            renderCache.mtnNearCol,
             null
           );
 
           // Stronger valley mist along mountain foot so foreground rocks & ravens stand out cleanly!
-          const mist = ctx.createLinearGradient(0, groundY - 96, 0, groundY);
-          mist.addColorStop(0, 'rgba(255,255,255,0)');
-          mist.addColorStop(0.55, mixRgb(bA.skyBot, bB.skyBot, t, 0.22));
-          mist.addColorStop(1, mixRgb(bA.skyBot, bB.skyBot, t, 0.52));
-          ctx.fillStyle = mist;
+          ctx.fillStyle = renderCache.mistGrad;
           ctx.fillRect(-30, groundY - 96, vw + 60, 96);
 
           // 4. Weather Particles (Storm Rain / Volcanic Ash / Sunset Dust)
@@ -5271,30 +6766,26 @@
             }
           } else if (wType === 'dust') {
             ctx.fillStyle = 'rgba(253, 224, 171, 0.42)';
-            for (let i = 0; i < 45; i++) {
+            const dustLen = Math.min(weatherDrops.length, 45);
+            for (let i = 0; i < dustLen; i++) {
               const wd = weatherDrops[i];
-              ctx.beginPath();
-              ctx.arc(wd.x, wd.y, 1.6, 0, Math.PI * 2);
-              ctx.fill();
+              ctx.fillRect(wd.x, wd.y, 2.5, 2.5);
             }
           }
 
-          // 5. Realistic Rocky Plateau Ground
-          const rockGrad = ctx.createLinearGradient(0, groundY, 0, VH);
-          rockGrad.addColorStop(0, mixRgb(bA.groundRock, bB.groundRock, t));
-          rockGrad.addColorStop(1, '#090c11');
-          ctx.fillStyle = rockGrad;
+          // 5. Realistic Rocky Plateau Ground (cached gradient)
+          ctx.fillStyle = renderCache.rockGrad;
           ctx.fillRect(-30, groundY, vw + 60, VH - groundY + 30);
 
           // Top grass / moss / ash ledge strip
-          ctx.fillStyle = mixRgb(bA.groundTop, bB.groundTop, t);
+          ctx.fillStyle = renderCache.groundTopCol;
           ctx.fillRect(-30, groundY - 3, vw + 60, 10);
 
           // Foreground boulders & cliff strata lines
           for (let i = 0; i < groundDecor.length; i++) {
             const gd = groundDecor[i];
             if (gd.kind === 0) {
-              ctx.fillStyle = mixRgb(bA.mtnNear, bB.mtnNear, t);
+              ctx.fillStyle = renderCache.mtnNearCol;
               ctx.beginPath();
               ctx.ellipse(gd.x, groundY + 4, gd.w * 0.55, gd.h * 0.45, 0, 0, Math.PI * 2);
               ctx.fill();
@@ -5363,9 +6854,11 @@
             const ob = obstacles[i];
             drawSunShadow(ctx, ob.x + ob.w * 0.5, ob.y, ob.y + ob.h, ob.w, sunX, sunY, groundY, 1.0);
           }
-          for (let i = 0; i < coins.length; i++) {
-            const c = coins[i];
-            drawSunShadow(ctx, c.x, c.y - c.r, c.y + c.r, c.r * 1.6, sunX, sunY, groundY, 0.55);
+          if (qual !== 'eco') {
+            for (let i = 0; i < coins.length; i++) {
+              const c = coins[i];
+              drawSunShadow(ctx, c.x, c.y - c.r, c.y + c.r, c.r * 1.6, sunX, sunY, groundY, 0.55);
+            }
           }
           if (mode === 'playing') {
             drawSunShadow(
@@ -5384,7 +6877,7 @@
             drawSunShadow(ctx, boss.x, boss.y - 34, boss.y + 30, 88, sunX, sunY, groundY, 1.25);
           }
 
-          // 7. Coins (Ancient Gold Medallions)
+          // 7. Coins (Pre-rendered Ancient Gold Medallion Sprite)
           for (let i = 0; i < coins.length; i++) {
             const c = coins[i];
             const cy = c.y + Math.sin(c.phase) * 3.5;
@@ -5407,17 +6900,7 @@
             ctx.translate(c.x, cy);
             const spinW = Math.max(0.28, Math.abs(Math.cos(c.phase * 0.7)));
             ctx.scale(spinW, 1);
-            const cg = ctx.createRadialGradient(-3, -3, 1, 0, 0, c.r);
-            cg.addColorStop(0, '#fef9c3');
-            cg.addColorStop(0.55, '#eab308');
-            cg.addColorStop(1, '#92400e');
-            ctx.fillStyle = cg;
-            ctx.beginPath();
-            ctx.arc(0, 0, c.r, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.strokeStyle = '#fde68a';
-            ctx.lineWidth = 1.5;
-            ctx.stroke();
+            ctx.drawImage(coinSprite, -c.r - 1.5, -c.r - 1.5, (c.r + 1.5) * 2, (c.r + 1.5) * 2);
             ctx.restore();
           }
 
@@ -5680,13 +7163,30 @@
         // ============================================================
         // 12. HUD, DRAGON NEST SHOP, QUESTS & LEADERBOARD UI
         // ============================================================
+        let lastHudPerksHtml = '';
+        let lastHudDistStr = '';
+        let lastHudBestStr = '';
+        let lastHudCoinsStr = '';
+
         function updateHud() {
           const d = Math.floor(distanceMeters);
           const best = Math.max(save.bestDistance, d);
-          hudDist.textContent = `${d} м`;
-          hudBest.textContent = `Рекорд ${best} м`;
+          const dStr = `${d} м`;
+          const bStr = `Рекорд ${best} м`;
+          const cStr = String(save.coins);
+          if (dStr !== lastHudDistStr) {
+            lastHudDistStr = dStr;
+            hudDist.textContent = dStr;
+          }
+          if (bStr !== lastHudBestStr) {
+            lastHudBestStr = bStr;
+            hudBest.textContent = bStr;
+          }
+          if (cStr !== lastHudCoinsStr) {
+            lastHudCoinsStr = cStr;
+            hudCoins.textContent = cStr;
+          }
           hudBiome.textContent = BIOMES[biomeIdx].name;
-          hudCoins.textContent = String(save.coins);
 
           if (ringCombo > 1) {
             hudCombo.style.display = 'inline';
@@ -5722,21 +7222,49 @@
           }
           if (dr.perks.slow) chips.push('<span class="perk-chip">Замедление</span>');
           if (dr.perks.x2) chips.push('<span class="perk-chip" style="color:#fde68a">Монеты ×2</span>');
-          hudPerks.innerHTML = chips.join('');
+          const nextHtml = chips.join('');
+          if (nextHtml !== lastHudPerksHtml) {
+            lastHudPerksHtml = nextHtml;
+            hudPerks.innerHTML = nextHtml;
+          }
         }
 
         function syncMuteUI() {
           iconSoundOn.style.display = save.muted ? 'none' : 'block';
           iconSoundOff.style.display = save.muted ? 'block' : 'none';
-          document.getElementById('titleSoundLabel').textContent = save.muted ? 'Звук: выключен' : 'Звук: включён';
+          syncSettingsUI();
+        }
 
-          const musicOff = save.muted || save.musicMuted;
-          iconMusicOn.style.display = musicOff ? 'none' : 'block';
-          iconMusicOff.style.display = musicOff ? 'block' : 'none';
-          document.getElementById('titleMusicLabel').textContent = save.musicMuted
-            ? 'Музыка: выключена'
-            : 'Музыка: включена';
-          document.getElementById('btnPauseMusic').textContent = save.musicMuted ? 'Музыка: выкл' : 'Музыка: вкл';
+        function syncSettingsUI() {
+          const btnSetFps = document.getElementById('btnSetFps');
+          const btnSetSound = document.getElementById('btnSetSound');
+          const btnSetMusic = document.getElementById('btnSetMusic');
+          const btnSetFs = document.getElementById('btnSetFs');
+          if (btnSetFps) {
+            btnSetFps.textContent = save.showFps ? 'Вкл' : 'Выкл';
+            btnSetFps.classList.toggle('on', Boolean(save.showFps));
+          }
+          if (btnSetSound) {
+            btnSetSound.textContent = save.muted ? 'Выкл' : 'Вкл';
+            btnSetSound.classList.toggle('on', !save.muted);
+          }
+          if (btnSetMusic) {
+            btnSetMusic.textContent = save.musicMuted ? 'Выкл' : 'Вкл';
+            btnSetMusic.classList.toggle('on', !save.musicMuted);
+          }
+          if (btnSetFs) {
+            const fs = isFullscreenActive();
+            btnSetFs.textContent = fs ? 'Выйти' : 'Открыть';
+            btnSetFs.classList.toggle('on', fs);
+          }
+          for (const key of ['eco', 'auto', 'ultra']) {
+            const b = document.getElementById('btnPerf' + key.charAt(0).toUpperCase() + key.slice(1));
+            if (b) b.classList.toggle('active', save.perfMode === key);
+          }
+          if (fpsCornerBadge) {
+            fpsCornerBadge.classList.toggle('hidden', !save.showFps);
+            fpsCornerBadge.classList.toggle('in-hud', mode === 'playing');
+          }
         }
 
         function syncQuestButtonBadge() {
@@ -6005,7 +7533,7 @@
             if (unlocked) card.appendChild(upgList);
             card.appendChild(btn);
             shopGrid.appendChild(card);
-            shopPreviews.push({ ctx: pCan.getContext('2d'), dragon: dr, canvas: pCan });
+            shopPreviews.push({ ctx: pCan.getContext('2d'), dragon: dr, canvas: pCan, card });
           }
         }
 
@@ -6016,46 +7544,48 @@
           return s;
         }
 
-        function renderShopPreviews() {
+        let shopPreviewAccum = 0;
+        function renderShopPreviews(dt = 0.04, force = false) {
           if (shopOverlay.classList.contains('hidden')) return;
+          const qual = getEffectiveQuality();
+          const interval = qual === 'eco' ? 0.055 : qual === 'balanced' ? 0.04 : 0.032;
+          shopPreviewAccum += dt;
+          if (!force && shopPreviewAccum < interval) return;
+          shopPreviewAccum = 0;
+
+          const gridRect = shopGrid.getBoundingClientRect();
+          const visTop = gridRect.top - 150;
+          const visBot = gridRect.bottom + 150;
+
           for (let i = 0; i < shopPreviews.length; i++) {
-            const { ctx: pCtx, dragon, canvas: pCan } = shopPreviews[i];
+            const { ctx: pCtx, dragon, canvas: pCan, card } = shopPreviews[i];
+            if (!force) {
+              const r = card.getBoundingClientRect();
+              if (r.bottom < visTop || r.top > visBot) continue;
+            }
             const w = pCan.width;
             const h = pCan.height;
             pCtx.clearRect(0, 0, w, h);
+            pCtx.drawImage(shopBgCanvas, 0, 0);
 
-            // Warm sunlit alpine backdrop inside each dragon preview
-            const sunG = pCtx.createRadialGradient(w * 0.82, h * 0.24, 4, w * 0.82, h * 0.24, 68);
-            sunG.addColorStop(0, 'rgba(254, 240, 199, 0.72)');
-            sunG.addColorStop(1, 'rgba(254, 240, 199, 0)');
-            pCtx.fillStyle = sunG;
-            pCtx.fillRect(0, 0, w, h);
-
-            pCtx.fillStyle = 'rgba(24, 36, 56, 0.72)';
-            pCtx.beginPath();
-            pCtx.moveTo(0, h);
-            pCtx.lineTo(w * 0.25, h * 0.62);
-            pCtx.lineTo(w * 0.55, h * 0.78);
-            pCtx.lineTo(w * 0.82, h * 0.54);
-            pCtx.lineTo(w, h * 0.75);
-            pCtx.lineTo(w, h);
-            pCtx.closePath();
-            pCtx.fill();
-
-            pCtx.strokeStyle = 'rgba(226, 232, 240, 0.35)';
-            pCtx.lineWidth = 1.2;
-            pCtx.beginPath();
-            pCtx.moveTo(0, h * 0.86);
-            pCtx.lineTo(w * 0.25, h * 0.62);
-            pCtx.lineTo(w * 0.55, h * 0.78);
-            pCtx.lineTo(w * 0.82, h * 0.54);
-            pCtx.lineTo(w, h * 0.75);
-            pCtx.stroke();
+            const fitBase = Math.min(0.92, 1.02 / Math.max(0.74, dragon.scale));
+            const previewY =
+              dragon.id === 'nebula_stella' || dragon.id === 'nether_spectral'
+                ? h * 0.61
+                : dragon.id === 'void_centipede'
+                  ? h * 0.52
+                  : h * 0.55;
+            const previewX =
+              dragon.id === 'void_centipede'
+                ? w * 0.53
+                : dragon.id === 'nebula_stella' || dragon.id === 'nether_spectral'
+                  ? w * 0.49
+                  : w * 0.48;
 
             drawDragon(pCtx, dragon.id, {
-              x: w * 0.48,
-              y: h * 0.54 + Math.sin(worldTime * 3 + i) * 4,
-              baseScale: 0.94,
+              x: previewX,
+              y: previewY + Math.sin(worldTime * 3 + i) * 3.5,
+              baseScale: fitBase,
               time: worldTime + i * 0.6,
               vy: 0,
               onGround: false,
@@ -6064,7 +7594,7 @@
           }
         }
 
-        // Leaderboard Rendering (Real Players Only — Zero Bots!)
+        // Leaderboard Rendering (Real Players Only — Top 200 + Pinned Rank Footer!)
         async function renderLeaderboardUI() {
           const authBox = document.getElementById('lbAuthBox');
           const table = document.getElementById('lbTable');
@@ -6077,18 +7607,33 @@
           if (!fbReady) {
             authBox.innerHTML = `<div class="inline-note">${fbUnavailableReason || 'Инициализация облачной базы...'}</div>`;
             table.innerHTML = '<div class="lb-status">Нет подключения к облачной таблице лидеров.</div>';
+            renderMyLeaderboardFooter(null, null);
             return;
           }
 
+          const curLocalNick = escapeHtml(save.nickname || fbUser?.displayName || '');
           if (!fbUser) {
             authBox.innerHTML = `
-              <div class="inline-note" style="flex:1">
-                Войдите через Google, чтобы опубликовать ваш рекорд дистанции (${save.bestDistance} м) в общую таблицу реальных игроков.
-                ${fbAuthErrorMsg ? `<div style="color:#fca5a5;margin-top:6px">${escapeHtml(fbAuthErrorMsg)}</div>` : ''}
-              </div>
+              <form class="nick-form" id="localNickForm">
+                <input class="nick-input" id="localNickInput" type="text" minlength="2" maxlength="20" value="${curLocalNick}" placeholder="Создайте ваш ник (2-20 симв.)" aria-label="Ваш ник" />
+                <button class="btn btn-secondary btn-sm" type="submit" style="flex:0 0 auto">Сохранить ник</button>
+              </form>
               <button class="btn btn-primary btn-sm" id="btnGoogleLogin" style="width:auto">Войти через Google</button>
+              ${fbAuthErrorMsg ? `<div style="color:#fca5a5;font-size:11.5px;width:100%">${escapeHtml(fbAuthErrorMsg)}</div>` : ''}
             `;
+            document.getElementById('localNickForm').onsubmit = (e) => {
+              e.preventDefault();
+              save.nickname = sanitizeNickname(document.getElementById('localNickInput').value);
+              persistSave();
+              showBanner(`Ник сохранён: ${save.nickname}`);
+              renderMyLeaderboardFooter(cachedLeaderboard, null);
+            };
             document.getElementById('btnGoogleLogin').onclick = async () => {
+              const typed = document.getElementById('localNickInput')?.value;
+              if (typed && typed.trim().length >= 2) {
+                save.nickname = sanitizeNickname(typed);
+                persistSave();
+              }
               fbAuthErrorMsg = '';
               try {
                 await signInWithPopup(fbAuth, fbProvider);
@@ -6134,22 +7679,81 @@
           await refreshLeaderboardTable();
         }
 
+        function lbRankEmblemHtml(rank) {
+          if (rank === 1) {
+            return `<span class="lb-emblem" aria-hidden="true"><svg width="24" height="20" viewBox="0 0 24 20" fill="none"><path d="M2 16L4 5.5L9 10.5L12 3L15 10.5L20 5.5L22 16H2Z" fill="#fde047" stroke="#b45309" stroke-width="1.3" stroke-linejoin="round"/><rect x="3" y="16.5" width="18" height="2" rx="1" fill="#f59e0b"/></svg></span>`;
+          }
+          if (rank === 2) {
+            return `<span class="lb-emblem" aria-hidden="true"><svg width="16" height="6" viewBox="0 0 16 6" fill="none"><rect x="1" y="1.8" width="14" height="2.4" rx="1.2" fill="#e2e8f0" stroke="#93c5fd" stroke-width="0.7"/></svg></span>`;
+          }
+          return '';
+        }
+
+        async function renderMyLeaderboardFooter(rows, exactRankOutside) {
+          const container = document.getElementById('lbMyFooterContainer');
+          if (!container) return;
+
+          const nick = save.nickname || myCloudRecord?.nickname || fbUser?.displayName || 'Без ника';
+          const drName = getDragon(save.selected).name;
+          const best = Math.max(save.bestDistance || 0, myCloudRecord?.bestDistance || 0);
+
+          let rankLabel = 'Не в топ-200';
+          let caption = 'Ваше место в рейтинге';
+
+          if (fbUser && Array.isArray(rows)) {
+            const idx = rows.findIndex((r) => r.uid === fbUser.uid);
+            if (idx !== -1) {
+              rankLabel = `#${idx + 1}`;
+              caption = idx < 200 ? 'Ваша позиция в Топ-200' : 'Ваше место в рейтинге';
+            } else if (typeof exactRankOutside === 'number' && exactRankOutside > 0) {
+              rankLabel = `#${exactRankOutside}`;
+              caption = 'Вы пока вне Топ-200';
+            } else {
+              rankLabel = '200+';
+              caption = 'Вы пока вне Топ-200';
+            }
+          } else if (!fbUser) {
+            rankLabel = 'Вне топа';
+            caption = 'Ваш профиль (войдите через Google для рейтинга)';
+          }
+
+          container.innerHTML = `
+            <div class="lb-my-footer">
+              <div class="lb-my-caption">${caption}</div>
+              <div class="lb-my-row">
+                <div class="lb-my-rank">${rankLabel}</div>
+                <div class="lb-player">
+                  <div class="lb-nick">${escapeHtml(nick)}</div>
+                  <div class="lb-dragon">${escapeHtml(drName)}</div>
+                </div>
+                <div class="lb-dist">${Math.floor(best)} м</div>
+              </div>
+            </div>
+          `;
+        }
+
         async function refreshLeaderboardTable() {
           const table = document.getElementById('lbTable');
-          table.innerHTML = '<div class="lb-status">Загрузка результатов...</div>';
+          table.innerHTML = '<div class="lb-status">Загрузка результатов (Топ 200)...</div>';
           try {
             const rows = await loadLeaderboardRows();
             if (!rows || rows.length === 0) {
               table.innerHTML =
                 '<div class="lb-status">Пока ни один пилот не записал дистанцию. Станьте первым настоящим лидером!</div>';
+              await renderMyLeaderboardFooter([], null);
               return;
             }
             table.innerHTML = rows
               .map((row, idx) => {
+                const rank = idx + 1;
                 const isMe = fbUser && row.uid === fbUser.uid;
+                const rankCls = rank === 1 ? ' rank-1' : rank === 2 ? ' rank-2' : rank === 3 ? ' rank-3' : '';
                 return `
-                  <div class="lb-row${isMe ? ' me' : ''}">
-                    <div class="lb-rank">${idx + 1}</div>
+                  <div class="lb-row${rankCls}${isMe ? ' me' : ''}">
+                    <div class="lb-rank-box">
+                      <span class="lb-rank-num">${rank}</span>
+                      ${lbRankEmblemHtml(rank)}
+                    </div>
                     <div class="lb-player">
                       <div class="lb-nick">${escapeHtml(row.nickname || 'Пилот')}</div>
                       <div class="lb-dragon">${escapeHtml(row.dragonName || 'Дракон')}</div>
@@ -6159,8 +7763,28 @@
                 `;
               })
               .join('');
+
+            let exactRankOutside = null;
+            if (fbUser && fbDb) {
+              const myIdx = rows.findIndex((r) => r.uid === fbUser.uid);
+              if (myIdx === -1) {
+                const myBest = Math.max(save.bestDistance || 0, myCloudRecord?.bestDistance || 0);
+                try {
+                  const aboveQ = query(collection(fbDb, 'leaderboard'), where('bestDistance', '>', myBest));
+                  const cntSnap = await getCountFromServer(aboveQ);
+                  const aboveCount = cntSnap.data().count;
+                  if (typeof aboveCount === 'number' && Number.isFinite(aboveCount)) {
+                    exactRankOutside = Math.max(rows.length + 1, aboveCount + 1);
+                  }
+                } catch {
+                  exactRankOutside = null;
+                }
+              }
+            }
+            await renderMyLeaderboardFooter(rows, exactRankOutside);
           } catch {
             table.innerHTML = '<div class="lb-status">Не удалось загрузить таблицу лидеров.</div>';
+            await renderMyLeaderboardFooter(null, null);
           }
         }
 
@@ -6181,6 +7805,7 @@
           gameOverOverlay.classList.add('hidden');
           shopOverlay.classList.add('hidden');
           questsOverlay.classList.add('hidden');
+          settingsOverlay.classList.add('hidden');
           leaderboardOverlay.classList.add('hidden');
         }
 
@@ -6230,6 +7855,7 @@
           if (enterIcon) enterIcon.style.display = active ? 'none' : 'block';
           if (exitIcon) exitIcon.style.display = active ? 'block' : 'none';
           if (titleLabel) titleLabel.textContent = active ? 'Экран: полный' : 'Во весь экран';
+          syncSettingsUI();
         }
 
         document.addEventListener('fullscreenchange', syncFullscreenUI);
@@ -6244,6 +7870,7 @@
           mode = 'playing';
           hideAllModals();
           hudLayer.style.display = 'flex';
+          syncSettingsUI();
           sfx.jump();
         }
 
@@ -6253,12 +7880,14 @@
           jumpHeld = false;
           document.getElementById('pauseCoins').textContent = String(save.coins);
           pauseOverlay.classList.remove('hidden');
+          syncSettingsUI();
         }
 
         function resumeGame() {
           if (mode !== 'paused') return;
           mode = 'playing';
           pauseOverlay.classList.add('hidden');
+          syncSettingsUI();
         }
 
         function goMenu() {
@@ -6267,15 +7896,17 @@
           hudLayer.style.display = 'none';
           hideAllModals();
           titleOverlay.classList.remove('hidden');
+          syncSettingsUI();
         }
 
         function openShop(fromMode) {
           sfx.unlock();
+          jumpHeld = false;
           returnToAfterModal = fromMode;
           hideAllModals();
           buildShopGrid();
           shopOverlay.classList.remove('hidden');
-          renderShopPreviews();
+          renderShopPreviews(0.1, true);
         }
 
         function closeShop() {
@@ -6285,6 +7916,7 @@
 
         function openQuests(fromMode) {
           sfx.unlock();
+          jumpHeld = false;
           returnToAfterModal = fromMode;
           hideAllModals();
           renderQuestsUI();
@@ -6296,8 +7928,26 @@
           restoreReturnOverlay();
         }
 
+        function openSettings(fromMode) {
+          sfx.unlock();
+          jumpHeld = false;
+          if (fromMode === 'hud' && mode === 'playing') {
+            mode = 'paused';
+          }
+          returnToAfterModal = fromMode === 'hud' ? 'paused' : fromMode;
+          hideAllModals();
+          syncSettingsUI();
+          settingsOverlay.classList.remove('hidden');
+        }
+
+        function closeSettings() {
+          settingsOverlay.classList.add('hidden');
+          restoreReturnOverlay();
+        }
+
         function openLeaderboard(fromMode) {
           sfx.unlock();
+          jumpHeld = false;
           returnToAfterModal = fromMode;
           hideAllModals();
           leaderboardOverlay.classList.remove('hidden');
@@ -6318,6 +7968,7 @@
           } else {
             titleOverlay.classList.remove('hidden');
           }
+          syncSettingsUI();
         }
 
         function toggleMute() {
@@ -6336,6 +7987,20 @@
           syncMuteUI();
         }
 
+        function toggleFpsCounter() {
+          save.showFps = !save.showFps;
+          persistSave();
+          syncSettingsUI();
+        }
+
+        function setPerfMode(nextMode) {
+          if (nextMode !== 'eco' && nextMode !== 'auto' && nextMode !== 'ultra') return;
+          save.perfMode = nextMode;
+          persistSave();
+          resizeCanvas();
+          syncSettingsUI();
+        }
+
         document.getElementById('btnStart').onclick = startGame;
         document.getElementById('btnRetry').onclick = startGame;
         document.getElementById('btnPauseRestart').onclick = startGame;
@@ -6351,15 +8016,25 @@
         document.getElementById('btnPauseQuests').onclick = () => openQuests('paused');
         document.getElementById('btnOverQuests').onclick = () => openQuests('gameover');
         document.getElementById('btnCloseQuests').onclick = closeQuests;
+        document.getElementById('btnTitleSettings').onclick = () => openSettings('title');
+        document.getElementById('btnPauseSettings').onclick = () => openSettings('paused');
+        document.getElementById('btnHudSettings').onclick = (e) => {
+          e.stopPropagation();
+          openSettings('hud');
+        };
+        document.getElementById('btnCloseSettings').onclick = closeSettings;
+        document.getElementById('btnSetFps').onclick = toggleFpsCounter;
+        document.getElementById('btnSetSound').onclick = toggleMute;
+        document.getElementById('btnSetMusic').onclick = toggleMusic;
+        document.getElementById('btnSetFs').onclick = toggleFullscreen;
+        document.getElementById('btnPerfEco').onclick = () => setPerfMode('eco');
+        document.getElementById('btnPerfAuto').onclick = () => setPerfMode('auto');
+        document.getElementById('btnPerfUltra').onclick = () => setPerfMode('ultra');
         document.getElementById('btnTitleLeaderboard').onclick = () => openLeaderboard('title');
         document.getElementById('btnPauseLb').onclick = () => openLeaderboard('paused');
         document.getElementById('btnOverLb').onclick = () => openLeaderboard('gameover');
         document.getElementById('btnCloseLb').onclick = closeLeaderboard;
         document.getElementById('btnMute').onclick = toggleMute;
-        document.getElementById('btnTitleSound').onclick = toggleMute;
-        document.getElementById('btnMusic').onclick = toggleMusic;
-        document.getElementById('btnTitleMusic').onclick = toggleMusic;
-        document.getElementById('btnPauseMusic').onclick = toggleMusic;
         document.getElementById('btnFullscreen').onclick = (e) => {
           e.stopPropagation();
           toggleFullscreen();
@@ -6380,23 +8055,27 @@
 
           fpsFrameCount++;
           fpsTimer += dt;
-          if (fpsTimer >= 0.5) {
-            currentFps = Math.round(fpsFrameCount / fpsTimer);
+          if (fpsTimer >= 0.45) {
+            currentFps = Math.min(240, Math.round(fpsFrameCount / fpsTimer));
             fpsFrameCount = 0;
             fpsTimer = 0;
-            const fpsEl = document.getElementById('hudFpsText');
-            if (fpsEl) fpsEl.textContent = `${currentFps} FPS`;
+            if (fpsCornerBadge && save.showFps) {
+              fpsCornerBadge.textContent = `${currentFps} FPS`;
+              fpsCornerBadge.style.color =
+                currentFps >= 45 ? '#a7f3d0' : currentFps >= 28 ? '#fde68a' : '#fca5a5';
+            }
           }
 
           update(dt);
           render();
-          renderShopPreviews();
+          renderShopPreviews(dt, false);
           requestAnimationFrame(frame);
         }
 
         syncMuteUI();
         syncFullscreenUI();
         syncQuestButtonBadge();
+        syncSettingsUI();
         initFirebase();
         resetRun();
         requestAnimationFrame(frame);
