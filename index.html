@@ -350,53 +350,6 @@
         box-shadow: 0 0 8px rgba(251, 211, 125, 0.65);
       }
 
-      .breath-box {
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
-        min-width: 146px;
-        padding: 6px 11px;
-        border-radius: 10px;
-        background-color: #161c24;
-        background-image: var(--tex-slate), linear-gradient(180deg, rgba(32, 41, 54, 0.92), rgba(16, 21, 29, 0.95));
-        background-size: 130px 130px, 100% 100%;
-        border: 1px solid rgba(255, 255, 255, 0.15);
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 4px 10px rgba(0, 0, 0, 0.4);
-      }
-
-      .breath-head {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-        font-size: 11px;
-        font-weight: 700;
-        color: var(--muted);
-      }
-
-      .breath-pct {
-        font-family: var(--font-mono);
-        color: var(--gold-bright);
-        font-variant-numeric: tabular-nums;
-      }
-
-      .breath-track {
-        width: 100%;
-        height: 6px;
-        border-radius: 99px;
-        background: rgba(255, 255, 255, 0.12);
-        overflow: hidden;
-      }
-
-      .breath-fill {
-        height: 100%;
-        width: 100%;
-        border-radius: 99px;
-        background: linear-gradient(90deg, #f97316, #fbd37d);
-        transform-origin: left center;
-        transition: transform 0.08s linear;
-      }
-
       .hud-bottom-right {
         display: flex;
         align-items: center;
@@ -404,8 +357,7 @@
         pointer-events: auto;
       }
 
-      .dive-btn,
-      .breath-btn {
+      .dive-btn {
         position: relative;
         overflow: hidden;
         pointer-events: auto;
@@ -431,43 +383,7 @@
         transition: transform 0.1s ease, opacity 0.12s ease, border-color 0.12s ease, box-shadow 0.1s ease;
       }
 
-      .breath-btn {
-        border-color: rgba(249, 115, 22, 0.65);
-        background-color: #2f170d;
-        background-image: var(--tex-brass), linear-gradient(160deg, rgba(168, 66, 20, 0.92), rgba(62, 22, 10, 0.96));
-        background-blend-mode: overlay, normal;
-        color: #fff7ed;
-        box-shadow:
-          inset 0 1px 0 rgba(254, 215, 170, 0.35),
-          0 3px 0 #3f1306,
-          0 6px 16px rgba(0, 0, 0, 0.5);
-      }
-
-      .breath-btn.ready::after {
-        content: '';
-        position: absolute;
-        inset: 0;
-        width: 46%;
-        background: linear-gradient(90deg, transparent, rgba(255, 248, 220, 0.35), transparent);
-        animation: sheenSweep 3.2s ease-in-out infinite;
-        pointer-events: none;
-      }
-
-      .breath-btn.ready {
-        border-color: #fdba74;
-        box-shadow:
-          inset 0 1px 0 rgba(255, 237, 213, 0.45),
-          0 3px 0 #451506,
-          0 0 18px rgba(249, 115, 22, 0.4);
-      }
-
-      .breath-btn.low {
-        opacity: 0.52;
-        cursor: default;
-      }
-
-      .dive-btn:active,
-      .breath-btn:active {
+      .dive-btn:active {
         transform: translateY(2px);
         box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 1px 0 #0a0e14;
       }
@@ -562,7 +478,17 @@
         justify-content: center;
         padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
           max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
-        background: radial-gradient(circle at 50% 42%, rgba(15, 20, 30, 0.25), rgba(8, 11, 18, 0.84));
+        background: radial-gradient(circle at 50% 42%, rgba(15, 20, 30, 0.35), rgba(8, 11, 18, 0.84));
+      }
+
+      #titleOverlay {
+        background: linear-gradient(
+          180deg,
+          rgba(8, 11, 18, 0.18) 0%,
+          rgba(8, 11, 18, 0.0) 36%,
+          rgba(8, 11, 18, 0.15) 62%,
+          rgba(8, 11, 18, 0.84) 100%
+        );
       }
 
       .overlay.hidden {
@@ -577,25 +503,16 @@
         flex-direction: column;
         align-items: center;
         justify-content: space-between;
-        padding: 18px 0 12px;
+        padding: 10px 0 8px;
         text-align: center;
       }
 
       .title-hero {
-        margin-top: 3vh;
+        margin-top: 1vh;
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 8px;
-      }
-
-      .title-sub {
-        font-size: 14px;
-        font-weight: 500;
-        color: #dbe2ed;
-        max-width: 390px;
-        line-height: 1.5;
-        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
+        gap: 4px;
       }
 
       .title-actions {
@@ -603,13 +520,13 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 10px;
+        gap: 9px;
       }
 
       .btn-row {
         width: 100%;
         display: flex;
-        gap: 10px;
+        gap: 8px;
       }
 
       .btn {
@@ -693,15 +610,18 @@
 
       .btn-secondary {
         flex: 1;
+        min-width: 0;
+        padding: 10px 10px;
+        font-size: 13px;
         background-color: #1c1a1c;
         background-image:
           var(--tex-leather),
-          linear-gradient(180deg, rgba(46, 40, 38, 0.94) 0%, rgba(22, 24, 32, 0.98) 100%);
+          linear-gradient(180deg, rgba(52, 44, 42, 0.94) 0%, rgba(22, 25, 34, 0.98) 100%);
         background-size: 150px 150px, 100% 100%;
-        border: 1px solid rgba(214, 174, 104, 0.36);
+        border: 1px solid rgba(214, 174, 104, 0.42);
         color: #f6efe2;
         box-shadow:
-          inset 0 1px 0 rgba(255, 238, 200, 0.16),
+          inset 0 1px 0 rgba(255, 238, 200, 0.18),
           inset 0 0 0 3px rgba(0, 0, 0, 0.22),
           0 4px 0 #0d1016,
           0 8px 18px rgba(0, 0, 0, 0.48);
@@ -927,36 +847,64 @@
       }
 
       .skin-card.tier-bronze {
-        border-color: rgba(205, 145, 78, 0.48);
+        border-color: rgba(205, 145, 78, 0.55);
+        background-image:
+          var(--tex-leather),
+          linear-gradient(165deg, rgba(64, 46, 30, 0.94) 0%, rgba(22, 24, 30, 0.98) 100%);
+      }
+
+      .skin-card.tier-emerald {
+        border-color: rgba(45, 212, 191, 0.55);
         background-image:
           var(--tex-slate),
-          linear-gradient(165deg, rgba(54, 42, 30, 0.9) 0%, rgba(20, 22, 28, 0.98) 100%);
+          linear-gradient(165deg, rgba(20, 56, 54, 0.94) 0%, rgba(13, 24, 28, 0.98) 100%);
       }
 
       .skin-card.tier-azure {
-        border-color: rgba(96, 175, 235, 0.5);
+        border-color: rgba(96, 175, 235, 0.55);
         background-image:
           var(--tex-slate),
-          linear-gradient(165deg, rgba(28, 48, 70, 0.92) 0%, rgba(15, 21, 31, 0.98) 100%);
+          linear-gradient(165deg, rgba(28, 52, 78, 0.94) 0%, rgba(15, 21, 31, 0.98) 100%);
       }
 
       .skin-card.tier-silver {
-        border-color: rgba(167, 243, 208, 0.52);
+        border-color: rgba(167, 243, 208, 0.58);
         background-image:
           var(--tex-silver),
-          linear-gradient(165deg, rgba(36, 54, 58, 0.92) 0%, rgba(16, 22, 28, 0.98) 100%);
-        background-blend-mode: soft-light, normal;
+          linear-gradient(165deg, rgba(42, 62, 68, 0.94) 0%, rgba(16, 22, 28, 0.98) 100%);
+      }
+
+      .skin-card.tier-obsidian {
+        border-color: rgba(168, 85, 247, 0.62);
+        background-image:
+          var(--tex-leather),
+          linear-gradient(160deg, rgba(44, 24, 68, 0.94) 0%, rgba(15, 16, 26, 0.98) 100%);
+        box-shadow:
+          inset 0 1px 0 rgba(216, 180, 254, 0.24),
+          inset 0 0 0 4px rgba(12, 8, 22, 0.55),
+          0 10px 26px rgba(126, 34, 206, 0.22);
+      }
+
+      .skin-card.tier-crystal {
+        border-color: rgba(196, 181, 253, 0.72);
+        background-image:
+          var(--tex-silver),
+          linear-gradient(150deg, rgba(46, 56, 88, 0.94) 0%, rgba(28, 24, 52, 0.98) 55%, rgba(56, 42, 78, 0.95) 100%);
+        box-shadow:
+          inset 0 1px 0 rgba(224, 231, 255, 0.34),
+          inset 0 0 0 4px rgba(16, 14, 30, 0.52),
+          0 12px 28px rgba(139, 92, 246, 0.24);
       }
 
       .skin-card.tier-royal {
-        border-color: rgba(251, 211, 125, 0.72);
+        border-color: rgba(251, 211, 125, 0.76);
         background-image:
-          var(--tex-leather),
-          linear-gradient(155deg, rgba(66, 40, 20, 0.94) 0%, rgba(22, 18, 28, 0.98) 55%, rgba(58, 30, 16, 0.96) 100%);
+          var(--tex-brass),
+          linear-gradient(155deg, rgba(78, 46, 20, 0.95) 0%, rgba(26, 20, 28, 0.98) 55%, rgba(68, 34, 16, 0.96) 100%);
         box-shadow:
-          inset 0 1px 0 rgba(254, 240, 138, 0.32),
+          inset 0 1px 0 rgba(254, 240, 138, 0.35),
           inset 0 0 0 4px rgba(18, 12, 6, 0.55),
-          0 12px 30px rgba(217, 119, 6, 0.24);
+          0 12px 30px rgba(217, 119, 6, 0.28);
       }
 
       .skin-card.equipped {
@@ -1014,12 +962,12 @@
       .skin-preview-wrap {
         position: relative;
         width: 100%;
-        height: 128px;
+        height: 150px;
         border-radius: 12px;
         overflow: hidden;
-        background: linear-gradient(180deg, #1b283b 0%, #2b384a 65%, #1d222b 100%);
-        border: 1px solid rgba(230, 184, 92, 0.28);
-        box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.6);
+        background: linear-gradient(180deg, #273e5e 0%, #3d5672 58%, #1e2632 100%);
+        border: 1px solid rgba(230, 184, 92, 0.34);
+        box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.52);
       }
 
       .skin-preview-canvas {
@@ -1618,25 +1566,9 @@
               <span class="jump-pip on" id="pipJump2"></span>
               <span class="glide-tag" id="hudGlideTag">· Парение</span>
             </div>
-            <div class="breath-box">
-              <div class="breath-head">
-                <span id="hudBreathName">Дыхание</span>
-                <span class="breath-pct" id="hudBreathPct">100%</span>
-              </div>
-              <div class="breath-track">
-                <div class="breath-fill" id="hudBreathFill"></div>
-              </div>
-            </div>
           </div>
 
           <div class="hud-bottom-right">
-            <button class="breath-btn ready" id="btnBreath" aria-label="Дыхание стихии">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 2c1 4-2 6-2 10a4 4 0 0 0 8 0c0-3-2-5-2-8 3 2 5 5 5 9a9 9 0 1 1-18 0c0-4 2-7 5-9 0 2 1 3 2 4"></path>
-              </svg>
-              <span>Дыхание</span>
-            </button>
-
             <button class="dive-btn" id="btnDive" aria-label="Пике вниз">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="6 9 12 15 18 9"></polyline>
@@ -1651,28 +1583,25 @@
       <div class="overlay" id="titleOverlay">
         <div class="title-shell">
           <div class="title-hero">
-            <svg width="340" height="108" viewBox="0 0 370 118" fill="none" aria-label="Повелитель Небес">
+            <svg width="310" height="82" viewBox="0 0 370 96" fill="none" aria-label="Повелитель Небес">
               <defs>
                 <linearGradient id="crestGold" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0%" stop-color="#fde68a" />
                   <stop offset="100%" stop-color="#d97706" />
                 </linearGradient>
               </defs>
-              <g transform="translate(14, 18)">
-                <circle cx="40" cy="40" r="35" fill="#18202c" stroke="url(#crestGold)" stroke-width="2.5" />
-                <path d="M18 48 C26 30, 38 22, 56 26 C46 34, 42 40, 48 52 C38 46, 30 46, 18 48 Z" fill="url(#crestGold)" />
-                <path d="M26 52 L40 24 L54 52" stroke="#f8fafc" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.65" />
+              <g transform="translate(14, 10)">
+                <circle cx="36" cy="36" r="32" fill="rgba(20, 28, 40, 0.85)" stroke="url(#crestGold)" stroke-width="2.5" />
+                <path d="M16 43 C23 27, 34 20, 50 24 C42 31, 38 36, 44 47 C34 42, 27 42, 16 43 Z" fill="url(#crestGold)" />
+                <path d="M23 47 L36 21 L49 47" stroke="#f8fafc" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0.65" />
               </g>
-              <text x="104" y="53" font-family="Cinzel, Georgia, serif" font-weight="800" font-size="27" fill="#fdf8ee" letter-spacing="0.5">
+              <text x="98" y="44" font-family="Cinzel, Georgia, serif" font-weight="800" font-size="26" fill="#fdf8ee" letter-spacing="0.5">
                 ПОВЕЛИТЕЛЬ НЕБЕС
               </text>
-              <text x="106" y="79" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="13" fill="#e6b85c" letter-spacing="1.6">
+              <text x="100" y="68" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="12.5" fill="#e6b85c" letter-spacing="1.6">
                 ГОРНАЯ САГА О ДРАКОНАХ
               </text>
             </svg>
-            <p class="title-sub">
-              Парите в потоках ветра, жгите преграды стихийным дыханием, побеждайте боссов неба каждые 500 м и соревнуйтесь с реальными игроками.
-            </p>
           </div>
 
           <div class="title-actions">
@@ -1687,7 +1616,7 @@
 
             <div class="btn-row">
               <button class="btn btn-secondary" id="btnTitleShop">
-                <span>Гнездо драконов</span>
+                <span>Драконы (12)</span>
               </button>
               <button class="btn btn-secondary" id="btnTitleQuests">
                 <span id="titleQuestsLabel">Задания</span>
@@ -1698,20 +1627,19 @@
             </div>
 
             <div class="btn-row">
-              <button class="btn btn-secondary" style="min-height: 44px; font-size: 13px" id="btnTitleSound">
+              <button class="btn btn-secondary" style="min-height: 42px; font-size: 12.5px" id="btnTitleSound">
                 <span id="titleSoundLabel">Звук: вкл</span>
               </button>
-              <button class="btn btn-secondary" style="min-height: 44px; font-size: 13px" id="btnTitleMusic">
+              <button class="btn btn-secondary" style="min-height: 42px; font-size: 12.5px" id="btnTitleMusic">
                 <span id="titleMusicLabel">Музыка: вкл</span>
               </button>
-              <button class="btn btn-secondary" style="min-height: 44px; font-size: 13px" id="btnTitleFullscreen">
-                <span id="titleFsLabel">Экран: авто</span>
+              <button class="btn btn-secondary" style="min-height: 42px; font-size: 12.5px" id="btnTitleFullscreen">
+                <span id="titleFsLabel">Во весь экран</span>
               </button>
             </div>
 
             <div class="controls-hint">
-              Телефон: тап — прыжок · удержание — парение · свайп вниз — пике · кнопка «Дыхание»<br />
-              ПК: Пробел / W — прыжок и парение · S — пике · E / Shift / ПКМ — дыхание
+              Тап / Пробел — прыжок · Удержание — парение · Свайп / S — пике
             </div>
           </div>
         </div>
@@ -1791,7 +1719,7 @@
           <div class="wide-header">
             <div>
               <h2 class="modal-title" style="font-size: 20px">Гнездо драконов</h2>
-              <div class="wide-sub">Разные размеры, стихийное дыхание и индивидуальная прокачка до 5 уровня</div>
+              <div class="wide-sub">Разные размеры, уникальные облики и индивидуальная прокачка до 5 уровня</div>
             </div>
             <div style="display: flex; align-items: center; gap: 10px">
               <div class="coin-pill">
@@ -1899,7 +1827,7 @@
         'use strict';
 
         // ============================================================
-        // 0. PROCEDURAL REAL MATERIAL TEXTURES (LEATHER, SLATE, BRASS, SILVER)
+        // 0. PROCEDURAL TRANSPARENT MATERIAL TEXTURES (LEATHER, SLATE, BRASS, SILVER)
         // ============================================================
         function initMaterialTextures() {
           const makeTex = (size, drawFn) => {
@@ -1908,26 +1836,25 @@
             c.height = size;
             const g = c.getContext('2d');
             if (!g) return 'none';
+            g.clearRect(0, 0, size, size);
             drawFn(g, size);
             return `url("${c.toDataURL('image/png')}")`;
           };
 
-          // Tanned dark dragon-hide / stitched leather grain
+          // Tanned dark dragon-hide / stitched leather grain (translucent overlay so gradients show cleanly)
           const texLeather = makeTex(140, (g, s) => {
-            g.fillStyle = '#1b1615';
-            g.fillRect(0, 0, s, s);
-            for (let i = 0; i < 650; i++) {
+            for (let i = 0; i < 720; i++) {
               const x = Math.random() * s;
               const y = Math.random() * s;
-              const r = 1 + Math.random() * 2.8;
-              g.fillStyle = i % 2 === 0 ? 'rgba(255, 225, 190, 0.032)' : 'rgba(0, 0, 0, 0.22)';
+              const r = 1.1 + Math.random() * 2.8;
+              g.fillStyle = i % 2 === 0 ? 'rgba(255, 224, 185, 0.05)' : 'rgba(0, 0, 0, 0.24)';
               g.beginPath();
-              g.ellipse(x, y, r * 1.2, r * 0.8, Math.random() * Math.PI, 0, Math.PI * 2);
+              g.ellipse(x, y, r * 1.25, r * 0.85, Math.random() * Math.PI, 0, Math.PI * 2);
               g.fill();
             }
-            g.strokeStyle = 'rgba(0, 0, 0, 0.16)';
-            g.lineWidth = 0.7;
-            for (let i = 0; i < 28; i++) {
+            g.strokeStyle = 'rgba(0, 0, 0, 0.18)';
+            g.lineWidth = 0.8;
+            for (let i = 0; i < 32; i++) {
               const x = Math.random() * s;
               const y = Math.random() * s;
               g.beginPath();
@@ -1937,18 +1864,16 @@
             }
           });
 
-          // Carved Alpine Basalt / Slate Stone grain
+          // Carved Alpine Basalt / Slate Stone grain (translucent speckles & strata)
           const texSlate = makeTex(140, (g, s) => {
-            g.fillStyle = '#1a222d';
-            g.fillRect(0, 0, s, s);
-            for (let i = 0; i < 900; i++) {
+            for (let i = 0; i < 950; i++) {
               const x = Math.random() * s;
               const y = Math.random() * s;
               const w = 1 + Math.random() * 3.2;
-              g.fillStyle = i % 3 === 0 ? 'rgba(220, 232, 248, 0.035)' : 'rgba(6, 9, 15, 0.18)';
-              g.fillRect(x, y, w, 1.2);
+              g.fillStyle = i % 3 === 0 ? 'rgba(220, 232, 248, 0.055)' : 'rgba(4, 8, 14, 0.2)';
+              g.fillRect(x, y, w, 1.3);
             }
-            g.strokeStyle = 'rgba(255, 255, 255, 0.03)';
+            g.strokeStyle = 'rgba(255, 255, 255, 0.045)';
             g.lineWidth = 1;
             for (let i = 0; i < 16; i++) {
               const y = (i / 16) * s + Math.random() * 4;
@@ -1959,12 +1884,10 @@
             }
           });
 
-          // Brushed Hammered Brass / Gold
+          // Brushed Hammered Brass / Gold (translucent metallic grain)
           const texBrass = makeTex(128, (g, s) => {
-            g.fillStyle = '#b97e24';
-            g.fillRect(0, 0, s, s);
             for (let y = 0; y < s; y++) {
-              const alpha = 0.03 + Math.random() * 0.07;
+              const alpha = 0.035 + Math.random() * 0.075;
               g.fillStyle = y % 2 === 0 ? `rgba(255, 248, 210, ${alpha})` : `rgba(80, 40, 6, ${alpha})`;
               g.fillRect(0, y, s, 1);
             }
@@ -1973,7 +1896,7 @@
               const y = Math.random() * s;
               const r = 4 + Math.random() * 9;
               const rg = g.createRadialGradient(x, y, 0, x, y, r);
-              rg.addColorStop(0, 'rgba(255, 245, 200, 0.09)');
+              rg.addColorStop(0, 'rgba(255, 245, 200, 0.12)');
               rg.addColorStop(1, 'rgba(0, 0, 0, 0)');
               g.fillStyle = rg;
               g.beginPath();
@@ -1982,13 +1905,11 @@
             }
           });
 
-          // Brushed Alpine Silver / Steel
+          // Brushed Alpine Silver / Steel (translucent metallic scratches)
           const texSilver = makeTex(128, (g, s) => {
-            g.fillStyle = '#64748b';
-            g.fillRect(0, 0, s, s);
             for (let y = 0; y < s; y++) {
-              const alpha = 0.03 + Math.random() * 0.06;
-              g.fillStyle = y % 2 === 0 ? `rgba(248, 250, 252, ${alpha})` : `rgba(15, 23, 42, ${alpha})`;
+              const alpha = 0.04 + Math.random() * 0.08;
+              g.fillStyle = y % 2 === 0 ? `rgba(248, 250, 252, ${alpha})` : `rgba(10, 15, 28, ${alpha})`;
               g.fillRect(0, y, s, 1);
             }
           });
@@ -2014,7 +1935,7 @@
         const QUEST_POOL = [
           { type: 'dist', title: 'Покоритель хребтов', desc: 'Пролететь {t} м за забеги', targets: [450, 900, 1600], rewards: [55, 95, 160] },
           { type: 'rings', title: 'Мастер ветра', desc: 'Пройти сквозь {t} комбо-колец', targets: [4, 9, 15], rewards: [50, 85, 140] },
-          { type: 'destroy', title: 'Огненная просека', desc: 'Разрушить {t} преград дыханием', targets: [5, 12, 22], rewards: [60, 100, 155] },
+          { type: 'coins', title: 'Охотник за золотом', desc: 'Собрать {t} монет за забеги', targets: [45, 95, 160], rewards: [55, 95, 150] },
           { type: 'updraft', title: 'Поток высот', desc: 'Поймать {t} восходящих потоков', targets: [4, 8, 14], rewards: [50, 80, 130] },
           { type: 'boss', title: 'Гроза небес', desc: 'Победить {t} босса неба', targets: [1, 2, 3], rewards: [95, 165, 240] },
         ];
@@ -2052,7 +1973,7 @@
           musicMuted: false,
           upgrades: {},
           quests: null,
-          stats: { totalBosses: 0, totalDestroyed: 0 },
+          stats: { totalBosses: 0 },
         };
 
         function sanitizeUpgrades(raw) {
@@ -2061,7 +1982,6 @@
             for (const [k, v] of Object.entries(raw)) {
               if (v && typeof v === 'object') {
                 clean[k] = {
-                  breath: Math.min(5, Math.max(0, Math.floor(v.breath || 0))),
                   agility: Math.min(5, Math.max(0, Math.floor(v.agility || 0))),
                   fortune: Math.min(5, Math.max(0, Math.floor(v.fortune || 0))),
                 };
@@ -2080,13 +2000,13 @@
                 unlocked: ['leaf_drake'],
                 upgrades: {},
                 quests: buildFreshQuests(1),
-                stats: { totalBosses: 0, totalDestroyed: 0 },
+                stats: { totalBosses: 0 },
               };
             }
             const p = JSON.parse(raw);
             let quests = p.quests && Array.isArray(p.quests.items) && p.quests.items.length === 3 ? p.quests : null;
-            if (!quests || quests.dayKey !== todayKey()) {
-              quests = buildFreshQuests(1);
+            if (!quests || quests.dayKey !== todayKey() || quests.items.some((q) => q.type === 'destroy')) {
+              quests = buildFreshQuests(quests?.series || 1);
             }
             return {
               coins: typeof p.coins === 'number' && p.coins >= 0 ? Math.floor(p.coins) : 0,
@@ -2102,7 +2022,6 @@
               quests,
               stats: {
                 totalBosses: Math.max(0, Math.floor(p.stats?.totalBosses || 0)),
-                totalDestroyed: Math.max(0, Math.floor(p.stats?.totalDestroyed || 0)),
               },
             };
           } catch {
@@ -2111,7 +2030,7 @@
               unlocked: ['leaf_drake'],
               upgrades: {},
               quests: buildFreshQuests(1),
-              stats: { totalBosses: 0, totalDestroyed: 0 },
+              stats: { totalBosses: 0 },
             };
           }
         }
@@ -2129,16 +2048,14 @@
         function getDragonUpgrades(dragonId) {
           const u = save.upgrades[dragonId];
           return {
-            breath: Math.min(5, Math.max(0, u?.breath || 0)),
             agility: Math.min(5, Math.max(0, u?.agility || 0)),
             fortune: Math.min(5, Math.max(0, u?.fortune || 0)),
           };
         }
 
         function getUpgradeCost(stat, lvl) {
-          const base = [55, 95, 145, 210, 290][lvl] || 999;
-          if (stat === 'fortune') return base + 15;
-          if (stat === 'breath') return base + 5;
+          const base = [120, 240, 420, 680, 1050][lvl] || 9999;
+          if (stat === 'fortune') return base + 40;
           return base;
         }
 
@@ -2159,7 +2076,7 @@
         }
 
         // ============================================================
-        // 2. DRAGON ROSTER (9 RADICALLY DIFFERENT SIZES & ANATOMIES)
+        // 2. DRAGON ROSTER (12 RADICALLY DIFFERENT SIZES & ANATOMIES)
         // ============================================================
         const DRAGONS = [
           {
@@ -2168,10 +2085,10 @@
             sizeLabel: 'Малый · 0.74×',
             scale: 0.74,
             hitScale: 0.72,
-            desc: 'Миниатюрный юркий дрейк с рогами-ветвями, мшистой чешуёй и крыльями-листьями. Малый размер облегчает уклонение.',
+            desc: 'Миниатюрный юркий дрейк с рогами-ветвями и крыльями-листьями.',
             cost: 0,
             perks: { magnet: false, shield: false, slow: false, x2: false, ringBonus: false },
-            element: { name: 'Изумрудный жар', core: '#ecfccb', mid: '#84cc16', outer: '#15803d', glow: 'rgba(132, 204, 22, 0.55)', kind: 'flame' },
+            element: { name: 'Изумрудный порыв', core: '#ecfccb', mid: '#84cc16', outer: '#15803d' },
           },
           {
             id: 'sand_swift',
@@ -2179,10 +2096,10 @@
             sizeLabel: 'Малый+ · 0.84×',
             scale: 0.84,
             hitScale: 0.82,
-            desc: 'Тонкий пустынный ящер с узкой головой и длинными стрижиными крыльями. Притягивает золотые монеты.',
-            cost: 110,
+            desc: 'Узкокрылый пустынный ящер с бирюзовым гребнем.',
+            cost: 450,
             perks: { magnet: true, shield: false, slow: false, x2: false, ringBonus: false },
-            element: { name: 'Песчаный вихрь', core: '#fef3c7', mid: '#f59e0b', outer: '#0d9488', glow: 'rgba(245, 158, 11, 0.5)', kind: 'wind' },
+            element: { name: 'Песчаный вихрь', core: '#fef3c7', mid: '#f59e0b', outer: '#0d9488' },
           },
           {
             id: 'cliff_wyvern',
@@ -2190,10 +2107,21 @@
             sizeLabel: 'Средний · 1.00×',
             scale: 1.0,
             hitScale: 0.96,
-            desc: 'Крепкий горный дракон с роговой короной, широкими кожаными крыльями и усиленной наградой за воздушные кольца.',
-            cost: 200,
+            desc: 'Крепкий горный дракон с роговой короной и когтистыми крыльями.',
+            cost: 950,
             perks: { magnet: false, shield: false, slow: false, x2: false, ringBonus: true },
-            element: { name: 'Огненное пламя', core: '#fef9c3', mid: '#f97316', outer: '#dc2626', glow: 'rgba(249, 115, 22, 0.62)', kind: 'flame' },
+            element: { name: 'Закатный жар', core: '#fef9c3', mid: '#f97316', outer: '#dc2626' },
+          },
+          {
+            id: 'emerald_leviathan',
+            name: 'Морской Василиск',
+            sizeLabel: 'Средний · 0.94×',
+            scale: 0.94,
+            hitScale: 0.9,
+            desc: 'Изящный перепончатый змей горных озёр с парусным гребнем.',
+            cost: 1450,
+            perks: { magnet: true, shield: false, slow: false, x2: false, ringBonus: true },
+            element: { name: 'Лазурный поток', core: '#ecfeff', mid: '#2dd4bf', outer: '#0f766e' },
           },
           {
             id: 'storm_falcon',
@@ -2201,10 +2129,10 @@
             sizeLabel: 'Средний · 1.06×',
             scale: 1.06,
             hitScale: 1.0,
-            desc: 'Обтекаемый охотник грозовых вершин с соколиным крылом и гребнем. Замедляет поток ветра и препятствий.',
-            cost: 310,
+            desc: 'Оперённый охотник вершин, замедляющий бурю и преграды.',
+            cost: 2100,
             perks: { magnet: false, shield: false, slow: true, x2: false, ringBonus: false },
-            element: { name: 'Грозовой разряд', core: '#f0f9ff', mid: '#38bdf8', outer: '#1d4ed8', glow: 'rgba(56, 189, 248, 0.6)', kind: 'lightning' },
+            element: { name: 'Грозовая сталь', core: '#f0f9ff', mid: '#38bdf8', outer: '#1d4ed8' },
           },
           {
             id: 'sky_lung',
@@ -2212,10 +2140,10 @@
             sizeLabel: 'Длинный · 1.12×',
             scale: 1.12,
             hitScale: 0.94,
-            desc: 'Бескрылый восточный дракон с гибкой волной тела, оленьими рогами, усами и жемчужиной удачи. Удваивает монеты.',
-            cost: 430,
+            desc: 'Бескрылый восточный дракон с жемчужиной удачи.',
+            cost: 3000,
             perks: { magnet: false, shield: false, slow: false, x2: true, ringBonus: false },
-            element: { name: 'Небесный жар', core: '#fef08a', mid: '#fb923c', outer: '#10b981', glow: 'rgba(251, 146, 60, 0.56)', kind: 'flame' },
+            element: { name: 'Жемчужный свет', core: '#fef08a', mid: '#fb923c', outer: '#10b981' },
           },
           {
             id: 'frost_wyrm',
@@ -2223,10 +2151,21 @@
             sizeLabel: 'Крупный · 1.18×',
             scale: 1.18,
             hitScale: 1.08,
-            desc: 'Могучий северный дракон с меховым воротником и ледяными шипами. Притягивает монеты и замедляет время.',
-            cost: 560,
+            desc: 'Северный дракон с меховым воротником и ледяными шипами.',
+            cost: 4200,
             perks: { magnet: true, shield: false, slow: true, x2: false, ringBonus: false },
-            element: { name: 'Ледяной луч', core: '#ffffff', mid: '#7dd3fc', outer: '#0284c7', glow: 'rgba(125, 211, 252, 0.62)', kind: 'frost' },
+            element: { name: 'Ледяная заря', core: '#ffffff', mid: '#7dd3fc', outer: '#0284c7' },
+          },
+          {
+            id: 'obsidian_shadow',
+            name: 'Ночной Призрак',
+            sizeLabel: 'Крупный · 1.15×',
+            scale: 1.15,
+            hitScale: 1.03,
+            desc: 'Стремительный обсидиановый хищник с парным хвостовым рулём.',
+            cost: 5600,
+            perks: { magnet: false, shield: true, slow: true, x2: false, ringBonus: false },
+            element: { name: 'Аметистовая тень', core: '#f5f3ff', mid: '#a855f7', outer: '#4c1d95' },
           },
           {
             id: 'bone_lord',
@@ -2234,10 +2173,10 @@
             sizeLabel: 'Крупный · 1.22×',
             scale: 1.22,
             hitScale: 1.1,
-            desc: 'Древний скелет-виверн с позвонками, открытой грудной клеткой и рваными крыльями. Защищён щитом на 1 удар.',
-            cost: 720,
+            desc: 'Древний скелет-виверн с призрачным сердцем и прочным щитом.',
+            cost: 7400,
             perks: { magnet: false, shield: true, slow: false, x2: false, ringBonus: false },
-            element: { name: 'Пламя душ', core: '#ecfdf5', mid: '#34d399', outer: '#065f46', glow: 'rgba(52, 211, 153, 0.58)', kind: 'flame' },
+            element: { name: 'Изумруд душ', core: '#ecfdf5', mid: '#34d399', outer: '#065f46' },
           },
           {
             id: 'magma_titan',
@@ -2245,10 +2184,21 @@
             sizeLabel: 'Тяжёлый · 1.32×',
             scale: 1.32,
             hitScale: 1.18,
-            desc: 'Массивный ящер в треснувшей базальтовой броне с магмой в швах и булавой на хвосте. Щит + удвоение монет.',
-            cost: 920,
+            desc: 'Бронированный ящер в базальтовых плитах с булавой на хвосте.',
+            cost: 9600,
             perks: { magnet: false, shield: true, slow: false, x2: true, ringBonus: false },
-            element: { name: 'Лавовый поток', core: '#fef08a', mid: '#ea580c', outer: '#991b1b', glow: 'rgba(234, 88, 12, 0.68)', kind: 'flame' },
+            element: { name: 'Жар недр', core: '#fef08a', mid: '#ea580c', outer: '#991b1b' },
+          },
+          {
+            id: 'crystal_seraph',
+            name: 'Кристальный Серафим',
+            sizeLabel: 'Могучий · 1.28×',
+            scale: 1.28,
+            hitScale: 1.14,
+            desc: 'Четырёхкрылый горный дракон с гранями кварца и платиновой чешуёй.',
+            cost: 12500,
+            perks: { magnet: true, shield: false, slow: false, x2: true, ringBonus: true },
+            element: { name: 'Кварцевый блик', core: '#ffffff', mid: '#c4b5fd', outer: '#6366f1' },
           },
           {
             id: 'gold_emperor',
@@ -2256,10 +2206,10 @@
             sizeLabel: 'Гранд-Титан · 1.38×',
             scale: 1.38,
             hitScale: 1.22,
-            desc: 'Величественный владыка вершин с двойными золотыми крыльями и короной рогов. Сочетает все боевые умения.',
-            cost: 1300,
+            desc: 'Легендарный владыка вершин с двойными золотыми крыльями и всеми дарами.',
+            cost: 16500,
             perks: { magnet: true, shield: true, slow: true, x2: true, ringBonus: true },
-            element: { name: 'Царское пламя', core: '#ffffff', mid: '#fde047', outer: '#d97706', glow: 'rgba(253, 224, 71, 0.68)', kind: 'flame' },
+            element: { name: 'Царское сияние', core: '#ffffff', mid: '#fde047', outer: '#d97706' },
           },
         ];
 
@@ -2658,27 +2608,9 @@
             this.whoosh(0.15, 1300, 260, 1.5, 0.2);
           }
 
-          breath(kind) {
-            if (kind === 'lightning') {
-              this.whoosh(0.32, 2400, 520, 1.8, 0.28);
-              this.tone(860, 220, 0.25, 'sawtooth', 0.14);
-            } else if (kind === 'frost') {
-              this.whoosh(0.45, 2200, 900, 3.0, 0.24);
-              this.tone(980, 540, 0.28, 'sine', 0.12);
-            } else {
-              this.whoosh(0.48, 650, 220, 0.9, 0.34);
-              this.tone(150, 75, 0.38, 'sawtooth', 0.14);
-            }
-          }
-
           updraft() {
             this.whoosh(0.32, 340, 1350, 2.2, 0.18);
             this.tone(330, 540, 0.18, 'sine', 0.09);
-          }
-
-          shatter() {
-            this.whoosh(0.16, 950, 180, 1.1, 0.24);
-            this.tone(240, 90, 0.14, 'triangle', 0.18);
           }
 
           bossWarn() {
@@ -2836,7 +2768,7 @@
             wingPhase = 0,
             squashX = 1,
             squashY = 1,
-            breathGlow = 0,
+            boostGlow = 0,
             gliding = false,
           } = opts;
 
@@ -2861,7 +2793,10 @@
               renderSandSwift(ctx, time, effectiveWp, onGround);
               break;
             case 'cliff_wyvern':
-              renderCliffWyvern(ctx, time, effectiveWp, onGround, breathGlow);
+              renderCliffWyvern(ctx, time, effectiveWp, onGround, boostGlow);
+              break;
+            case 'emerald_leviathan':
+              renderEmeraldLeviathan(ctx, time, effectiveWp, onGround);
               break;
             case 'storm_falcon':
               renderStormFalcon(ctx, time, effectiveWp, onGround);
@@ -2872,31 +2807,37 @@
             case 'frost_wyrm':
               renderFrostWyrm(ctx, time, effectiveWp, onGround);
               break;
+            case 'obsidian_shadow':
+              renderObsidianShadow(ctx, time, effectiveWp, onGround);
+              break;
             case 'bone_lord':
               renderBoneLord(ctx, time, effectiveWp, onGround);
               break;
             case 'magma_titan':
               renderMagmaTitan(ctx, time, effectiveWp, onGround);
               break;
+            case 'crystal_seraph':
+              renderCrystalSeraph(ctx, time, effectiveWp, onGround);
+              break;
             case 'gold_emperor':
               renderGoldEmperor(ctx, time, effectiveWp, onGround);
               break;
             default:
-              renderCliffWyvern(ctx, time, effectiveWp, onGround, breathGlow);
+              renderCliffWyvern(ctx, time, effectiveWp, onGround, boostGlow);
               break;
           }
 
-          if (breathGlow > 0) {
+          if (boostGlow > 0) {
             const el = def.element;
             const gx = dragonId === 'sky_lung' ? 50 : 46;
             const gy = dragonId === 'sky_lung' ? -3 : -8;
-            const rg = ctx.createRadialGradient(gx, gy, 1, gx, gy, 14 * breathGlow);
+            const rg = ctx.createRadialGradient(gx, gy, 1, gx, gy, 14 * boostGlow);
             rg.addColorStop(0, el.core);
             rg.addColorStop(0.5, el.mid);
             rg.addColorStop(1, 'rgba(255,255,255,0)');
             ctx.fillStyle = rg;
             ctx.beginPath();
-            ctx.arc(gx, gy, 14 * breathGlow, 0, Math.PI * 2);
+            ctx.arc(gx, gy, 14 * boostGlow, 0, Math.PI * 2);
             ctx.fill();
           }
 
@@ -2947,7 +2888,7 @@
         function drawAnatomicalDragonBody(ctx, t, wp, onGround, pal) {
           const { lift, fold } = wingFlapParams(wp);
 
-          // 1. Far Wing (darkened for depth!)
+          // 1. Far Wing (darkened for depth + subtle membrane ribs)
           ctx.save();
           ctx.translate(-2, -8);
           ctx.fillStyle = pal.wingFar;
@@ -2957,9 +2898,15 @@
           ctx.quadraticCurveTo(-28 * fold, -6 + lift * 0.45, -14, 5);
           ctx.closePath();
           ctx.fill();
+          ctx.strokeStyle = 'rgba(0, 0, 0, 0.28)';
+          ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          ctx.moveTo(-8 * fold, -16 + lift * 0.55);
+          ctx.lineTo(-24 * fold, -8 + lift * 0.45);
+          ctx.stroke();
           ctx.restore();
 
-          // 2. Muscular Segmented Tail
+          // 2. Muscular Segmented Tail with Dorsal Crests
           const pts = [];
           for (let i = 0; i <= 8; i++) {
             const tx = -18 - i * 6.5;
@@ -2967,22 +2914,21 @@
             pts.push([tx, ty]);
           }
           for (let i = 8; i >= 1; i--) {
-            const rad = 8.2 - i * 0.75;
-            const g = ctx.createRadialGradient(pts[i][0], pts[i][1] - rad * 0.3, 1, pts[i][0], pts[i][1], rad);
+            const rad = 8.4 - i * 0.75;
+            const g = ctx.createRadialGradient(pts[i][0], pts[i][1] - rad * 0.35, 1, pts[i][0], pts[i][1], rad);
             g.addColorStop(0, pal.scaleHi);
-            g.addColorStop(0.65, pal.bodyMid);
+            g.addColorStop(0.6, pal.bodyMid);
             g.addColorStop(1, pal.bodyDark);
             ctx.fillStyle = g;
             ctx.beginPath();
             ctx.arc(pts[i][0], pts[i][1], rad, 0, Math.PI * 2);
             ctx.fill();
 
-            // Dorsal ridge spike
             if (pal.spikes) {
               ctx.fillStyle = pal.horn;
               ctx.beginPath();
-              ctx.moveTo(pts[i][0] - 2, pts[i][1] - rad + 1);
-              ctx.lineTo(pts[i][0] - 1, pts[i][1] - rad - 4.5);
+              ctx.moveTo(pts[i][0] - 2.2, pts[i][1] - rad + 1);
+              ctx.lineTo(pts[i][0] - 1.5, pts[i][1] - rad - 5);
               ctx.lineTo(pts[i][0] + 3, pts[i][1] - rad + 1);
               ctx.fill();
             }
@@ -2990,46 +2936,56 @@
           // Tail fin / spade
           const tip = pts[8];
           ctx.fillStyle = pal.wingNear;
+          ctx.strokeStyle = pal.bodyDark;
+          ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.moveTo(tip[0] + 2, tip[1]);
-          ctx.quadraticCurveTo(tip[0] - 8, tip[1] - 8, tip[0] - 16, tip[1]);
-          ctx.quadraticCurveTo(tip[0] - 8, tip[1] + 8, tip[0] + 2, tip[1]);
+          ctx.quadraticCurveTo(tip[0] - 8, tip[1] - 8.5, tip[0] - 17, tip[1]);
+          ctx.quadraticCurveTo(tip[0] - 8, tip[1] + 8.5, tip[0] + 2, tip[1]);
           ctx.fill();
+          ctx.stroke();
 
-          // 3. Running / Tucked Hind & Front Limbs
+          // 3. Running / Tucked Far Hind & Fore Limbs
           const stride = onGround ? Math.sin(t * 14) * 7 : -3;
           ctx.strokeStyle = pal.bodyDark;
           ctx.lineWidth = 6.2;
           ctx.lineCap = 'round';
           ctx.lineJoin = 'round';
-          // Far leg
           ctx.beginPath();
           ctx.moveTo(-7, 10);
           ctx.lineTo(-11 - stride * 0.5, 18);
           ctx.lineTo(-5 - stride, 24);
           ctx.stroke();
 
-          // 4. Muscular Chest & Torso with Gradient Shading
-          const torsoGrad = ctx.createLinearGradient(0, -14, 0, 16);
+          // 4. Muscular Chest & Torso with 3D Cylindrical Shading
+          const torsoGrad = ctx.createLinearGradient(-6, -15, 4, 17);
           torsoGrad.addColorStop(0, pal.scaleHi);
-          torsoGrad.addColorStop(0.55, pal.bodyMid);
+          torsoGrad.addColorStop(0.45, pal.bodyMid);
+          torsoGrad.addColorStop(0.85, pal.bodyDark);
           torsoGrad.addColorStop(1, pal.bodyDark);
           ctx.fillStyle = torsoGrad;
           ctx.beginPath();
-          ctx.ellipse(0, 2, 23, 13.5, -0.14, 0, Math.PI * 2);
+          ctx.ellipse(0, 2, 23.5, 13.8, -0.14, 0, Math.PI * 2);
           ctx.fill();
+
+          // Top dorsal rim highlight
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.ellipse(0, -1, 19, 8.5, -0.14, Math.PI * 1.12, Math.PI * 1.88);
+          ctx.stroke();
 
           // Plated Belly Scutes
           ctx.fillStyle = pal.belly;
           for (let i = -2; i <= 2; i++) {
             ctx.beginPath();
-            ctx.ellipse(i * 6.5, 10 - Math.abs(i) * 0.9, 4.4, 2.3, -0.18, 0, Math.PI * 2);
+            ctx.ellipse(i * 6.5, 10.2 - Math.abs(i) * 0.9, 4.6, 2.3, -0.18, 0, Math.PI * 2);
             ctx.fill();
           }
 
           // Layered Anatomical Scale Arcs on Flank
           ctx.strokeStyle = pal.scaleLine;
-          ctx.lineWidth = 1;
+          ctx.lineWidth = 1.05;
           for (let row = 0; row < 2; row++) {
             for (let col = -12; col <= 10; col += 6) {
               ctx.beginPath();
@@ -3040,23 +2996,33 @@
 
           // Near muscular hind leg + claws
           ctx.strokeStyle = pal.bodyMid;
-          ctx.lineWidth = 6.5;
+          ctx.lineWidth = 6.6;
           ctx.beginPath();
           ctx.moveTo(-6, 10);
           ctx.lineTo(-10 + stride * 0.5, 18);
           ctx.lineTo(-4 + stride, 24);
           ctx.stroke();
+          // Forearm tucked / striding
+          ctx.lineWidth = 4.2;
+          ctx.beginPath();
+          ctx.moveTo(11, 8);
+          ctx.lineTo(15 + (onGround ? -stride * 0.35 : -2), 16);
+          ctx.lineTo(19 + (onGround ? -stride * 0.5 : 1), 20);
+          ctx.stroke();
           ctx.strokeStyle = pal.horn;
-          ctx.lineWidth = 2;
+          ctx.lineWidth = 1.8;
           ctx.beginPath();
           ctx.moveTo(-4 + stride, 24);
-          ctx.lineTo(1 + stride, 25);
+          ctx.lineTo(2 + stride, 25);
+          ctx.moveTo(19 + (onGround ? -stride * 0.5 : 1), 20);
+          ctx.lineTo(23 + (onGround ? -stride * 0.5 : 1), 21);
           ctx.stroke();
 
-          // 5. Curved Muscular Neck & Sculpted Head
-          const neckGrad = ctx.createLinearGradient(12, -16, 26, 6);
+          // 5. Curved Muscular Neck with Throat Plates & Sculpted Head
+          const neckGrad = ctx.createLinearGradient(12, -17, 28, 7);
           neckGrad.addColorStop(0, pal.scaleHi);
-          neckGrad.addColorStop(1, pal.bodyMid);
+          neckGrad.addColorStop(0.6, pal.bodyMid);
+          neckGrad.addColorStop(1, pal.bodyDark);
           ctx.fillStyle = neckGrad;
           ctx.beginPath();
           ctx.moveTo(13, -3);
@@ -3066,40 +3032,67 @@
           ctx.closePath();
           ctx.fill();
 
-          // Head & Jaw
-          ctx.fillStyle = pal.bodyMid;
+          // Head & Jaw with 3D Gradient
+          const headGrad = ctx.createLinearGradient(22, -19, 47, -2);
+          headGrad.addColorStop(0, pal.scaleHi);
+          headGrad.addColorStop(0.55, pal.bodyMid);
+          headGrad.addColorStop(1, pal.bodyDark);
+          ctx.fillStyle = headGrad;
           ctx.beginPath();
-          ctx.moveTo(22, -18);
-          ctx.lineTo(44, -14);
-          ctx.lineTo(47, -9);
-          ctx.lineTo(33, -7);
-          ctx.lineTo(43, -3);
+          ctx.moveTo(22, -18.5);
+          ctx.lineTo(44.5, -14.2);
+          ctx.lineTo(47.5, -9);
+          ctx.lineTo(33.5, -7);
+          ctx.lineTo(43.5, -3);
           ctx.lineTo(24, -4);
           ctx.closePath();
           ctx.fill();
           ctx.strokeStyle = pal.bodyDark;
-          ctx.lineWidth = 1.2;
+          ctx.lineWidth = 1.25;
           ctx.stroke();
 
-          // Nostril & Snout Highlight
-          ctx.fillStyle = pal.bodyDark;
+          // Subtle Snout Fangs + Brow Ridge + Cheek Spike
+          ctx.fillStyle = '#f8fafc';
           ctx.beginPath();
-          ctx.arc(43, -12, 1.2, 0, Math.PI * 2);
+          ctx.moveTo(39, -7.8);
+          ctx.lineTo(40.2, -5.2);
+          ctx.lineTo(41.5, -7.8);
+          ctx.moveTo(43.5, -8.2);
+          ctx.lineTo(44.6, -5.8);
+          ctx.lineTo(45.7, -8.2);
           ctx.fill();
 
-          // Horns
+          ctx.strokeStyle = pal.scaleHi;
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(28, -15.2);
+          ctx.lineTo(37, -14.5);
+          ctx.stroke();
+
+          // Nostril
+          ctx.fillStyle = pal.bodyDark;
+          ctx.beginPath();
+          ctx.arc(43.5, -12, 1.2, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Horns + Cheek Spur
           ctx.strokeStyle = pal.horn;
           ctx.lineWidth = 3.2;
           ctx.beginPath();
           ctx.moveTo(25, -17);
-          ctx.quadraticCurveTo(16, -29, 7, -28);
+          ctx.quadraticCurveTo(16, -29.5, 7, -28.5);
           ctx.moveTo(29, -16);
-          ctx.quadraticCurveTo(23, -24, 16, -25);
+          ctx.quadraticCurveTo(23, -24.5, 16, -25.5);
+          ctx.stroke();
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(24, -8);
+          ctx.lineTo(18, -6);
           ctx.stroke();
 
           drawRealisticEye(ctx, 33, -12.5, 2.8, pal.eye, true, t);
 
-          // 6. Near Wing (Translucent Subsurface Membrane + Articulated Finger Spars)
+          // 6. Near Wing (Translucent Subsurface Membrane + Capillary Veins + Articulated Finger Spars)
           ctx.save();
           ctx.translate(-1, -6);
           const wingGrad = ctx.createLinearGradient(0, -28 + lift, -36, 4);
@@ -3116,14 +3109,31 @@
           ctx.closePath();
           ctx.fill();
 
-          // Wing arm & finger bones
+          // Subtle Wing Membrane Veins
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+          ctx.lineWidth = 0.9;
+          ctx.beginPath();
+          ctx.moveTo(-16 * fold, -20 + lift * 0.72);
+          ctx.quadraticCurveTo(-22 * fold, -13 + lift * 0.62, -26 * fold, -8 + lift * 0.55);
+          ctx.moveTo(-12 * fold, -14 + lift * 0.5);
+          ctx.quadraticCurveTo(-15 * fold, -7 + lift * 0.42, -16 * fold, -1 + lift * 0.35);
+          ctx.stroke();
+
+          // Wing arm & finger bones + leading edge sheen
           ctx.strokeStyle = pal.bodyDark;
-          ctx.lineWidth = 2.6;
+          ctx.lineWidth = 2.8;
           ctx.beginPath();
           ctx.moveTo(0, 0);
           ctx.lineTo(-10 * fold, -29 + lift);
           ctx.lineTo(-39 * fold, -21 + lift * 1.15);
           ctx.stroke();
+          ctx.strokeStyle = pal.scaleHi;
+          ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          ctx.moveTo(-1, -1);
+          ctx.lineTo(-10 * fold, -29 + lift);
+          ctx.stroke();
+          ctx.strokeStyle = pal.bodyDark;
           ctx.lineWidth = 1.4;
           ctx.beginPath();
           ctx.moveTo(-10 * fold, -29 + lift);
@@ -3194,7 +3204,7 @@
         }
 
         // 3. CLIFF WYVERN (Medium 1.0x — classic granite & crimson mountain dragon)
-        function renderCliffWyvern(ctx, t, wp, onGround, breathGlow) {
+        function renderCliffWyvern(ctx, t, wp, onGround, boostGlow) {
           drawAnatomicalDragonBody(ctx, t, wp, onGround, {
             scaleHi: '#b91c1c',
             bodyMid: '#7f1d1d',
@@ -3208,8 +3218,8 @@
             eye: '#fbbf24',
             spikes: true,
           });
-          if (breathGlow > 0) {
-            ctx.fillStyle = `rgba(251, 146, 60, ${breathGlow * 0.7})`;
+          if (boostGlow > 0) {
+            ctx.fillStyle = `rgba(251, 146, 60, ${boostGlow * 0.7})`;
             ctx.beginPath();
             ctx.arc(46, -8, 6, 0, Math.PI * 2);
             ctx.fill();
@@ -3616,6 +3626,128 @@
           ctx.restore();
         }
 
+        // 10. EMERALD LEVIATHAN (Medium 0.94x — Aquatic Crest Sail + Webbed Sea-Wings)
+        function renderEmeraldLeviathan(ctx, t, wp, onGround) {
+          // Dorsal undulating sea-serpent sail crest behind neck & spine
+          ctx.fillStyle = 'rgba(45, 212, 191, 0.68)';
+          ctx.strokeStyle = '#5eead4';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(-18, -6);
+          ctx.quadraticCurveTo(-5, -20 + Math.sin(t * 7) * 2, 10, -14);
+          ctx.quadraticCurveTo(20, -23, 27, -17);
+          ctx.lineTo(18, -4);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          drawAnatomicalDragonBody(ctx, t, wp * 1.08, onGround, {
+            scaleHi: '#2dd4bf',
+            bodyMid: '#0f766e',
+            bodyDark: '#042f2e',
+            belly: '#99f6e4',
+            scaleLine: 'rgba(153, 246, 228, 0.35)',
+            wingNear: 'rgba(20, 184, 166, 0.85)',
+            wingEdge: 'rgba(103, 232, 249, 0.78)',
+            wingFar: 'rgba(17, 94, 89, 0.8)',
+            horn: '#5eead4',
+            eye: '#a5f3fc',
+            spikes: false,
+          });
+        }
+
+        // 11. OBSIDIAN SHADOW (Large 1.15x — Stealth Swept Wings + Split Tail Rudder + Amethyst Veins)
+        function renderObsidianShadow(ctx, t, wp, onGround) {
+          const { lift, fold } = wingFlapParams(wp * 1.04);
+          drawAnatomicalDragonBody(ctx, t, wp * 1.04, onGround, {
+            scaleHi: '#475569',
+            bodyMid: '#1e1b2e',
+            bodyDark: '#090910',
+            belly: '#6d28d9',
+            scaleLine: 'rgba(192, 132, 252, 0.34)',
+            wingNear: 'rgba(30, 27, 46, 0.94)',
+            wingEdge: 'rgba(168, 85, 247, 0.82)',
+            wingFar: 'rgba(9, 9, 16, 0.92)',
+            horn: '#c4b5fd',
+            eye: '#d8b4fe',
+            spikes: true,
+          });
+          // Twin Split Tail Fins
+          const tailY = 4 + Math.sin(t * 8.5 - 8 * 0.58) * 7.4;
+          ctx.fillStyle = 'rgba(168, 85, 247, 0.75)';
+          ctx.beginPath();
+          ctx.moveTo(-70, tailY);
+          ctx.lineTo(-86, tailY - 10);
+          ctx.lineTo(-78, tailY);
+          ctx.lineTo(-86, tailY + 10);
+          ctx.closePath();
+          ctx.fill();
+          // Glowing wing vein highlight
+          ctx.strokeStyle = 'rgba(192, 132, 252, 0.65)';
+          ctx.lineWidth = 1.3;
+          ctx.beginPath();
+          ctx.moveTo(-1, -6);
+          ctx.lineTo(-10 * fold, -34 + lift);
+          ctx.lineTo(-39 * fold, -26 + lift * 1.15);
+          ctx.stroke();
+        }
+
+        // 12. CRYSTAL SERAPH (Mighty 1.28x — 4 Shimmering Quartz Wings + Back Crystals)
+        function renderCrystalSeraph(ctx, t, wp, onGround) {
+          const ag = ctx.createRadialGradient(0, -4, 4, 0, -4, 42);
+          ag.addColorStop(0, 'rgba(196, 181, 253, 0.28)');
+          ag.addColorStop(1, 'rgba(99, 102, 241, 0)');
+          ctx.fillStyle = ag;
+          ctx.beginPath();
+          ctx.arc(0, -4, 42, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Upper seraph crystal wing pair
+          const { lift, fold } = wingFlapParams(wp * 0.9 + 0.6);
+          ctx.save();
+          ctx.translate(2, -10);
+          ctx.fillStyle = 'rgba(221, 214, 254, 0.75)';
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(-16 * fold, -28 + lift * 0.8);
+          ctx.lineTo(-36 * fold, -14 + lift * 0.55);
+          ctx.lineTo(-14, 2);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+
+          drawAnatomicalDragonBody(ctx, t, wp * 0.9, onGround, {
+            scaleHi: '#e0e7ff',
+            bodyMid: '#6366f1',
+            bodyDark: '#312e81',
+            belly: '#f5f3ff',
+            scaleLine: 'rgba(255, 255, 255, 0.48)',
+            wingNear: 'rgba(165, 180, 252, 0.85)',
+            wingEdge: 'rgba(244, 114, 182, 0.78)',
+            wingFar: 'rgba(67, 56, 202, 0.78)',
+            horn: '#f5f3ff',
+            eye: '#fdf4ff',
+            spikes: false,
+          });
+
+          // Faceted quartz dorsal crystals
+          ctx.fillStyle = '#ddd6fe';
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 1;
+          for (let c = -12; c <= 10; c += 8) {
+            ctx.beginPath();
+            ctx.moveTo(c - 3, -9);
+            ctx.lineTo(c + 1, -20 - (c === 4 ? 3 : 0));
+            ctx.lineTo(c + 4, -8);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+          }
+        }
+
         // ============================================================
         // 6B. SKY BOSSES RENDERER (FACING LEFT AGAINST HERO DRAGON)
         // ============================================================
@@ -3741,10 +3873,6 @@
         const pipJump1 = document.getElementById('pipJump1');
         const pipJump2 = document.getElementById('pipJump2');
         const hudGlideTag = document.getElementById('hudGlideTag');
-        const hudBreathName = document.getElementById('hudBreathName');
-        const hudBreathPct = document.getElementById('hudBreathPct');
-        const hudBreathFill = document.getElementById('hudBreathFill');
-        const btnBreath = document.getElementById('btnBreath');
         const bossHudBar = document.getElementById('bossHudBar');
         const bossHudName = document.getElementById('bossHudName');
         const bossHudHp = document.getElementById('bossHudHp');
@@ -3787,9 +3915,6 @@
           shieldReady: false,
           shieldRecharge: 0,
           gliding: false,
-          breathEnergy: 100,
-          breathActiveTimer: 0,
-          breathCooldown: 0,
         };
 
         let jumpHeld = false;
@@ -3797,7 +3922,6 @@
         let lastQuestMeters = 0;
         let runCoins = 0;
         let runRings = 0;
-        let runDestroyed = 0;
         let runBosses = 0;
         let ringCombo = 1;
         let ringBoostTimer = 0;
@@ -3820,7 +3944,6 @@
         const coins = [];
         const skyRings = [];
         const updrafts = [];
-        const breathParticles = [];
         const bossProjectiles = [];
         const particles = [];
         const shockwaves = [];
@@ -3891,7 +4014,6 @@
           lastQuestMeters = 0;
           runCoins = 0;
           runRings = 0;
-          runDestroyed = 0;
           runBosses = 0;
           ringCombo = 1;
           ringBoostTimer = 0;
@@ -3918,15 +4040,11 @@
           player.shieldReady = dr.perks.shield;
           player.shieldRecharge = 0;
           player.gliding = false;
-          player.breathEnergy = 100;
-          player.breathActiveTimer = 0;
-          player.breathCooldown = 0;
 
           obstacles.length = 0;
           coins.length = 0;
           skyRings.length = 0;
           updrafts.length = 0;
-          breathParticles.length = 0;
           bossProjectiles.length = 0;
           particles.length = 0;
           shockwaves.length = 0;
@@ -3941,7 +4059,7 @@
         }
 
         // ============================================================
-        // 8. INPUT HANDLING (TAP, HOLD-GLIDE, SWIPE, BREATH, KEYBOARD)
+        // 8. INPUT HANDLING (TAP, HOLD-GLIDE, SWIPE, KEYBOARD)
         // ============================================================
         function triggerJump() {
           sfx.unlock();
@@ -3955,7 +4073,7 @@
           const dr = getDragon(save.selected);
           const upg = getDragonUpgrades(dr.id);
           const agiBonus = upg.agility * 14;
-          if (player.onGround || player.coyoteTimer > 0) {
+          if (player.onGround) {
             player.vy = (dr.scale < 0.9 ? -780 : -755) - agiBonus;
             player.onGround = false;
             player.coyoteTimer = 0;
@@ -3967,7 +4085,7 @@
             spawnBurst(player.x, groundY - 4, 8, '#e6b85c', -50);
             shockwaves.push({ x: player.x, y: groundY - 3, r: 8, maxR: 46, alpha: 0.65, color: '#fde68a' });
           } else if (player.jumpsLeft > 0) {
-            player.vy = -685 - agiBonus * 0.8;
+            player.vy = -675 - agiBonus * 0.7;
             player.jumpsLeft = 0;
             player.jumpBuffer = 0;
             player.squashX = 0.82;
@@ -3990,19 +4108,6 @@
             player.squashY = 1.18;
             sfx.dive();
           }
-        }
-
-        function triggerBreath() {
-          sfx.unlock();
-          if (mode !== 'playing') return;
-          if (player.breathEnergy < 30 || player.breathCooldown > 0 || player.breathActiveTimer > 0) return;
-          const dr = getDragon(save.selected);
-          const upg = getDragonUpgrades(dr.id);
-          player.breathEnergy = Math.max(0, player.breathEnergy - 30);
-          player.breathActiveTimer = 0.78 + upg.breath * 0.09;
-          player.breathCooldown = 0.16;
-          shakeMag = Math.max(shakeMag, 4.5);
-          sfx.breath(dr.element.kind);
         }
 
         let touchStartY = 0;
@@ -4045,8 +4150,6 @@
           if (e.button === 0) {
             jumpHeld = true;
             triggerJump();
-          } else if (e.button === 2) {
-            triggerBreath();
           }
         });
 
@@ -4078,11 +4181,6 @@
           } else if (e.code === 'ArrowDown' || e.code === 'KeyS') {
             e.preventDefault();
             if (!e.repeat) triggerDive();
-          } else if (e.code === 'KeyE' || e.code === 'ShiftLeft' || e.code === 'ShiftRight' || e.code === 'Enter') {
-            if (mode === 'playing') {
-              e.preventDefault();
-              if (!e.repeat) triggerBreath();
-            }
           } else if (e.code === 'Escape' || e.code === 'KeyP') {
             if (!shopOverlay.classList.contains('hidden')) closeShop();
             else if (!questsOverlay.classList.contains('hidden')) closeQuests();
@@ -4145,14 +4243,14 @@
               phase: Math.random() * Math.PI * 2,
             });
           } else {
-            const baseY = groundY - (74 + Math.random() * 98);
+            const baseY = groundY - (78 + Math.random() * 94);
             obstacles.push({
               kind: 'bird',
               x: vw + 70,
               y: baseY,
               baseY,
-              w: 46,
-              h: 36,
+              w: 44,
+              h: 30,
               phase: Math.random() * Math.PI * 2,
             });
           }
@@ -4203,7 +4301,7 @@
             { kind: 'ash_wyvern', name: 'Пепельный Виверн-Владыка', projColor: '#f97316' },
           ];
           const chosen = defs[(tier - 1) % defs.length];
-          const maxHp = 140 + (tier - 1) * 55;
+          const maxHp = 110 + (tier - 1) * 30;
           boss = {
             kind: chosen.kind,
             name: chosen.name,
@@ -4217,7 +4315,7 @@
             phase: 0,
             state: 'warning',
             stateTimer: 2.0,
-            duelTimer: 22.0,
+            duelTimer: 16.0,
             attackTimer: 1.5,
             chargeTimer: 0,
             hitFlash: 0,
@@ -4248,10 +4346,10 @@
           }
 
           if (mode === 'title') {
-            scrollDist = (scrollDist + 140 * dt) % 100000;
+            scrollDist = (scrollDist + 145 * dt) % 100000;
             player.wingPhase += dt * 7.2;
-            player.y = VH * 0.45 + Math.sin(worldTime * 2.2) * 16;
-            updateWeatherAndClouds(dt, 140);
+            player.y = VH * 0.36 + Math.sin(worldTime * 2.1) * 14;
+            updateWeatherAndClouds(dt, 145);
             return;
           }
 
@@ -4262,9 +4360,9 @@
           const timeScale = dr.perks.slow ? 0.8 : 1.0;
 
           if (ringBoostTimer > 0) ringBoostTimer -= dt;
-          const boostMult = ringBoostTimer > 0 ? 1.28 : 1.0;
+          const boostMult = ringBoostTimer > 0 ? 1.24 : 1.0;
 
-          baseSpeed = Math.min(810, 355 + distanceMeters * 0.24);
+          baseSpeed = Math.min(710, 340 + distanceMeters * 0.185);
           speed = baseSpeed * timeScale * boostMult;
           scrollDist = (scrollDist + speed * dt) % 100000;
 
@@ -4309,12 +4407,6 @@
           }
           if (lightningFlash > 0) lightningFlash = Math.max(0, lightningFlash - dt * 3.4);
 
-          // Breath energy regeneration & cooldown
-          if (player.breathActiveTimer <= 0) {
-            player.breathEnergy = Math.min(100, player.breathEnergy + (7 + upg.breath * 1.6) * dt);
-          }
-          if (player.breathCooldown > 0) player.breathCooldown -= dt;
-
           // Shield recharge
           if (dr.perks.shield && !player.shieldReady) {
             player.shieldRecharge -= dt;
@@ -4333,7 +4425,7 @@
             tryExecuteJump();
           }
 
-          // Thermal Updraft lift check
+          // Thermal Updraft lift check (lifts dragon gently, does NOT reset jumps in mid-air)
           let inUpdraft = false;
           for (let i = updrafts.length - 1; i >= 0; i--) {
             const u = updrafts[i];
@@ -4341,8 +4433,7 @@
             u.phase += dt * 7;
             if (player.x > u.x - 10 && player.x < u.x + u.w + 10 && player.y < groundY - 6) {
               inUpdraft = true;
-              player.vy = Math.max(-460, player.vy - (2700 + upg.agility * 115) * dt);
-              player.jumpsLeft = Math.max(player.jumpsLeft, 1);
+              player.vy = Math.max(-440, player.vy - (2650 + upg.agility * 110) * dt);
               if (!u.entered) {
                 u.entered = true;
                 sfx.updraft();
@@ -4353,12 +4444,12 @@
             if (u.x + u.w < -60) updrafts.splice(i, 1);
           }
 
-          // Dragon vertical physics + Hold-to-Glide
+          // Dragon vertical physics + Hold-to-Glide (slows descent without floating forever)
           player.vy += 2050 * dt;
           player.gliding = false;
           if (!player.onGround && jumpHeld && player.vy > 0 && !inUpdraft) {
             player.gliding = true;
-            const glideMaxFall = Math.max(68, 132 - upg.agility * 11);
+            const glideMaxFall = Math.max(115, 165 - upg.agility * 9);
             if (player.vy > glideMaxFall) player.vy = glideMaxFall;
           }
           player.y += player.vy * dt;
@@ -4378,7 +4469,7 @@
             player.vy = 0;
             player.onGround = true;
             player.jumpsLeft = 2;
-            player.coyoteTimer = 0.085;
+            player.coyoteTimer = 0;
             player.gliding = false;
           } else {
             player.onGround = false;
@@ -4395,8 +4486,8 @@
             nextObstacleDist -= speed * dt;
             if (nextObstacleDist <= 0) {
               spawnObstacle();
-              const minGap = Math.max(235, 345 - distanceMeters * 0.045);
-              nextObstacleDist = minGap + Math.random() * 210;
+              const minGap = Math.max(275, 380 - distanceMeters * 0.036);
+              nextObstacleDist = minGap + Math.random() * 220;
             }
           }
 
@@ -4424,109 +4515,28 @@
           const pHalfW = 20 * dr.hitScale;
           const pHalfH = 15 * dr.hitScale;
 
-          // Active Elemental Dragon Breath stream & collisions
-          if (player.breathActiveTimer > 0) {
-            player.breathActiveTimer -= dt;
-            const snoutX = px + 34 * dr.scale;
-            const snoutY = py - 6 * dr.scale;
-            const reach = 265 + upg.breath * 28;
-            const el = dr.element;
-
-            // Emit lush flame/frost/lightning/wind particles along stream
-            for (let k = 0; k < 4; k++) {
-              const spd = 480 + Math.random() * 260;
-              breathParticles.push({
-                x: snoutX + Math.random() * 14,
-                y: snoutY + (Math.random() - 0.5) * 12,
-                vx: spd,
-                vy: (Math.random() - 0.5) * 95 - (el.kind === 'flame' ? 28 : 0),
-                life: 0,
-                maxLife: 0.24 + Math.random() * 0.2,
-                size: 6 + Math.random() * 8,
-                core: el.core,
-                mid: el.mid,
-                outer: el.outer,
-              });
-            }
-
-            const bx0 = px + 14 * dr.scale;
-            const bx1 = bx0 + reach;
-            const by0 = py - 34 * dr.scale - 14;
-            const by1 = py + 26 * dr.scale + 16;
-
-            // Destroy obstacles in breath path
-            for (let i = obstacles.length - 1; i >= 0; i--) {
-              const ob = obstacles[i];
-              if (ob.x + ob.w > bx0 && ob.x < bx1 && ob.y + ob.h > by0 && ob.y < by1) {
-                const cx = ob.x + ob.w * 0.5;
-                const cy = ob.y + ob.h * 0.5;
-                sfx.shatter();
-                spawnBurst(cx, cy, 18, el.mid, 80);
-                spawnBurst(cx, cy, 10, '#94a3b8', 20);
-                shockwaves.push({ x: cx, y: cy, r: 12, maxR: 64, alpha: 0.9, color: el.mid });
-                const bonus = (2 + upg.fortune) * (dr.perks.x2 ? 2 : 1);
-                runCoins += bonus;
-                save.coins += bonus;
-                runDestroyed++;
-                save.stats.totalDestroyed++;
-                addQuestProgress('destroy', 1);
-                obstacles.splice(i, 1);
-              }
-            }
-
-            // Vaporize boss projectiles
-            for (let i = bossProjectiles.length - 1; i >= 0; i--) {
-              const bp = bossProjectiles[i];
-              if (bp.x > bx0 && bp.x < bx1 && bp.y + bp.r > by0 && bp.y - bp.r < by1) {
-                spawnBurst(bp.x, bp.y, 10, el.core, 30);
-                bossProjectiles.splice(i, 1);
-              }
-            }
-
-            // Damage Boss
-            if (boss && boss.state === 'active' && bx1 >= boss.x - 54 && Math.abs(py - boss.y) < 92) {
-              const dps = 62 + upg.breath * 16;
-              boss.hp -= dps * dt;
-              boss.hitFlash = 0.08;
-              boss.soundCooldown -= dt;
-              if (boss.soundCooldown <= 0) {
-                boss.soundCooldown = 0.16;
-                sfx.bossHit();
-                spawnBurst(boss.x - 30, boss.y + (Math.random() - 0.5) * 26, 6, el.core, 40);
-              }
-              if (boss.hp <= 0) {
-                const reward = 60 + boss.tier * 30 + upg.fortune * 10;
-                sfx.bossDefeat();
-                shakeMag = 18;
-                hitstop = 0.07;
-                spawnBurst(boss.x, boss.y, 34, '#fbd37d', 0);
-                spawnBurst(boss.x, boss.y, 24, boss.projColor, 0);
-                shockwaves.push({ x: boss.x, y: boss.y, r: 22, maxR: 150, alpha: 1, color: '#fde68a' });
-                runCoins += reward;
-                save.coins += reward;
-                runBosses++;
-                save.stats.totalBosses++;
-                addQuestProgress('boss', 1);
-                showBanner(`${boss.name} повержен! +${reward} з.`);
-                boss = null;
-                bossProjectiles.length = 0;
-                nextBossDist += 500;
-              }
-            }
+          function completeBossEncounter(rewardBonus = 0) {
+            if (!boss) return;
+            const reward = 60 + boss.tier * 30 + upg.fortune * 10 + rewardBonus;
+            sfx.bossDefeat();
+            shakeMag = 18;
+            hitstop = 0.07;
+            spawnBurst(boss.x, boss.y, 34, '#fbd37d', 0);
+            spawnBurst(boss.x, boss.y, 24, boss.projColor, 0);
+            shockwaves.push({ x: boss.x, y: boss.y, r: 22, maxR: 150, alpha: 1, color: '#fde68a' });
+            runCoins += reward;
+            save.coins += reward;
+            addQuestProgress('coins', reward);
+            runBosses++;
+            save.stats.totalBosses++;
+            addQuestProgress('boss', 1);
+            showBanner(`${boss.name} повержен! +${reward} з.`);
+            boss = null;
+            bossProjectiles.length = 0;
+            nextBossDist += 500;
           }
 
-          for (let i = breathParticles.length - 1; i >= 0; i--) {
-            const bp = breathParticles[i];
-            bp.life += dt;
-            if (bp.life >= bp.maxLife) {
-              breathParticles.splice(i, 1);
-              continue;
-            }
-            bp.x += bp.vx * dt;
-            bp.y += bp.vy * dt;
-          }
-
-          // Boss AI & Projectiles update
+          // Boss AI & Projectiles update (survival + sky-ring wind strikes)
           if (boss) {
             boss.targetX = Math.max(240, vw - 108);
             if (boss.hitFlash > 0) boss.hitFlash -= dt;
@@ -4538,6 +4548,7 @@
               boss.x += (boss.targetX - boss.x) * Math.min(1, dt * 4);
               boss.phase += dt * 2.1;
               boss.y = VH * 0.42 + Math.sin(boss.phase) * (groundY * 0.25);
+              boss.hp -= (boss.maxHp / 16.0) * dt;
               boss.attackTimer -= dt;
               boss.chargeTimer = boss.attackTimer < 0.65 ? 0.65 - boss.attackTimer : 0;
               if (boss.attackTimer <= 0) {
@@ -4567,9 +4578,8 @@
                 boss.chargeTimer = 0;
               }
               boss.duelTimer -= dt;
-              if (boss.duelTimer <= 0) {
-                boss.state = 'retreat';
-                showBanner(`${boss.name} отступил в облака`);
+              if (boss.hp <= 0 || boss.duelTimer <= 0) {
+                completeBossEncounter();
               }
             } else if (boss.state === 'retreat') {
               boss.x += 220 * dt;
@@ -4624,15 +4634,25 @@
                 runRings++;
                 ringCombo = Math.min(5, ringCombo + 1);
                 ringBoostTimer = 1.6;
-                player.breathEnergy = Math.min(100, player.breathEnergy + 24);
                 const bonusCoins = (dr.perks.ringBonus ? 5 : 3) * (dr.perks.x2 ? 2 : 1) + ringCombo + upg.fortune;
                 runCoins += bonusCoins;
                 save.coins += bonusCoins;
+                addQuestProgress('coins', bonusCoins);
                 addQuestProgress('rings', 1);
                 sfx.ringPass(ringCombo);
                 spawnBurst(ring.x, ring.y, 16, '#fbd37d', -25);
                 shockwaves.push({ x: ring.x, y: ring.y, r: 16, maxR: 78, alpha: 0.9, color: '#fbd37d' });
-                showBanner(`Комбо-кольцо ×${ringCombo} (+${bonusCoins} з.)`);
+                if (boss && boss.state === 'active') {
+                  boss.hp -= 35;
+                  boss.hitFlash = 0.14;
+                  sfx.bossHit();
+                  spawnBurst(boss.x - 20, boss.y, 12, '#fbd37d', 20);
+                  shockwaves.push({ x: boss.x, y: boss.y, r: 14, maxR: 74, alpha: 0.85, color: '#fde68a' });
+                  if (boss.hp <= 0) completeBossEncounter(15);
+                  else showBanner(`Удар кольца! Комбо ×${ringCombo} (+${bonusCoins} з.)`);
+                } else {
+                  showBanner(`Комбо-кольцо ×${ringCombo} (+${bonusCoins} з.)`);
+                }
               } else if (ring.x < px - 36) {
                 ring.missed = true;
                 ringCombo = 1;
@@ -4648,15 +4668,15 @@
             ob.x -= speed * dt;
             ob.phase += dt * 5 * timeScale;
             if (ob.kind === 'bird') {
-              ob.y = ob.baseY + Math.sin(ob.phase * 0.8) * 28;
+              ob.y = ob.baseY + Math.sin(ob.phase * 0.8) * 20;
             }
             if (ob.x + ob.w < -80) {
               obstacles.splice(i, 1);
               continue;
             }
 
-            const hitX = px + pHalfW > ob.x + 6 && px - pHalfW < ob.x + ob.w - 6;
-            const hitY = py + pHalfH > ob.y + 6 && py - pHalfH < ob.y + ob.h - 6;
+            const hitX = px + pHalfW > ob.x + 9 && px - pHalfW < ob.x + ob.w - 9;
+            const hitY = py + pHalfH > ob.y + 9 && py - pHalfH < ob.y + ob.h - 9;
             if (hitX && hitY && player.invulnTimer <= 0) {
               ringCombo = 1;
               if (player.shieldReady) {
@@ -4697,7 +4717,7 @@
               if (upg.fortune > 0 && Math.random() < upg.fortune * 0.12) gain += 1;
               runCoins += gain;
               save.coins += gain;
-              player.breathEnergy = Math.min(100, player.breathEnergy + 4.5);
+              addQuestProgress('coins', gain);
               coinStreak++;
               sfx.coin(coinStreak);
               spawnBurst(c.x, c.y, 9, '#fbd37d', -20);
@@ -4792,7 +4812,6 @@
         async function handleCrash() {
           mode = 'gameover';
           jumpHeld = false;
-          player.breathActiveTimer = 0;
           shakeMag = 16;
           hitstop = 0.06;
           sfx.crash();
@@ -4812,8 +4831,7 @@
           document.getElementById('overBest').textContent = `${save.bestDistance} м`;
           document.getElementById('overRings').textContent = String(runRings);
           document.getElementById('overRunCoins').textContent = `+${runCoins}`;
-          document.getElementById('overCombatSummary').textContent =
-            `Разрушено преград дыханием: ${runDestroyed} · Побеждено боссов: ${runBosses}`;
+          document.getElementById('overCombatSummary').textContent = `Побеждено боссов неба: ${runBosses}`;
 
           const statusEl = document.getElementById('overCloudStatus');
           if (fbReady && fbUser) {
@@ -4836,37 +4854,52 @@
         // ============================================================
         // 11. REALISTIC FANTASY RENDERING
         // ============================================================
-        function drawMountainRange(ctx, offset, baseY, amp, step, fillCol, ridgeCol) {
+        function drawMountainRange(ctx, offset, baseY, amp, step, fillCol, ridgeCol, snowCol = null) {
           ctx.fillStyle = fillCol;
           ctx.beginPath();
           ctx.moveTo(-40, baseY + 60);
           const startIdx = Math.floor(offset / step) - 1;
           const count = Math.ceil((vw + 120) / step) + 3;
+          const peaks = [];
           for (let i = 0; i <= count; i++) {
             const idx = startIdx + i;
             const sx = idx * step - offset;
-            // Deterministic craggy alpine peak height
             const h1 = Math.sin(idx * 1.7 + amp) * 0.5 + 0.5;
             const h2 = Math.cos(idx * 3.1) * 0.25 + 0.25;
             const py = baseY - (h1 * amp + h2 * amp * 0.45);
+            peaks.push([sx, py, h1]);
             ctx.lineTo(sx, py);
           }
           ctx.lineTo(vw + 80, baseY + 60);
           ctx.closePath();
           ctx.fill();
 
+          if (snowCol) {
+            ctx.fillStyle = snowCol;
+            for (let i = 1; i < peaks.length - 1; i++) {
+              const [px0, py0] = peaks[i - 1];
+              const [px1, py1, h1] = peaks[i];
+              const [px2, py2] = peaks[i + 1];
+              if (py1 < py0 && py1 < py2 && h1 > 0.45) {
+                const capDrop = Math.min(28, (Math.min(py0, py2) - py1) * 0.58 + 8);
+                ctx.beginPath();
+                ctx.moveTo(px1, py1);
+                ctx.lineTo(px1 + (px2 - px1) * 0.34, py1 + capDrop);
+                ctx.lineTo(px1 + 3, py1 + capDrop * 0.65);
+                ctx.lineTo(px1 - (px1 - px0) * 0.32, py1 + capDrop * 0.92);
+                ctx.closePath();
+                ctx.fill();
+              }
+            }
+          }
+
           if (ridgeCol) {
             ctx.strokeStyle = ridgeCol;
             ctx.lineWidth = 1.6;
             ctx.beginPath();
-            for (let i = 0; i <= count; i++) {
-              const idx = startIdx + i;
-              const sx = idx * step - offset;
-              const h1 = Math.sin(idx * 1.7 + amp) * 0.5 + 0.5;
-              const h2 = Math.cos(idx * 3.1) * 0.25 + 0.25;
-              const py = baseY - (h1 * amp + h2 * amp * 0.45);
-              if (i === 0) ctx.moveTo(sx, py);
-              else ctx.lineTo(sx, py);
+            for (let i = 0; i < peaks.length; i++) {
+              if (i === 0) ctx.moveTo(peaks[i][0], peaks[i][1]);
+              else ctx.lineTo(peaks[i][0], peaks[i][1]);
             }
             ctx.stroke();
           }
@@ -4956,7 +4989,7 @@
             ctx.fill();
           }
 
-          // 3. Three Parallax Alpine Mountain Ranges
+          // 3. Three Parallax Alpine Mountain Ranges + Snow Caps + Atmospheric Mist Separation
           drawMountainRange(
             ctx,
             scrollDist * 0.08,
@@ -4964,7 +4997,8 @@
             195,
             115,
             mixRgb(bA.mtnFar, bB.mtnFar, t),
-            mixRgb(bA.sunCol, bB.sunCol, t, 0.22)
+            mixRgb(bA.sunCol, bB.sunCol, t, 0.26),
+            mixRgb(bA.sunCol, [241, 245, 249], 0.55, 0.28)
           );
           drawMountainRange(
             ctx,
@@ -4973,7 +5007,8 @@
             125,
             85,
             mixRgb(bA.mtnMid, bB.mtnMid, t),
-            null
+            mixRgb(bA.sunCol, bB.sunCol, t, 0.16),
+            mixRgb(bA.sunCol, [226, 232, 240], 0.45, 0.18)
           );
           drawMountainRange(
             ctx,
@@ -4985,12 +5020,13 @@
             null
           );
 
-          // Soft valley mist along mountain foot
-          const mist = ctx.createLinearGradient(0, groundY - 58, 0, groundY);
+          // Stronger valley mist along mountain foot so foreground rocks & ravens stand out cleanly!
+          const mist = ctx.createLinearGradient(0, groundY - 96, 0, groundY);
           mist.addColorStop(0, 'rgba(255,255,255,0)');
-          mist.addColorStop(1, mixRgb(bA.skyBot, bB.skyBot, t, 0.34));
+          mist.addColorStop(0.55, mixRgb(bA.skyBot, bB.skyBot, t, 0.22));
+          mist.addColorStop(1, mixRgb(bA.skyBot, bB.skyBot, t, 0.52));
           ctx.fillStyle = mist;
-          ctx.fillRect(-30, groundY - 58, vw + 60, 58);
+          ctx.fillRect(-30, groundY - 96, vw + 60, 96);
 
           // 4. Weather Particles (Storm Rain / Volcanic Ash / Sunset Dust)
           const wType = bB.weather;
@@ -5162,7 +5198,7 @@
             ctx.restore();
           }
 
-          // 8. Realistic Mountain Obstacles
+          // 8. High-Visibility Realistic Mountain Obstacles & Ravens
           for (let i = 0; i < obstacles.length; i++) {
             const ob = obstacles[i];
             ctx.save();
@@ -5171,167 +5207,165 @@
               const sw = ob.w / n;
               for (let s = 0; s < n; s++) {
                 const sx = ob.x + s * sw;
-                ctx.fillStyle = mixRgb(bA.mtnMid, bB.mtnMid, t);
+                // Distinct sunlit stone left face + deep basalt shadow right face
+                const litFace = ctx.createLinearGradient(sx, ob.y, sx + sw * 0.55, ob.y + ob.h);
+                litFace.addColorStop(0, '#cbd5e1');
+                litFace.addColorStop(0.35, mixRgb(bB.mtnFar, [148, 163, 184], 0.45));
+                litFace.addColorStop(1, mixRgb(bB.groundRock, [71, 85, 105], 0.4));
+                ctx.fillStyle = litFace;
                 ctx.beginPath();
                 ctx.moveTo(sx, ob.y + ob.h);
                 ctx.lineTo(sx + sw * 0.48, ob.y);
                 ctx.lineTo(sx + sw * 0.52, ob.y + ob.h);
                 ctx.closePath();
                 ctx.fill();
-                ctx.fillStyle = mixRgb(bA.groundRock, bB.groundRock, t);
+
+                ctx.fillStyle = '#1e293b';
                 ctx.beginPath();
                 ctx.moveTo(sx + sw * 0.48, ob.y);
                 ctx.lineTo(sx + sw, ob.y + ob.h);
                 ctx.lineTo(sx + sw * 0.52, ob.y + ob.h);
                 ctx.closePath();
                 ctx.fill();
-                ctx.strokeStyle = mixRgb(bA.sunCol, bB.sunCol, t, 0.42);
-                ctx.lineWidth = 1.4;
+
+                // Quartz fracture streaks for crisp mid-stone contrast
+                ctx.strokeStyle = 'rgba(226, 232, 240, 0.52)';
+                ctx.lineWidth = 1.2;
+                ctx.beginPath();
+                ctx.moveTo(sx + sw * 0.45, ob.y + ob.h * 0.22);
+                ctx.lineTo(sx + sw * 0.26, ob.y + ob.h * 0.55);
+                ctx.lineTo(sx + sw * 0.42, ob.y + ob.h * 0.78);
+                ctx.stroke();
+
+                // High-contrast sunlit/moonlit outline rim so rocks NEVER blend into Storm/Ash biomes
+                ctx.strokeStyle = mixRgb(bB.sunCol, [248, 250, 252], 0.65, 0.92);
+                ctx.lineWidth = 2.1;
                 ctx.beginPath();
                 ctx.moveTo(sx, ob.y + ob.h);
                 ctx.lineTo(sx + sw * 0.48, ob.y);
+                ctx.lineTo(sx + sw, ob.y + ob.h);
                 ctx.stroke();
               }
             } else if (ob.kind === 'ruin') {
-              ctx.fillStyle = '#334155';
-              ctx.strokeStyle = '#94a3b8';
-              ctx.lineWidth = 1.5;
+              const ruinGrad = ctx.createLinearGradient(ob.x, ob.y, ob.x + ob.w, ob.y + ob.h);
+              ruinGrad.addColorStop(0, '#94a3b8');
+              ruinGrad.addColorStop(0.55, '#475569');
+              ruinGrad.addColorStop(1, '#1e293b');
+              ctx.fillStyle = ruinGrad;
+              ctx.strokeStyle = '#e2e8f0';
+              ctx.lineWidth = 1.8;
               ctx.beginPath();
               ctx.roundRect(ob.x, ob.y, ob.w, ob.h, 5);
               ctx.fill();
               ctx.stroke();
-              ctx.fillStyle = mixRgb(bA.groundTop, bB.groundTop, t);
-              ctx.fillRect(ob.x + 2, ob.y + 2, ob.w - 4, 7);
-              ctx.strokeStyle = '#1e293b';
-              ctx.beginPath();
-              ctx.moveTo(ob.x + 10, ob.y + 18);
-              ctx.lineTo(ob.x + 22, ob.y + 32);
-              ctx.lineTo(ob.x + 16, ob.y + ob.h - 8);
-              ctx.stroke();
-            } else {
-              const cx = ob.x + ob.w * 0.5;
-              const cy = ob.y + ob.h * 0.5;
-              const flap = Math.sin(ob.phase * 2.1) * 16;
-              ctx.translate(cx, cy);
-              ctx.fillStyle = '#1e293b';
-              ctx.beginPath();
-              ctx.ellipse(0, 0, 14, 7, 0.1, 0, Math.PI * 2);
-              ctx.fill();
-              ctx.fillStyle = '#334155';
-              ctx.beginPath();
-              ctx.moveTo(0, -2);
-              ctx.quadraticCurveTo(10, -22 + flap, 22, -10 + flap);
-              ctx.lineTo(4, 3);
-              ctx.closePath();
-              ctx.fill();
-              ctx.fillStyle = '#f59e0b';
-              ctx.beginPath();
-              ctx.moveTo(-12, -2);
-              ctx.lineTo(-22, 1);
-              ctx.lineTo(-12, 4);
-              ctx.closePath();
-              ctx.fill();
-            }
-            ctx.restore();
-          }
 
-          // 9. Layered Elemental Dragon Breath Beam + Ground Light Pool + Particles
-          if (mode === 'playing' && player.breathActiveTimer > 0) {
-            const upg = getDragonUpgrades(dr.id);
-            const el = dr.element;
-            const snoutX = player.x + (dr.id === 'sky_lung' ? 50 : 45) * dr.scale;
-            const snoutY = player.y - (dr.id === 'sky_lung' ? 3 : 8) * dr.scale;
-            const reach = 265 + upg.breath * 28;
-            const tipX = snoutX + reach;
-            const flicker = Math.sin(worldTime * 36) * 5;
-
-            // Ground illumination pool under flame/breath
-            ctx.save();
-            const gGlow = ctx.createRadialGradient(
-              snoutX + reach * 0.45,
-              groundY + 2,
-              10,
-              snoutX + reach * 0.45,
-              groundY + 2,
-              reach * 0.62
-            );
-            gGlow.addColorStop(0, el.glow);
-            gGlow.addColorStop(1, 'rgba(0,0,0,0)');
-            ctx.fillStyle = gGlow;
-            ctx.beginPath();
-            ctx.ellipse(snoutX + reach * 0.45, groundY + 4, reach * 0.55, 16, 0, 0, Math.PI * 2);
-            ctx.fill();
-
-            // Outer translucent elemental sheath
-            const beamGrad = ctx.createLinearGradient(snoutX, snoutY, tipX, snoutY);
-            beamGrad.addColorStop(0, el.core);
-            beamGrad.addColorStop(0.32, el.mid);
-            beamGrad.addColorStop(0.82, el.outer);
-            beamGrad.addColorStop(1, 'rgba(0,0,0,0)');
-            ctx.globalAlpha = 0.78;
-            ctx.fillStyle = beamGrad;
-            ctx.beginPath();
-            ctx.moveTo(snoutX, snoutY - 5);
-            ctx.quadraticCurveTo(snoutX + reach * 0.45, snoutY - 26 + flicker, tipX, snoutY - 36 - flicker * 0.6);
-            ctx.lineTo(tipX, snoutY + 36 + flicker * 0.6);
-            ctx.quadraticCurveTo(snoutX + reach * 0.45, snoutY + 26 - flicker, snoutX, snoutY + 5);
-            ctx.closePath();
-            ctx.fill();
-
-            // Bright hot inner stream core
-            ctx.globalAlpha = 0.92;
-            ctx.fillStyle = el.core;
-            ctx.beginPath();
-            ctx.moveTo(snoutX, snoutY - 2.5);
-            ctx.quadraticCurveTo(snoutX + reach * 0.4, snoutY - 10 - flicker * 0.5, tipX - 24, snoutY);
-            ctx.quadraticCurveTo(snoutX + reach * 0.4, snoutY + 10 + flicker * 0.5, snoutX, snoutY + 2.5);
-            ctx.closePath();
-            ctx.fill();
-
-            // Lightning jagged arcs or Wind spiral streaks
-            if (el.kind === 'lightning') {
-              ctx.strokeStyle = '#ffffff';
+              // Bright carved top cap + glowing ancient rune crack
+              ctx.fillStyle = mixRgb(bB.groundTop, [203, 213, 225], 0.35);
+              ctx.fillRect(ob.x + 2, ob.y + 2, ob.w - 4, 8);
+              ctx.strokeStyle = bB.weather === 'ash' ? '#fb923c' : '#7dd3fc';
               ctx.lineWidth = 2;
               ctx.beginPath();
-              ctx.moveTo(snoutX, snoutY);
-              for (let s = 1; s <= 7; s++) {
-                ctx.lineTo(snoutX + (reach / 7) * s, snoutY + (Math.random() - 0.5) * 34);
-              }
+              ctx.moveTo(ob.x + 11, ob.y + 18);
+              ctx.lineTo(ob.x + 23, ob.y + 31);
+              ctx.lineTo(ob.x + 17, ob.y + ob.h - 8);
               ctx.stroke();
-            } else if (el.kind === 'wind') {
-              ctx.strokeStyle = 'rgba(255, 255, 255, 0.65)';
-              ctx.lineWidth = 1.8;
+            } else {
+              // High-Visibility Mountain Raven (distinct silhouette + silver rim + glowing amber eye + wind streaks)
+              const cx = ob.x + ob.w * 0.5;
+              const cy = ob.y + ob.h * 0.5;
+              const flap = Math.sin(ob.phase * 2.1) * 15;
+              ctx.translate(cx, cy);
+
+              // Subtle trailing wind lines behind bird for instant peripheral detection
+              ctx.strokeStyle = 'rgba(226, 232, 240, 0.45)';
+              ctx.lineWidth = 1.4;
               ctx.beginPath();
-              for (let s = 0; s <= 12; s++) {
-                const wx = snoutX + (reach / 12) * s;
-                const wy = snoutY + Math.sin(worldTime * 28 + s * 0.9) * (6 + s * 1.4);
-                if (s === 0) ctx.moveTo(wx, wy);
-                else ctx.lineTo(wx, wy);
-              }
+              ctx.moveTo(16, -4);
+              ctx.lineTo(36, -4);
+              ctx.moveTo(14, 5);
+              ctx.lineTo(30, 5);
               ctx.stroke();
+
+              // Tail fan
+              ctx.fillStyle = '#0f172a';
+              ctx.strokeStyle = '#cbd5e1';
+              ctx.lineWidth = 1.2;
+              ctx.beginPath();
+              ctx.moveTo(11, -2);
+              ctx.lineTo(24, -7);
+              ctx.lineTo(22, 5);
+              ctx.lineTo(11, 3);
+              ctx.closePath();
+              ctx.fill();
+              ctx.stroke();
+
+              // Sleek raven body + crisp silver-grey back rim
+              ctx.fillStyle = '#1e293b';
+              ctx.beginPath();
+              ctx.ellipse(0, 0, 15, 7.5, 0.1, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.strokeStyle = '#e2e8f0';
+              ctx.lineWidth = 1.5;
+              ctx.stroke();
+
+              // Pale chest highlight
+              ctx.fillStyle = '#94a3b8';
+              ctx.beginPath();
+              ctx.ellipse(-4, 2, 7, 3, 0.1, 0, Math.PI * 2);
+              ctx.fill();
+
+              // Wing with bright leading feather rim
+              ctx.fillStyle = '#334155';
+              ctx.beginPath();
+              ctx.moveTo(-1, -2);
+              ctx.quadraticCurveTo(10, -23 + flap, 23, -11 + flap);
+              ctx.lineTo(5, 3);
+              ctx.closePath();
+              ctx.fill();
+              ctx.strokeStyle = '#f1f5f9';
+              ctx.lineWidth = 1.6;
+              ctx.stroke();
+
+              // Hooked golden beak & bright amber eye
+              ctx.fillStyle = '#fbbf24';
+              ctx.beginPath();
+              ctx.moveTo(-13, -3);
+              ctx.lineTo(-24, 1);
+              ctx.lineTo(-13, 4.5);
+              ctx.closePath();
+              ctx.fill();
+              ctx.fillStyle = '#fde047';
+              ctx.beginPath();
+              ctx.arc(-8, -1.5, 2.2, 0, Math.PI * 2);
+              ctx.fill();
             }
             ctx.restore();
           }
 
-          for (let i = 0; i < breathParticles.length; i++) {
-            const bp = breathParticles[i];
-            const ratio = Math.max(0, 1 - bp.life / bp.maxLife);
-            ctx.save();
-            ctx.globalAlpha = ratio * 0.92;
-            const pg = ctx.createRadialGradient(bp.x, bp.y, 1, bp.x, bp.y, bp.size);
-            pg.addColorStop(0, bp.core);
-            pg.addColorStop(0.55, bp.mid);
-            pg.addColorStop(1, bp.outer);
-            ctx.fillStyle = pg;
-            ctx.beginPath();
-            ctx.arc(bp.x, bp.y, bp.size * (0.5 + ratio * 0.6), 0, Math.PI * 2);
-            ctx.fill();
-            ctx.restore();
+          // 9. Title Screen Companion Dragons + Hero Dragon
+          if (mode === 'title') {
+            drawDragon(ctx, 'crystal_seraph', {
+              x: ((worldTime * 36 + 180) % (vw + 240)) - 120,
+              y: VH * 0.22 + Math.sin(worldTime * 1.6) * 10,
+              baseScale: 0.46,
+              time: worldTime + 1.4,
+              vy: -20,
+              onGround: false,
+              wingPhase: worldTime * 5.8 + 1.1,
+            });
+            drawDragon(ctx, 'sky_lung', {
+              x: ((worldTime * 54 + vw * 0.55) % (vw + 280)) - 140,
+              y: VH * 0.46 + Math.cos(worldTime * 1.9) * 12,
+              baseScale: 0.54,
+              time: worldTime + 3.2,
+              vy: 15,
+              onGround: false,
+              wingPhase: worldTime * 6.4,
+            });
           }
 
-          // 10. Hero Dragon (varied physical size + gliding wing pose + snout glow)
           const dX = mode === 'title' ? vw * 0.5 : player.x;
-          const dScale = mode === 'title' ? 1.35 : 1.0;
+          const dScale = mode === 'title' ? 1.48 : 1.0;
 
           if (player.invulnTimer <= 0 || Math.floor(worldTime * 18) % 2 === 0) {
             drawDragon(ctx, save.selected, {
@@ -5345,7 +5379,7 @@
               squashX: player.squashX,
               squashY: player.squashY,
               gliding: player.gliding,
-              breathGlow: player.breathActiveTimer > 0 ? 1.25 : ringBoostTimer > 0 ? 0.75 : 0,
+              boostGlow: ringBoostTimer > 0 ? 0.85 : 0,
             });
           }
 
@@ -5443,16 +5477,6 @@
           hudGlideTag.style.display = player.gliding ? 'inline' : 'none';
 
           const dr = getDragon(save.selected);
-          const el = dr.element;
-          const pct = Math.round(player.breathEnergy);
-          hudBreathName.textContent = el.name;
-          hudBreathPct.textContent = `${pct}%`;
-          hudBreathFill.style.width = `${pct}%`;
-          hudBreathFill.style.background = `linear-gradient(90deg, ${el.outer}, ${el.mid}, ${el.core})`;
-
-          const canBreath = player.breathEnergy >= 30 && player.breathCooldown <= 0 && player.breathActiveTimer <= 0;
-          btnBreath.classList.toggle('ready', canBreath);
-          btnBreath.classList.toggle('low', !canBreath);
 
           if (boss) {
             bossHudBar.classList.add('show');
@@ -5584,6 +5608,15 @@
           if (dr.id === 'magma_titan' || dr.id === 'gold_emperor') {
             return { cls: 'tier-royal', claspColor: '#fde047', claspStroke: '#78350f', kind: 'crown' };
           }
+          if (dr.id === 'crystal_seraph') {
+            return { cls: 'tier-crystal', claspColor: '#e0e7ff', claspStroke: '#312e81', kind: 'gem' };
+          }
+          if (dr.id === 'obsidian_shadow') {
+            return { cls: 'tier-obsidian', claspColor: '#d8b4fe', claspStroke: '#3b0764', kind: 'wing' };
+          }
+          if (dr.id === 'emerald_leviathan') {
+            return { cls: 'tier-emerald', claspColor: '#5eead4', claspStroke: '#042f2e', kind: 'wing' };
+          }
           if (dr.id === 'frost_wyrm' || dr.id === 'bone_lord') {
             return { cls: 'tier-silver', claspColor: '#a7f3d0', claspStroke: '#0f172a', kind: 'gem' };
           }
@@ -5646,7 +5679,7 @@
 
             const metaLine = document.createElement('div');
             metaLine.className = 'skin-meta-line';
-            metaLine.textContent = `Стихия: ${dr.element.name}`;
+            metaLine.textContent = `Аура полёта: ${dr.element.name}`;
 
             const descEl = document.createElement('div');
             descEl.className = 'skin-desc';
@@ -5669,7 +5702,6 @@
             if (unlocked) {
               const upg = getDragonUpgrades(dr.id);
               const tracks = [
-                { key: 'breath', label: 'Дыхание (Сила)' },
                 { key: 'agility', label: 'Крылья (Парение)' },
                 { key: 'fortune', label: 'Добыча (Золото)' },
               ];
@@ -5702,7 +5734,7 @@
                     sfx.unlock();
                     sfx.buy();
                     save.coins -= cost;
-                    if (!save.upgrades[dr.id]) save.upgrades[dr.id] = { breath: 0, agility: 0, fortune: 0 };
+                    if (!save.upgrades[dr.id]) save.upgrades[dr.id] = { agility: 0, fortune: 0 };
                     save.upgrades[dr.id][tr.key] = lvl + 1;
                     persistSave();
                     buildShopGrid();
@@ -5769,7 +5801,14 @@
             const h = pCan.height;
             pCtx.clearRect(0, 0, w, h);
 
-            pCtx.fillStyle = 'rgba(15, 23, 38, 0.55)';
+            // Warm sunlit alpine backdrop inside each dragon preview
+            const sunG = pCtx.createRadialGradient(w * 0.82, h * 0.24, 4, w * 0.82, h * 0.24, 68);
+            sunG.addColorStop(0, 'rgba(254, 240, 199, 0.72)');
+            sunG.addColorStop(1, 'rgba(254, 240, 199, 0)');
+            pCtx.fillStyle = sunG;
+            pCtx.fillRect(0, 0, w, h);
+
+            pCtx.fillStyle = 'rgba(24, 36, 56, 0.72)';
             pCtx.beginPath();
             pCtx.moveTo(0, h);
             pCtx.lineTo(w * 0.25, h * 0.62);
@@ -5780,9 +5819,19 @@
             pCtx.closePath();
             pCtx.fill();
 
+            pCtx.strokeStyle = 'rgba(226, 232, 240, 0.35)';
+            pCtx.lineWidth = 1.2;
+            pCtx.beginPath();
+            pCtx.moveTo(0, h * 0.86);
+            pCtx.lineTo(w * 0.25, h * 0.62);
+            pCtx.lineTo(w * 0.55, h * 0.78);
+            pCtx.lineTo(w * 0.82, h * 0.54);
+            pCtx.lineTo(w, h * 0.75);
+            pCtx.stroke();
+
             drawDragon(pCtx, dragon.id, {
               x: w * 0.48,
-              y: h * 0.56 + Math.sin(worldTime * 3 + i) * 4,
+              y: h * 0.54 + Math.sin(worldTime * 3 + i) * 4,
               baseScale: 0.94,
               time: worldTime + i * 0.6,
               vy: 0,
@@ -6092,10 +6141,6 @@
           toggleFullscreen();
         };
         document.getElementById('btnTitleFullscreen').onclick = toggleFullscreen;
-        btnBreath.onclick = (e) => {
-          e.stopPropagation();
-          triggerBreath();
-        };
         document.getElementById('btnDive').onclick = (e) => {
           e.stopPropagation();
           triggerDive();
