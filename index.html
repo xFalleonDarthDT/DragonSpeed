@@ -35,6 +35,32 @@
         --font-display: 'Cinzel', Georgia, serif;
         --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
         --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+        --tex-leather: none;
+        --tex-slate: none;
+        --tex-brass: none;
+        --tex-silver: none;
+      }
+
+      @keyframes sheenSweep {
+        0% {
+          transform: translateX(-140%) skewX(-24deg);
+        }
+        38%,
+        100% {
+          transform: translateX(260%) skewX(-24deg);
+        }
+      }
+
+      @keyframes prismBorder {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
       }
 
       * {
@@ -99,13 +125,29 @@
       }
 
       .dist-card {
-        background: var(--panel-glass);
-        border: 1px solid var(--border);
+        position: relative;
+        background-color: #171e28;
+        background-image: var(--tex-slate), linear-gradient(165deg, rgba(36, 46, 62, 0.94), rgba(15, 20, 28, 0.96));
+        background-size: 160px 160px, 100% 100%;
+        border: 1px solid rgba(230, 184, 92, 0.42);
         border-radius: 14px;
-        padding: 8px 14px;
+        padding: 9px 15px;
         display: flex;
         flex-direction: column;
         gap: 2px;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 240, 200, 0.16),
+          inset 0 -2px 0 rgba(0, 0, 0, 0.55),
+          0 8px 20px rgba(0, 0, 0, 0.45);
+      }
+
+      .dist-card::before {
+        content: '';
+        position: absolute;
+        inset: 3px;
+        border-radius: 10px;
+        border: 1px dashed rgba(230, 184, 92, 0.16);
+        pointer-events: none;
       }
 
       .dist-row {
@@ -121,6 +163,7 @@
         line-height: 1.05;
         font-variant-numeric: tabular-nums;
         color: #ffffff;
+        text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
       }
 
       .best-val {
@@ -157,8 +200,10 @@
         display: inline-flex;
         align-items: center;
         gap: 5px;
-        background: var(--panel-glass);
-        border: 1px solid var(--border-soft);
+        background-color: #171f2a;
+        background-image: var(--tex-slate);
+        background-size: 120px 120px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
         border-radius: 9px;
         padding: 4px 8px;
         font-family: var(--font-mono);
@@ -166,62 +211,89 @@
         font-weight: 700;
         color: var(--text);
         font-variant-numeric: tabular-nums;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 3px 8px rgba(0, 0, 0, 0.35);
       }
 
       .perk-chip.ready {
-        border-color: rgba(52, 211, 153, 0.5);
+        border-color: rgba(52, 211, 153, 0.55);
         color: #a7f3d0;
       }
 
       .perk-chip.recharging {
-        border-color: rgba(230, 184, 92, 0.45);
+        border-color: rgba(230, 184, 92, 0.5);
         color: #fde68a;
       }
 
       .hud-right {
         display: flex;
         align-items: center;
-        gap: 8px;
+        gap: 7px;
         pointer-events: auto;
+        flex-wrap: wrap;
+        justify-content: flex-end;
       }
 
       .coin-pill {
+        position: relative;
+        overflow: hidden;
         display: inline-flex;
         align-items: center;
         gap: 7px;
         height: 44px;
         padding: 0 13px;
         border-radius: 12px;
-        background: var(--panel-glass);
-        border: 1px solid var(--border);
+        background-color: #201a12;
+        background-image: var(--tex-leather), linear-gradient(160deg, rgba(66, 46, 20, 0.9), rgba(22, 17, 12, 0.96));
+        background-size: 140px 140px, 100% 100%;
+        border: 1px solid rgba(243, 200, 110, 0.55);
         font-family: var(--font-mono);
         font-size: 15px;
         font-weight: 700;
         color: var(--gold-bright);
         font-variant-numeric: tabular-nums;
+        box-shadow:
+          inset 0 1px 0 rgba(253, 230, 138, 0.28),
+          0 4px 12px rgba(0, 0, 0, 0.48);
+      }
+
+      .coin-pill::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        width: 45%;
+        background: linear-gradient(90deg, transparent, rgba(255, 244, 205, 0.18), transparent);
+        animation: sheenSweep 5.5s ease-in-out infinite;
+        pointer-events: none;
       }
 
       .icon-btn {
+        position: relative;
         width: 44px;
         height: 44px;
         border-radius: 12px;
-        border: 1px solid var(--border-soft);
-        background: var(--panel-glass);
+        border: 1px solid rgba(212, 175, 105, 0.35);
+        background-color: #19212c;
+        background-image: var(--tex-slate), linear-gradient(180deg, rgba(40, 50, 66, 0.92), rgba(18, 23, 32, 0.96));
+        background-size: 140px 140px, 100% 100%;
         color: var(--text);
         display: inline-flex;
         align-items: center;
         justify-content: center;
         cursor: pointer;
-        transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.16),
+          0 3px 0 #0a0e14,
+          0 6px 12px rgba(0, 0, 0, 0.45);
+        transition: transform 0.12s ease, border-color 0.14s ease, box-shadow 0.12s ease;
       }
 
       .icon-btn:hover {
-        background: rgba(31, 41, 56, 0.94);
-        border-color: var(--gold);
+        border-color: var(--gold-bright);
       }
 
       .icon-btn:active {
-        transform: scale(0.94);
+        transform: translateY(2px);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 1px 0 #0a0e14;
       }
 
       .hud-bottom {
@@ -231,17 +303,37 @@
         gap: 12px;
       }
 
+      .hud-bottom-left {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
       .jump-dots {
         display: flex;
         align-items: center;
         gap: 7px;
-        padding: 7px 11px;
+        padding: 6px 11px;
         border-radius: 10px;
-        background: var(--panel-glass);
-        border: 1px solid var(--border-soft);
+        background-color: #161c24;
+        background-image: var(--tex-slate), linear-gradient(180deg, rgba(32, 41, 54, 0.92), rgba(16, 21, 29, 0.95));
+        background-size: 130px 130px, 100% 100%;
+        border: 1px solid rgba(255, 255, 255, 0.15);
         font-size: 11px;
         font-weight: 700;
         color: var(--muted);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 4px 10px rgba(0, 0, 0, 0.4);
+      }
+
+      .glide-tag {
+        color: var(--sky);
+        font-family: var(--font-mono);
+        font-size: 10px;
+        display: none;
+      }
+
+      .glide-tag.on {
+        display: inline;
       }
 
       .jump-pip {
@@ -255,15 +347,75 @@
       .jump-pip.on {
         background: var(--gold-bright);
         transform: scale(1.1);
+        box-shadow: 0 0 8px rgba(251, 211, 125, 0.65);
       }
 
-      .dive-btn {
+      .breath-box {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        min-width: 146px;
+        padding: 6px 11px;
+        border-radius: 10px;
+        background-color: #161c24;
+        background-image: var(--tex-slate), linear-gradient(180deg, rgba(32, 41, 54, 0.92), rgba(16, 21, 29, 0.95));
+        background-size: 130px 130px, 100% 100%;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 4px 10px rgba(0, 0, 0, 0.4);
+      }
+
+      .breath-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--muted);
+      }
+
+      .breath-pct {
+        font-family: var(--font-mono);
+        color: var(--gold-bright);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .breath-track {
+        width: 100%;
+        height: 6px;
+        border-radius: 99px;
+        background: rgba(255, 255, 255, 0.12);
+        overflow: hidden;
+      }
+
+      .breath-fill {
+        height: 100%;
+        width: 100%;
+        border-radius: 99px;
+        background: linear-gradient(90deg, #f97316, #fbd37d);
+        transform-origin: left center;
+        transition: transform 0.08s linear;
+      }
+
+      .hud-bottom-right {
+        display: flex;
+        align-items: center;
+        gap: 8px;
         pointer-events: auto;
-        height: 44px;
-        padding: 0 15px;
+      }
+
+      .dive-btn,
+      .breath-btn {
+        position: relative;
+        overflow: hidden;
+        pointer-events: auto;
+        height: 46px;
+        padding: 0 14px;
         border-radius: 12px;
-        border: 1px solid rgba(230, 184, 92, 0.4);
-        background: var(--panel-glass);
+        border: 1px solid rgba(230, 184, 92, 0.48);
+        background-color: #19212c;
+        background-image: var(--tex-slate), linear-gradient(180deg, rgba(44, 54, 70, 0.92), rgba(19, 24, 33, 0.96));
+        background-size: 140px 140px, 100% 100%;
         color: var(--gold-bright);
         font-size: 13px;
         font-weight: 700;
@@ -271,10 +423,107 @@
         align-items: center;
         gap: 6px;
         cursor: pointer;
+        white-space: nowrap;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 242, 204, 0.2),
+          0 3px 0 #0a0e14,
+          0 6px 14px rgba(0, 0, 0, 0.5);
+        transition: transform 0.1s ease, opacity 0.12s ease, border-color 0.12s ease, box-shadow 0.1s ease;
       }
 
-      .dive-btn:active {
-        transform: scale(0.95);
+      .breath-btn {
+        border-color: rgba(249, 115, 22, 0.65);
+        background-color: #2f170d;
+        background-image: var(--tex-brass), linear-gradient(160deg, rgba(168, 66, 20, 0.92), rgba(62, 22, 10, 0.96));
+        background-blend-mode: overlay, normal;
+        color: #fff7ed;
+        box-shadow:
+          inset 0 1px 0 rgba(254, 215, 170, 0.35),
+          0 3px 0 #3f1306,
+          0 6px 16px rgba(0, 0, 0, 0.5);
+      }
+
+      .breath-btn.ready::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        width: 46%;
+        background: linear-gradient(90deg, transparent, rgba(255, 248, 220, 0.35), transparent);
+        animation: sheenSweep 3.2s ease-in-out infinite;
+        pointer-events: none;
+      }
+
+      .breath-btn.ready {
+        border-color: #fdba74;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 237, 213, 0.45),
+          0 3px 0 #451506,
+          0 0 18px rgba(249, 115, 22, 0.4);
+      }
+
+      .breath-btn.low {
+        opacity: 0.52;
+        cursor: default;
+      }
+
+      .dive-btn:active,
+      .breath-btn:active {
+        transform: translateY(2px);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 1px 0 #0a0e14;
+      }
+
+      .boss-bar {
+        align-self: center;
+        width: min(380px, 88vw);
+        background: rgba(22, 14, 18, 0.9);
+        border: 1px solid rgba(248, 113, 113, 0.45);
+        border-radius: 12px;
+        padding: 7px 12px;
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .boss-bar.show {
+        display: flex;
+      }
+
+      .boss-bar-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .boss-bar-name {
+        font-family: var(--font-display);
+        font-size: 13px;
+        font-weight: 700;
+        color: #fecaca;
+      }
+
+      .boss-bar-hp {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 700;
+        color: #fca5a5;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .boss-bar-track {
+        width: 100%;
+        height: 7px;
+        border-radius: 99px;
+        background: rgba(255, 255, 255, 0.12);
+        overflow: hidden;
+      }
+
+      .boss-bar-fill {
+        height: 100%;
+        width: 100%;
+        border-radius: 99px;
+        background: linear-gradient(90deg, #dc2626, #f97316);
+        transition: width 0.12s ease;
       }
 
       /* Floating notice inside canvas */
@@ -364,6 +613,8 @@
       }
 
       .btn {
+        position: relative;
+        overflow: hidden;
         min-height: 50px;
         padding: 12px 18px;
         border-radius: 14px;
@@ -376,33 +627,126 @@
         align-items: center;
         justify-content: center;
         gap: 8px;
-        transition: transform 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
+        transition: transform 0.12s ease, border-color 0.16s ease, box-shadow 0.12s ease;
         white-space: nowrap;
       }
 
       .btn:active {
-        transform: scale(0.97);
+        transform: translateY(2px);
       }
 
       .btn-primary {
         width: 100%;
-        background: linear-gradient(135deg, #e6b85c 0%, #d97706 100%);
-        color: #1a1204;
-        box-shadow: 0 10px 26px rgba(217, 119, 6, 0.34);
+        background-color: #c88626;
+        background-image:
+          var(--tex-brass),
+          linear-gradient(135deg, #f9da88 0%, #e1a83c 48%, #b96610 100%);
+        background-blend-mode: soft-light, normal;
+        background-size: 140px 140px, 100% 100%;
+        border: 1px solid #fde68a;
+        color: #1f1303;
+        text-shadow: 0 1px 0 rgba(255, 245, 210, 0.45);
+        box-shadow:
+          inset 0 2px 0 rgba(255, 250, 230, 0.55),
+          inset 0 -2px 0 rgba(120, 53, 15, 0.45),
+          0 4px 0 #783e06,
+          0 12px 28px rgba(217, 119, 6, 0.36);
         font-size: 16px;
         font-weight: 800;
       }
 
+      .btn-primary::before {
+        content: '';
+        position: absolute;
+        inset: 4px;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 250, 230, 0.28);
+        pointer-events: none;
+      }
+
+      .btn-primary::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 38%;
+        background: linear-gradient(90deg, transparent, rgba(255, 252, 235, 0.48), transparent);
+        animation: sheenSweep 3.8s ease-in-out infinite;
+        pointer-events: none;
+      }
+
+      .btn-primary:active {
+        box-shadow:
+          inset 0 2px 0 rgba(255, 250, 230, 0.45),
+          0 2px 0 #783e06,
+          0 6px 14px rgba(217, 119, 6, 0.28);
+      }
+
+      .btn-clasp {
+        position: relative;
+        z-index: 2;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
       .btn-secondary {
         flex: 1;
-        background: rgba(20, 27, 39, 0.92);
-        border-color: var(--border);
-        color: var(--text);
+        background-color: #1c1a1c;
+        background-image:
+          var(--tex-leather),
+          linear-gradient(180deg, rgba(46, 40, 38, 0.94) 0%, rgba(22, 24, 32, 0.98) 100%);
+        background-size: 150px 150px, 100% 100%;
+        border: 1px solid rgba(214, 174, 104, 0.36);
+        color: #f6efe2;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 238, 200, 0.16),
+          inset 0 0 0 3px rgba(0, 0, 0, 0.22),
+          0 4px 0 #0d1016,
+          0 8px 18px rgba(0, 0, 0, 0.48);
+      }
+
+      /* Left and right brass rivets on leather buttons */
+      .btn-secondary::before {
+        content: '';
+        position: absolute;
+        left: 8px;
+        top: 50%;
+        width: 5px;
+        height: 5px;
+        margin-top: -2.5px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 35%, #fde68a, #92400e);
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+        opacity: 0.75;
+        pointer-events: none;
+      }
+
+      .btn-secondary::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        width: 42%;
+        background: linear-gradient(90deg, transparent, rgba(253, 224, 150, 0.14), transparent);
+        transform: translateX(-140%) skewX(-24deg);
+        transition: transform 0.65s ease;
+        pointer-events: none;
       }
 
       .btn-secondary:hover {
-        border-color: var(--gold);
-        background: rgba(29, 38, 54, 0.96);
+        border-color: var(--gold-bright);
+      }
+
+      .btn-secondary:hover::after {
+        transform: translateX(260%) skewX(-24deg);
+      }
+
+      .btn-secondary:active {
+        box-shadow:
+          inset 0 1px 0 rgba(255, 238, 200, 0.14),
+          0 2px 0 #0d1016,
+          0 4px 10px rgba(0, 0, 0, 0.4);
       }
 
       .controls-hint {
@@ -413,21 +757,42 @@
         text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
       }
 
-      /* Modal Cards */
+      /* Modal Cards (Carved Stone + Stitched Leather Frame + Corner Brass Brackets) */
       .modal-card {
+        position: relative;
         width: 100%;
         max-width: 460px;
-        background: var(--panel);
-        border: 1px solid var(--border);
+        background-color: #161b24;
+        background-image:
+          var(--tex-leather),
+          linear-gradient(165deg, rgba(36, 30, 28, 0.96) 0%, rgba(16, 20, 28, 0.98) 100%);
+        background-size: 160px 160px, 100% 100%;
+        border: 2px solid rgba(214, 174, 104, 0.42);
         border-radius: 20px;
         padding: 22px;
-        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 236, 190, 0.2),
+          inset 0 0 0 6px rgba(10, 12, 18, 0.45),
+          0 26px 68px rgba(0, 0, 0, 0.82);
         display: flex;
         flex-direction: column;
         gap: 16px;
       }
 
+      .modal-card::before,
+      .wide-card::before {
+        content: '';
+        position: absolute;
+        inset: 7px;
+        border-radius: 13px;
+        border: 1px dashed rgba(230, 184, 92, 0.22);
+        pointer-events: none;
+        z-index: 1;
+      }
+
       .modal-head {
+        position: relative;
+        z-index: 2;
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -439,21 +804,28 @@
         font-size: 21px;
         font-weight: 700;
         margin: 0;
-        color: #ffffff;
+        color: #fdf6e7;
+        text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
       }
 
       .stats-grid {
+        position: relative;
+        z-index: 2;
         display: grid;
         grid-template-columns: repeat(2, 1fr);
         gap: 10px;
       }
 
       .stat-cell {
-        background: rgba(255, 255, 255, 0.04);
-        border: 1px solid rgba(255, 255, 255, 0.08);
+        position: relative;
+        background-color: #1b232e;
+        background-image: var(--tex-slate), linear-gradient(180deg, rgba(40, 50, 65, 0.85), rgba(18, 24, 33, 0.94));
+        background-size: 130px 130px, 100% 100%;
+        border: 1px solid rgba(214, 174, 104, 0.24);
         border-radius: 14px;
         padding: 12px;
         text-align: center;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -2px 6px rgba(0, 0, 0, 0.45);
       }
 
       .stat-label {
@@ -471,28 +843,39 @@
         font-variant-numeric: tabular-nums;
       }
 
-      /* Wide Modals (Shop + Leaderboard) */
+      /* Wide Modals (Shop + Quests + Leaderboard) */
       .wide-card {
+        position: relative;
         width: 100%;
-        max-width: 860px;
+        max-width: 880px;
         max-height: 90dvh;
-        background: var(--panel);
-        border: 1px solid var(--border);
+        background-color: #151a22;
+        background-image:
+          var(--tex-leather),
+          linear-gradient(170deg, rgba(35, 29, 27, 0.97) 0%, rgba(14, 18, 26, 0.99) 100%);
+        background-size: 170px 170px, 100% 100%;
+        border: 2px solid rgba(214, 174, 104, 0.45);
         border-radius: 20px;
         display: flex;
         flex-direction: column;
         overflow: hidden;
-        box-shadow: 0 26px 72px rgba(0, 0, 0, 0.78);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 236, 190, 0.22),
+          0 28px 76px rgba(0, 0, 0, 0.85);
       }
 
       .wide-header {
+        position: relative;
+        z-index: 2;
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 12px;
         padding: 16px 20px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        background: rgba(11, 15, 23, 0.65);
+        border-bottom: 1px solid rgba(230, 184, 92, 0.24);
+        background-color: #12161d;
+        background-image: var(--tex-slate), linear-gradient(180deg, rgba(28, 34, 46, 0.92), rgba(14, 18, 25, 0.96));
+        background-size: 150px 150px, 100% 100%;
       }
 
       .wide-sub {
@@ -502,27 +885,130 @@
       }
 
       .shop-grid {
+        position: relative;
+        z-index: 2;
         padding: 16px;
         overflow-y: auto;
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-        gap: 14px;
+        grid-template-columns: repeat(auto-fill, minmax(254px, 1fr));
+        gap: 15px;
         -webkit-overflow-scrolling: touch;
       }
 
       .skin-card {
-        background: rgba(255, 255, 255, 0.035);
-        border: 1px solid rgba(255, 255, 255, 0.1);
+        position: relative;
+        overflow: hidden;
+        background-color: #19202a;
+        background-image:
+          var(--tex-slate),
+          linear-gradient(165deg, rgba(38, 48, 64, 0.94) 0%, rgba(17, 22, 31, 0.98) 100%);
+        background-size: 150px 150px, 100% 100%;
+        border: 1.5px solid rgba(180, 155, 110, 0.34);
         border-radius: 16px;
-        padding: 12px;
+        padding: 13px;
         display: flex;
         flex-direction: column;
         gap: 9px;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 244, 214, 0.16),
+          inset 0 0 0 4px rgba(10, 13, 19, 0.45),
+          0 10px 24px rgba(0, 0, 0, 0.52);
+        transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .skin-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(115deg, transparent 22%, rgba(255, 242, 200, 0.08) 46%, transparent 66%);
+        background-size: 220% 220%;
+        animation: prismBorder 6.5s ease-in-out infinite;
+        pointer-events: none;
+      }
+
+      .skin-card.tier-bronze {
+        border-color: rgba(205, 145, 78, 0.48);
+        background-image:
+          var(--tex-slate),
+          linear-gradient(165deg, rgba(54, 42, 30, 0.9) 0%, rgba(20, 22, 28, 0.98) 100%);
+      }
+
+      .skin-card.tier-azure {
+        border-color: rgba(96, 175, 235, 0.5);
+        background-image:
+          var(--tex-slate),
+          linear-gradient(165deg, rgba(28, 48, 70, 0.92) 0%, rgba(15, 21, 31, 0.98) 100%);
+      }
+
+      .skin-card.tier-silver {
+        border-color: rgba(167, 243, 208, 0.52);
+        background-image:
+          var(--tex-silver),
+          linear-gradient(165deg, rgba(36, 54, 58, 0.92) 0%, rgba(16, 22, 28, 0.98) 100%);
+        background-blend-mode: soft-light, normal;
+      }
+
+      .skin-card.tier-royal {
+        border-color: rgba(251, 211, 125, 0.72);
+        background-image:
+          var(--tex-leather),
+          linear-gradient(155deg, rgba(66, 40, 20, 0.94) 0%, rgba(22, 18, 28, 0.98) 55%, rgba(58, 30, 16, 0.96) 100%);
+        box-shadow:
+          inset 0 1px 0 rgba(254, 240, 138, 0.32),
+          inset 0 0 0 4px rgba(18, 12, 6, 0.55),
+          0 12px 30px rgba(217, 119, 6, 0.24);
       }
 
       .skin-card.equipped {
-        border-color: var(--gold);
-        background: rgba(230, 184, 92, 0.09);
+        border-color: #fde68a;
+        box-shadow:
+          inset 0 1px 0 rgba(254, 249, 195, 0.42),
+          inset 0 0 0 4px rgba(120, 72, 12, 0.45),
+          0 0 0 1px rgba(251, 211, 125, 0.45),
+          0 14px 32px rgba(217, 119, 6, 0.3);
+      }
+
+      /* Pinned metallic crest / rivet clasp attached to top-right corner of card */
+      .card-clasp {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        z-index: 4;
+        width: 28px;
+        height: 28px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.65));
+        pointer-events: none;
+      }
+
+      .card-rivets {
+        position: absolute;
+        inset: 6px;
+        pointer-events: none;
+        z-index: 3;
+      }
+
+      .card-rivets::before,
+      .card-rivets::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 35%, #fde68a, #78350f);
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+        opacity: 0.78;
+      }
+
+      .card-rivets::before {
+        left: 0;
+      }
+
+      .card-rivets::after {
+        right: 0;
       }
 
       .skin-preview-wrap {
@@ -532,7 +1018,8 @@
         border-radius: 12px;
         overflow: hidden;
         background: linear-gradient(180deg, #1b283b 0%, #2b384a 65%, #1d222b 100%);
-        border: 1px solid rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(230, 184, 92, 0.28);
+        box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.6);
       }
 
       .skin-preview-canvas {
@@ -548,7 +1035,8 @@
         font-size: 11px;
         font-weight: 700;
         color: #f8f4ea;
-        background: rgba(12, 16, 24, 0.72);
+        background: rgba(12, 16, 24, 0.82);
+        border: 1px solid rgba(230, 184, 92, 0.3);
         padding: 3px 8px;
         border-radius: 7px;
       }
@@ -583,28 +1071,102 @@
         border-radius: 7px;
         background: rgba(125, 211, 252, 0.12);
         color: #bae6fd;
-        border: 1px solid rgba(125, 211, 252, 0.24);
+        border: 1px solid rgba(125, 211, 252, 0.26);
       }
 
       .skin-perk-tag.gold {
         background: rgba(230, 184, 92, 0.16);
         color: #fde68a;
-        border-color: rgba(230, 184, 92, 0.34);
+        border-color: rgba(230, 184, 92, 0.36);
       }
 
       .skin-perk-tag.shield {
         background: rgba(52, 211, 153, 0.14);
         color: #a7f3d0;
-        border-color: rgba(52, 211, 153, 0.32);
+        border-color: rgba(52, 211, 153, 0.34);
       }
 
       .skin-perk-tag.slow {
         background: rgba(196, 181, 253, 0.14);
         color: #ddd6fe;
-        border-color: rgba(196, 181, 253, 0.3);
+        border-color: rgba(196, 181, 253, 0.32);
+      }
+
+      .skin-meta-line {
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--gold-bright);
+        line-height: 1.35;
+      }
+
+      .upgrade-list {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding-top: 6px;
+        border-top: 1px solid rgba(230, 184, 92, 0.18);
+      }
+
+      .upgrade-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 12px;
+      }
+
+      .upgrade-info {
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+        min-width: 0;
+      }
+
+      .upgrade-name {
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      .upgrade-lvl {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .upgrade-btn {
+        position: relative;
+        overflow: hidden;
+        min-height: 32px;
+        padding: 4px 10px;
+        border-radius: 8px;
+        border: 1px solid rgba(243, 200, 110, 0.5);
+        background-color: #2c2112;
+        background-image: var(--tex-brass), linear-gradient(180deg, rgba(168, 112, 34, 0.45), rgba(74, 46, 14, 0.72));
+        background-blend-mode: soft-light, normal;
+        color: #fef3c7;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+        box-shadow: inset 0 1px 0 rgba(255, 240, 190, 0.28), 0 2px 0 #3f2406;
+      }
+
+      .upgrade-btn:active:not(:disabled) {
+        transform: translateY(1px);
+      }
+
+      .upgrade-btn:disabled {
+        opacity: 0.42;
+        cursor: default;
+        box-shadow: none;
       }
 
       .skin-action-btn {
+        position: relative;
+        overflow: hidden;
         margin-top: auto;
         min-height: 44px;
         border-radius: 11px;
@@ -617,34 +1179,172 @@
         justify-content: center;
         gap: 6px;
         font-variant-numeric: tabular-nums;
+        transition: transform 0.1s ease, box-shadow 0.12s ease;
       }
 
       .skin-action-btn.buy {
-        background: linear-gradient(135deg, #f3c86e, #d97706);
-        color: #1a1204;
+        background-color: #c88626;
+        background-image: var(--tex-brass), linear-gradient(135deg, #f8d882, #d47910);
+        background-blend-mode: soft-light, normal;
+        border-color: #fde68a;
+        color: #1f1303;
+        box-shadow: inset 0 1px 0 rgba(255, 250, 225, 0.5), 0 3px 0 #783e06;
+      }
+
+      .skin-action-btn.buy:not(:disabled)::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        width: 44%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 240, 0.45), transparent);
+        animation: sheenSweep 4.2s ease-in-out infinite;
+        pointer-events: none;
       }
 
       .skin-action-btn.buy:disabled {
         background: rgba(255, 255, 255, 0.08);
         color: rgba(255, 255, 255, 0.36);
         cursor: not-allowed;
+        box-shadow: none;
       }
 
       .skin-action-btn.select {
-        background: rgba(255, 255, 255, 0.1);
-        border-color: rgba(255, 255, 255, 0.22);
+        background-color: #1f2734;
+        background-image: var(--tex-slate), linear-gradient(180deg, rgba(55, 67, 86, 0.9), rgba(26, 32, 43, 0.96));
+        border-color: rgba(214, 174, 104, 0.42);
         color: #ffffff;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 3px 0 #0d1016;
       }
 
       .skin-action-btn.equipped {
-        background: rgba(230, 184, 92, 0.18);
-        border-color: var(--gold);
-        color: var(--gold-bright);
+        background-color: #362511;
+        background-image: var(--tex-leather), linear-gradient(180deg, rgba(168, 114, 34, 0.34), rgba(82, 50, 14, 0.46));
+        border-color: var(--gold-bright);
+        color: #fef3c7;
         cursor: default;
+        box-shadow: inset 0 1px 0 rgba(254, 240, 138, 0.28);
+      }
+
+      /* Quests Modal */
+      .quest-list {
+        position: relative;
+        z-index: 2;
+        padding: 16px 20px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        overflow-y: auto;
+      }
+
+      .quest-item {
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 14px 15px 14px 20px;
+        border-radius: 14px;
+        background-color: #1b222c;
+        background-image: var(--tex-slate), linear-gradient(170deg, rgba(44, 52, 66, 0.92), rgba(20, 24, 32, 0.96));
+        background-size: 140px 140px, 100% 100%;
+        border: 1px solid rgba(214, 174, 104, 0.32);
+        box-shadow: inset 0 1px 0 rgba(255, 244, 214, 0.14), 0 6px 16px rgba(0, 0, 0, 0.42);
+      }
+
+      /* Brass nail pin attached to left side of each quest tablet */
+      .quest-item::before {
+        content: '';
+        position: absolute;
+        left: 8px;
+        top: 50%;
+        width: 7px;
+        height: 7px;
+        margin-top: -3.5px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 35%, #fde68a, #78350f);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+      }
+
+      .quest-main {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .quest-title {
+        font-size: 14px;
+        font-weight: 700;
+        color: #ffffff;
+      }
+
+      .quest-meta {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .quest-track {
+        width: 100%;
+        height: 6px;
+        border-radius: 99px;
+        background: rgba(255, 255, 255, 0.1);
+        overflow: hidden;
+      }
+
+      .quest-fill {
+        height: 100%;
+        border-radius: 99px;
+        background: linear-gradient(90deg, #e6b85c, #34d399);
+      }
+
+      .quest-btn {
+        position: relative;
+        overflow: hidden;
+        min-height: 40px;
+        padding: 8px 14px;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 700;
+        white-space: nowrap;
+        cursor: default;
+      }
+
+      .quest-btn.claimable {
+        background-color: #c88626;
+        background-image: var(--tex-brass), linear-gradient(135deg, #f8d882, #d47910);
+        background-blend-mode: soft-light, normal;
+        border-color: #fde68a;
+        color: #1a1204;
+        cursor: pointer;
+        box-shadow: inset 0 1px 0 rgba(255, 250, 225, 0.5), 0 3px 0 #783e06;
+      }
+
+      .quest-btn.claimable::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        width: 45%;
+        background: linear-gradient(90deg, transparent, rgba(255, 252, 235, 0.45), transparent);
+        animation: sheenSweep 3.4s ease-in-out infinite;
+        pointer-events: none;
+      }
+
+      .quest-btn.done {
+        border-color: rgba(52, 211, 153, 0.38);
+        color: #6ee7b7;
       }
 
       /* Leaderboard Body */
       .lb-body {
+        position: relative;
+        z-index: 2;
         padding: 16px 20px 20px;
         overflow-y: auto;
         display: flex;
@@ -659,10 +1359,13 @@
         align-items: center;
         justify-content: space-between;
         gap: 10px;
-        padding: 12px 14px;
+        padding: 13px 15px;
         border-radius: 14px;
-        background: rgba(255, 255, 255, 0.04);
-        border: 1px solid rgba(255, 255, 255, 0.1);
+        background-color: #1a212b;
+        background-image: var(--tex-slate), linear-gradient(180deg, rgba(40, 49, 64, 0.92), rgba(20, 25, 34, 0.96));
+        background-size: 140px 140px, 100% 100%;
+        border: 1px solid rgba(214, 174, 104, 0.32);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
       }
 
       .nick-form {
@@ -677,8 +1380,8 @@
         height: 40px;
         padding: 0 12px;
         border-radius: 10px;
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        background: rgba(10, 14, 20, 0.78);
+        border: 1px solid rgba(214, 174, 104, 0.32);
+        background: rgba(10, 14, 20, 0.85);
         color: #ffffff;
         font-family: var(--font-body);
         font-size: 14px;
@@ -689,7 +1392,7 @@
 
       .nick-input:focus {
         outline: none;
-        border-color: var(--gold);
+        border-color: var(--gold-bright);
       }
 
       .btn-sm {
@@ -702,23 +1405,46 @@
       .lb-table {
         display: flex;
         flex-direction: column;
-        gap: 6px;
+        gap: 7px;
       }
 
       .lb-row {
+        position: relative;
+        overflow: hidden;
         display: grid;
         grid-template-columns: 44px 1fr auto;
         align-items: center;
         gap: 12px;
         padding: 11px 14px;
         border-radius: 12px;
-        background: rgba(255, 255, 255, 0.03);
-        border: 1px solid rgba(255, 255, 255, 0.07);
+        background-color: #19202a;
+        background-image: var(--tex-slate), linear-gradient(180deg, rgba(35, 43, 56, 0.9), rgba(18, 22, 30, 0.96));
+        background-size: 140px 140px, 100% 100%;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      }
+
+      .lb-row:nth-child(1) {
+        background-image: var(--tex-brass), linear-gradient(135deg, rgba(168, 118, 32, 0.34), rgba(44, 30, 12, 0.94));
+        background-blend-mode: soft-light, normal;
+        border-color: rgba(253, 224, 71, 0.62);
+      }
+
+      .lb-row:nth-child(2) {
+        background-image: var(--tex-silver), linear-gradient(135deg, rgba(148, 163, 184, 0.25), rgba(30, 38, 48, 0.95));
+        background-blend-mode: soft-light, normal;
+        border-color: rgba(203, 213, 225, 0.45);
+      }
+
+      .lb-row:nth-child(3) {
+        background-image: var(--tex-brass), linear-gradient(135deg, rgba(180, 100, 50, 0.28), rgba(36, 24, 18, 0.95));
+        background-blend-mode: soft-light, normal;
+        border-color: rgba(217, 155, 102, 0.45);
       }
 
       .lb-row.me {
-        background: rgba(230, 184, 92, 0.13);
-        border-color: rgba(230, 184, 92, 0.45);
+        border-color: var(--gold-bright);
+        box-shadow: inset 0 1px 0 rgba(253, 230, 138, 0.3), 0 0 14px rgba(230, 184, 92, 0.2);
       }
 
       .lb-rank {
@@ -731,15 +1457,15 @@
       }
 
       .lb-row:nth-child(1) .lb-rank {
-        color: #fbd37d;
+        color: #fef08a;
       }
 
       .lb-row:nth-child(2) .lb-rank {
-        color: #cbd5e1;
+        color: #e2e8f0;
       }
 
       .lb-row:nth-child(3) .lb-rank {
-        color: #d99b66;
+        color: #fdba74;
       }
 
       .lb-player {
@@ -825,6 +1551,18 @@
               <span id="hudCoins">0</span>
             </div>
 
+            <button class="icon-btn" id="btnMusic" aria-label="Музыка" title="Музыка">
+              <svg id="iconMusicOn" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18V5l12-2v13"></path>
+                <circle cx="6" cy="18" r="3"></circle>
+                <circle cx="18" cy="16" r="3"></circle>
+              </svg>
+              <svg id="iconMusicOff" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none" aria-hidden="true">
+                <path d="M9 18V5l12-2v13"></path>
+                <line x1="2" y1="2" x2="22" y2="22"></line>
+              </svg>
+            </button>
+
             <button class="icon-btn" id="btnMute" aria-label="Звук" title="Звук">
               <svg id="iconSoundOn" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
@@ -838,6 +1576,21 @@
               </svg>
             </button>
 
+            <button class="icon-btn" id="btnFullscreen" aria-label="Полный экран" title="Полный экран">
+              <svg id="iconFsEnter" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <polyline points="9 21 3 21 3 15"></polyline>
+                <line x1="21" y1="3" x2="14" y2="10"></line>
+                <line x1="3" y1="21" x2="10" y2="14"></line>
+              </svg>
+              <svg id="iconFsExit" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fbd37d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none" aria-hidden="true">
+                <polyline points="4 14 10 14 10 20"></polyline>
+                <polyline points="20 10 14 10 14 4"></polyline>
+                <line x1="14" y1="10" x2="21" y2="3"></line>
+                <line x1="3" y1="21" x2="10" y2="14"></line>
+              </svg>
+            </button>
+
             <button class="icon-btn" id="btnPause" aria-label="Пауза" title="Пауза">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <rect x="6" y="4" width="4" height="16" rx="1"></rect>
@@ -847,19 +1600,50 @@
           </div>
         </div>
 
+        <div class="boss-bar" id="bossHudBar">
+          <div class="boss-bar-head">
+            <span class="boss-bar-name" id="bossHudName">Босс неба</span>
+            <span class="boss-bar-hp" id="bossHudHp">HP 180 / 180</span>
+          </div>
+          <div class="boss-bar-track">
+            <div class="boss-bar-fill" id="bossHudFill"></div>
+          </div>
+        </div>
+
         <div class="hud-bottom">
-          <div class="jump-dots">
-            <span>Крылья</span>
-            <span class="jump-pip on" id="pipJump1"></span>
-            <span class="jump-pip on" id="pipJump2"></span>
+          <div class="hud-bottom-left">
+            <div class="jump-dots">
+              <span>Крылья</span>
+              <span class="jump-pip on" id="pipJump1"></span>
+              <span class="jump-pip on" id="pipJump2"></span>
+              <span class="glide-tag" id="hudGlideTag">· Парение</span>
+            </div>
+            <div class="breath-box">
+              <div class="breath-head">
+                <span id="hudBreathName">Дыхание</span>
+                <span class="breath-pct" id="hudBreathPct">100%</span>
+              </div>
+              <div class="breath-track">
+                <div class="breath-fill" id="hudBreathFill"></div>
+              </div>
+            </div>
           </div>
 
-          <button class="dive-btn" id="btnDive" aria-label="Пике вниз">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="6 9 12 15 18 9"></polyline>
-            </svg>
-            <span>Пике</span>
-          </button>
+          <div class="hud-bottom-right">
+            <button class="breath-btn ready" id="btnBreath" aria-label="Дыхание стихии">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2c1 4-2 6-2 10a4 4 0 0 0 8 0c0-3-2-5-2-8 3 2 5 5 5 9a9 9 0 1 1-18 0c0-4 2-7 5-9 0 2 1 3 2 4"></path>
+              </svg>
+              <span>Дыхание</span>
+            </button>
+
+            <button class="dive-btn" id="btnDive" aria-label="Пике вниз">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+              <span>Пике</span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -887,15 +1671,17 @@
               </text>
             </svg>
             <p class="title-sub">
-              Парите над горными хребтами, пролетайте сквозь воздушные кольца, открывайте драконов разного размера и соревнуйтесь по дистанции с реальными игроками.
+              Парите в потоках ветра, жгите преграды стихийным дыханием, побеждайте боссов неба каждые 500 м и соревнуйтесь с реальными игроками.
             </p>
           </div>
 
           <div class="title-actions">
             <button class="btn btn-primary" id="btnStart">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <polygon points="6 4 20 12 6 20 6 4"></polygon>
-              </svg>
+              <span class="btn-clasp">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 2L14.8 7.5L21 8.4L16.5 12.8L17.6 19L12 16L6.4 19L7.5 12.8L3 8.4L9.2 7.5L12 2Z" fill="#1f1303" stroke="#fff7d6" stroke-width="1.2" />
+                </svg>
+              </span>
               <span>Отправиться в полёт</span>
             </button>
 
@@ -903,18 +1689,29 @@
               <button class="btn btn-secondary" id="btnTitleShop">
                 <span>Гнездо драконов</span>
               </button>
+              <button class="btn btn-secondary" id="btnTitleQuests">
+                <span id="titleQuestsLabel">Задания</span>
+              </button>
               <button class="btn btn-secondary" id="btnTitleLeaderboard">
                 <span>Лидеры</span>
               </button>
             </div>
 
-            <button class="btn btn-secondary" style="width: 100%; min-height: 44px; font-size: 13px" id="btnTitleSound">
-              <span id="titleSoundLabel">Звук: включён</span>
-            </button>
+            <div class="btn-row">
+              <button class="btn btn-secondary" style="min-height: 44px; font-size: 13px" id="btnTitleSound">
+                <span id="titleSoundLabel">Звук: вкл</span>
+              </button>
+              <button class="btn btn-secondary" style="min-height: 44px; font-size: 13px" id="btnTitleMusic">
+                <span id="titleMusicLabel">Музыка: вкл</span>
+              </button>
+              <button class="btn btn-secondary" style="min-height: 44px; font-size: 13px" id="btnTitleFullscreen">
+                <span id="titleFsLabel">Экран: авто</span>
+              </button>
+            </div>
 
             <div class="controls-hint">
-              Телефон: тап — прыжок и двойной прыжок · свайп вниз — пике<br />
-              ПК: Пробел / W / Вверх — прыжок · S / Вниз — пике · Esc — пауза
+              Телефон: тап — прыжок · удержание — парение · свайп вниз — пике · кнопка «Дыхание»<br />
+              ПК: Пробел / W — прыжок и парение · S — пике · E / Shift / ПКМ — дыхание
             </div>
           </div>
         </div>
@@ -937,9 +1734,11 @@
           <button class="btn btn-primary" id="btnResume">Продолжить полёт</button>
           <div class="btn-row">
             <button class="btn btn-secondary" id="btnPauseShop">Драконы</button>
+            <button class="btn btn-secondary" id="btnPauseQuests">Задания</button>
             <button class="btn btn-secondary" id="btnPauseLb">Лидеры</button>
           </div>
           <div class="btn-row">
+            <button class="btn btn-secondary" id="btnPauseMusic">Музыка</button>
             <button class="btn btn-secondary" id="btnPauseRestart">Заново</button>
             <button class="btn btn-secondary" id="btnPauseMenu">В меню</button>
           </div>
@@ -973,12 +1772,14 @@
             </div>
           </div>
 
+          <div id="overCombatSummary" class="inline-note" style="text-align: center; color: #dbe2ed"></div>
           <div id="overCloudStatus" class="inline-note" style="text-align: center"></div>
 
           <button class="btn btn-primary" id="btnRetry">Лететь снова</button>
           <div class="btn-row">
             <button class="btn btn-secondary" id="btnOverShop">Драконы</button>
-            <button class="btn btn-secondary" id="btnOverLb">Таблица лидеров</button>
+            <button class="btn btn-secondary" id="btnOverQuests">Задания</button>
+            <button class="btn btn-secondary" id="btnOverLb">Лидеры</button>
             <button class="btn btn-secondary" id="btnOverMenu">Меню</button>
           </div>
         </div>
@@ -990,7 +1791,7 @@
           <div class="wide-header">
             <div>
               <h2 class="modal-title" style="font-size: 20px">Гнездо драконов</h2>
-              <div class="wide-sub">Разные размеры, реалистичная анатомия крыльев и особые умения</div>
+              <div class="wide-sub">Разные размеры, стихийное дыхание и индивидуальная прокачка до 5 уровня</div>
             </div>
             <div style="display: flex; align-items: center; gap: 10px">
               <div class="coin-pill">
@@ -1010,6 +1811,35 @@
           </div>
 
           <div class="shop-grid" id="shopGrid"></div>
+        </div>
+      </div>
+
+      <!-- Quests Modal -->
+      <div class="overlay hidden" id="questsOverlay">
+        <div class="wide-card" style="max-width: 620px" role="dialog" aria-modal="true" aria-label="Задания неба">
+          <div class="wide-header">
+            <div>
+              <h2 class="modal-title" style="font-size: 20px">Задания неба</h2>
+              <div class="wide-sub">Поручения с наградой золотом · обновляются каждый день и после всей серии</div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px">
+              <div class="coin-pill">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9.5" fill="#d97706" stroke="#fbd37d" stroke-width="1.8" />
+                  <circle cx="12" cy="12" r="5.5" fill="#fde68a" />
+                </svg>
+                <span id="questsCoins">0</span>
+              </div>
+              <button class="icon-btn" id="btnCloseQuests" aria-label="Закрыть задания">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="quest-list" id="questsList"></div>
         </div>
       </div>
 
@@ -1046,6 +1876,8 @@
         GoogleAuthProvider,
         onAuthStateChanged,
         signInWithPopup,
+        signInWithRedirect,
+        getRedirectResult,
         signOut,
       } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js';
       import {
@@ -1067,9 +1899,148 @@
         'use strict';
 
         // ============================================================
-        // 1. LOCAL SAVE (COINS, UNLOCKS, LOCAL BEST DISTANCE)
+        // 0. PROCEDURAL REAL MATERIAL TEXTURES (LEATHER, SLATE, BRASS, SILVER)
+        // ============================================================
+        function initMaterialTextures() {
+          const makeTex = (size, drawFn) => {
+            const c = document.createElement('canvas');
+            c.width = size;
+            c.height = size;
+            const g = c.getContext('2d');
+            if (!g) return 'none';
+            drawFn(g, size);
+            return `url("${c.toDataURL('image/png')}")`;
+          };
+
+          // Tanned dark dragon-hide / stitched leather grain
+          const texLeather = makeTex(140, (g, s) => {
+            g.fillStyle = '#1b1615';
+            g.fillRect(0, 0, s, s);
+            for (let i = 0; i < 650; i++) {
+              const x = Math.random() * s;
+              const y = Math.random() * s;
+              const r = 1 + Math.random() * 2.8;
+              g.fillStyle = i % 2 === 0 ? 'rgba(255, 225, 190, 0.032)' : 'rgba(0, 0, 0, 0.22)';
+              g.beginPath();
+              g.ellipse(x, y, r * 1.2, r * 0.8, Math.random() * Math.PI, 0, Math.PI * 2);
+              g.fill();
+            }
+            g.strokeStyle = 'rgba(0, 0, 0, 0.16)';
+            g.lineWidth = 0.7;
+            for (let i = 0; i < 28; i++) {
+              const x = Math.random() * s;
+              const y = Math.random() * s;
+              g.beginPath();
+              g.moveTo(x, y);
+              g.quadraticCurveTo(x + 12, y + (Math.random() - 0.5) * 14, x + 26, y + (Math.random() - 0.5) * 8);
+              g.stroke();
+            }
+          });
+
+          // Carved Alpine Basalt / Slate Stone grain
+          const texSlate = makeTex(140, (g, s) => {
+            g.fillStyle = '#1a222d';
+            g.fillRect(0, 0, s, s);
+            for (let i = 0; i < 900; i++) {
+              const x = Math.random() * s;
+              const y = Math.random() * s;
+              const w = 1 + Math.random() * 3.2;
+              g.fillStyle = i % 3 === 0 ? 'rgba(220, 232, 248, 0.035)' : 'rgba(6, 9, 15, 0.18)';
+              g.fillRect(x, y, w, 1.2);
+            }
+            g.strokeStyle = 'rgba(255, 255, 255, 0.03)';
+            g.lineWidth = 1;
+            for (let i = 0; i < 16; i++) {
+              const y = (i / 16) * s + Math.random() * 4;
+              g.beginPath();
+              g.moveTo(0, y);
+              g.lineTo(s, y + (Math.random() - 0.5) * 6);
+              g.stroke();
+            }
+          });
+
+          // Brushed Hammered Brass / Gold
+          const texBrass = makeTex(128, (g, s) => {
+            g.fillStyle = '#b97e24';
+            g.fillRect(0, 0, s, s);
+            for (let y = 0; y < s; y++) {
+              const alpha = 0.03 + Math.random() * 0.07;
+              g.fillStyle = y % 2 === 0 ? `rgba(255, 248, 210, ${alpha})` : `rgba(80, 40, 6, ${alpha})`;
+              g.fillRect(0, y, s, 1);
+            }
+            for (let i = 0; i < 45; i++) {
+              const x = Math.random() * s;
+              const y = Math.random() * s;
+              const r = 4 + Math.random() * 9;
+              const rg = g.createRadialGradient(x, y, 0, x, y, r);
+              rg.addColorStop(0, 'rgba(255, 245, 200, 0.09)');
+              rg.addColorStop(1, 'rgba(0, 0, 0, 0)');
+              g.fillStyle = rg;
+              g.beginPath();
+              g.arc(x, y, r, 0, Math.PI * 2);
+              g.fill();
+            }
+          });
+
+          // Brushed Alpine Silver / Steel
+          const texSilver = makeTex(128, (g, s) => {
+            g.fillStyle = '#64748b';
+            g.fillRect(0, 0, s, s);
+            for (let y = 0; y < s; y++) {
+              const alpha = 0.03 + Math.random() * 0.06;
+              g.fillStyle = y % 2 === 0 ? `rgba(248, 250, 252, ${alpha})` : `rgba(15, 23, 42, ${alpha})`;
+              g.fillRect(0, y, s, 1);
+            }
+          });
+
+          const rootStyle = document.documentElement.style;
+          rootStyle.setProperty('--tex-leather', texLeather);
+          rootStyle.setProperty('--tex-slate', texSlate);
+          rootStyle.setProperty('--tex-brass', texBrass);
+          rootStyle.setProperty('--tex-silver', texSilver);
+        }
+        initMaterialTextures();
+
+        // ============================================================
+        // 1. LOCAL SAVE (COINS, UNLOCKS, UPGRADES, QUESTS, BEST)
         // ============================================================
         const SAVE_KEY = 'sky_sovereign_dragons_v2';
+
+        function todayKey() {
+          const d = new Date();
+          return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+
+        const QUEST_POOL = [
+          { type: 'dist', title: 'Покоритель хребтов', desc: 'Пролететь {t} м за забеги', targets: [450, 900, 1600], rewards: [55, 95, 160] },
+          { type: 'rings', title: 'Мастер ветра', desc: 'Пройти сквозь {t} комбо-колец', targets: [4, 9, 15], rewards: [50, 85, 140] },
+          { type: 'destroy', title: 'Огненная просека', desc: 'Разрушить {t} преград дыханием', targets: [5, 12, 22], rewards: [60, 100, 155] },
+          { type: 'updraft', title: 'Поток высот', desc: 'Поймать {t} восходящих потоков', targets: [4, 8, 14], rewards: [50, 80, 130] },
+          { type: 'boss', title: 'Гроза небес', desc: 'Победить {t} босса неба', targets: [1, 2, 3], rewards: [95, 165, 240] },
+        ];
+
+        function buildFreshQuests(series = 1) {
+          const tier = Math.min(2, Math.max(0, series - 1));
+          const pool = [...QUEST_POOL].sort(() => Math.random() - 0.5).slice(0, 3);
+          return {
+            dayKey: todayKey(),
+            series,
+            items: pool.map((tpl, idx) => {
+              const target = tpl.targets[tier];
+              const reward = tpl.rewards[tier];
+              return {
+                id: `${Date.now()}_${idx}`,
+                type: tpl.type,
+                title: tpl.title,
+                desc: tpl.desc.replace('{t}', String(target)),
+                target,
+                progress: 0,
+                reward,
+                claimed: false,
+              };
+            }),
+          };
+        }
 
         const DEFAULT_SAVE = {
           coins: 0,
@@ -1078,13 +2049,45 @@
           selected: 'leaf_drake',
           nickname: '',
           muted: false,
+          musicMuted: false,
+          upgrades: {},
+          quests: null,
+          stats: { totalBosses: 0, totalDestroyed: 0 },
         };
+
+        function sanitizeUpgrades(raw) {
+          const clean = {};
+          if (raw && typeof raw === 'object') {
+            for (const [k, v] of Object.entries(raw)) {
+              if (v && typeof v === 'object') {
+                clean[k] = {
+                  breath: Math.min(5, Math.max(0, Math.floor(v.breath || 0))),
+                  agility: Math.min(5, Math.max(0, Math.floor(v.agility || 0))),
+                  fortune: Math.min(5, Math.max(0, Math.floor(v.fortune || 0))),
+                };
+              }
+            }
+          }
+          return clean;
+        }
 
         function loadSave() {
           try {
             const raw = localStorage.getItem(SAVE_KEY);
-            if (!raw) return { ...DEFAULT_SAVE, unlocked: ['leaf_drake'] };
+            if (!raw) {
+              return {
+                ...DEFAULT_SAVE,
+                unlocked: ['leaf_drake'],
+                upgrades: {},
+                quests: buildFreshQuests(1),
+                stats: { totalBosses: 0, totalDestroyed: 0 },
+              };
+            }
             const p = JSON.parse(raw);
+            let quests = p.quests && Array.isArray(p.quests.items) && p.quests.items.length === 3 ? p.quests : null;
+            if (!quests || quests.dayKey !== todayKey()) {
+              quests = buildFreshQuests(1);
+            }
             return {
               coins: typeof p.coins === 'number' && p.coins >= 0 ? Math.floor(p.coins) : 0,
               bestDistance: typeof p.bestDistance === 'number' && p.bestDistance >= 0 ? Math.floor(p.bestDistance) : 0,
@@ -1094,9 +2097,22 @@
               selected: typeof p.selected === 'string' ? p.selected : 'leaf_drake',
               nickname: typeof p.nickname === 'string' ? p.nickname : '',
               muted: Boolean(p.muted),
+              musicMuted: Boolean(p.musicMuted),
+              upgrades: sanitizeUpgrades(p.upgrades),
+              quests,
+              stats: {
+                totalBosses: Math.max(0, Math.floor(p.stats?.totalBosses || 0)),
+                totalDestroyed: Math.max(0, Math.floor(p.stats?.totalDestroyed || 0)),
+              },
             };
           } catch {
-            return { ...DEFAULT_SAVE, unlocked: ['leaf_drake'] };
+            return {
+              ...DEFAULT_SAVE,
+              unlocked: ['leaf_drake'],
+              upgrades: {},
+              quests: buildFreshQuests(1),
+              stats: { totalBosses: 0, totalDestroyed: 0 },
+            };
           }
         }
 
@@ -1109,6 +2125,38 @@
         }
 
         const save = loadSave();
+
+        function getDragonUpgrades(dragonId) {
+          const u = save.upgrades[dragonId];
+          return {
+            breath: Math.min(5, Math.max(0, u?.breath || 0)),
+            agility: Math.min(5, Math.max(0, u?.agility || 0)),
+            fortune: Math.min(5, Math.max(0, u?.fortune || 0)),
+          };
+        }
+
+        function getUpgradeCost(stat, lvl) {
+          const base = [55, 95, 145, 210, 290][lvl] || 999;
+          if (stat === 'fortune') return base + 15;
+          if (stat === 'breath') return base + 5;
+          return base;
+        }
+
+        function addQuestProgress(type, amount) {
+          if (!save.quests || !Array.isArray(save.quests.items) || amount <= 0) return;
+          let newlyCompleted = null;
+          for (const q of save.quests.items) {
+            if (q.type === type && !q.claimed && q.progress < q.target) {
+              q.progress = Math.min(q.target, q.progress + amount);
+              if (q.progress >= q.target) newlyCompleted = q;
+            }
+          }
+          if (newlyCompleted) {
+            showBanner(`Задание выполнено: ${newlyCompleted.title}`);
+            sfx.questReady();
+          }
+          syncQuestButtonBadge();
+        }
 
         // ============================================================
         // 2. DRAGON ROSTER (9 RADICALLY DIFFERENT SIZES & ANATOMIES)
@@ -1123,6 +2171,7 @@
             desc: 'Миниатюрный юркий дрейк с рогами-ветвями, мшистой чешуёй и крыльями-листьями. Малый размер облегчает уклонение.',
             cost: 0,
             perks: { magnet: false, shield: false, slow: false, x2: false, ringBonus: false },
+            element: { name: 'Изумрудный жар', core: '#ecfccb', mid: '#84cc16', outer: '#15803d', glow: 'rgba(132, 204, 22, 0.55)', kind: 'flame' },
           },
           {
             id: 'sand_swift',
@@ -1133,6 +2182,7 @@
             desc: 'Тонкий пустынный ящер с узкой головой и длинными стрижиными крыльями. Притягивает золотые монеты.',
             cost: 110,
             perks: { magnet: true, shield: false, slow: false, x2: false, ringBonus: false },
+            element: { name: 'Песчаный вихрь', core: '#fef3c7', mid: '#f59e0b', outer: '#0d9488', glow: 'rgba(245, 158, 11, 0.5)', kind: 'wind' },
           },
           {
             id: 'cliff_wyvern',
@@ -1143,6 +2193,7 @@
             desc: 'Крепкий горный дракон с роговой короной, широкими кожаными крыльями и усиленной наградой за воздушные кольца.',
             cost: 200,
             perks: { magnet: false, shield: false, slow: false, x2: false, ringBonus: true },
+            element: { name: 'Огненное пламя', core: '#fef9c3', mid: '#f97316', outer: '#dc2626', glow: 'rgba(249, 115, 22, 0.62)', kind: 'flame' },
           },
           {
             id: 'storm_falcon',
@@ -1153,6 +2204,7 @@
             desc: 'Обтекаемый охотник грозовых вершин с соколиным крылом и гребнем. Замедляет поток ветра и препятствий.',
             cost: 310,
             perks: { magnet: false, shield: false, slow: true, x2: false, ringBonus: false },
+            element: { name: 'Грозовой разряд', core: '#f0f9ff', mid: '#38bdf8', outer: '#1d4ed8', glow: 'rgba(56, 189, 248, 0.6)', kind: 'lightning' },
           },
           {
             id: 'sky_lung',
@@ -1163,6 +2215,7 @@
             desc: 'Бескрылый восточный дракон с гибкой волной тела, оленьими рогами, усами и жемчужиной удачи. Удваивает монеты.',
             cost: 430,
             perks: { magnet: false, shield: false, slow: false, x2: true, ringBonus: false },
+            element: { name: 'Небесный жар', core: '#fef08a', mid: '#fb923c', outer: '#10b981', glow: 'rgba(251, 146, 60, 0.56)', kind: 'flame' },
           },
           {
             id: 'frost_wyrm',
@@ -1173,6 +2226,7 @@
             desc: 'Могучий северный дракон с меховым воротником и ледяными шипами. Притягивает монеты и замедляет время.',
             cost: 560,
             perks: { magnet: true, shield: false, slow: true, x2: false, ringBonus: false },
+            element: { name: 'Ледяной луч', core: '#ffffff', mid: '#7dd3fc', outer: '#0284c7', glow: 'rgba(125, 211, 252, 0.62)', kind: 'frost' },
           },
           {
             id: 'bone_lord',
@@ -1183,6 +2237,7 @@
             desc: 'Древний скелет-виверн с позвонками, открытой грудной клеткой и рваными крыльями. Защищён щитом на 1 удар.',
             cost: 720,
             perks: { magnet: false, shield: true, slow: false, x2: false, ringBonus: false },
+            element: { name: 'Пламя душ', core: '#ecfdf5', mid: '#34d399', outer: '#065f46', glow: 'rgba(52, 211, 153, 0.58)', kind: 'flame' },
           },
           {
             id: 'magma_titan',
@@ -1193,6 +2248,7 @@
             desc: 'Массивный ящер в треснувшей базальтовой броне с магмой в швах и булавой на хвосте. Щит + удвоение монет.',
             cost: 920,
             perks: { magnet: false, shield: true, slow: false, x2: true, ringBonus: false },
+            element: { name: 'Лавовый поток', core: '#fef08a', mid: '#ea580c', outer: '#991b1b', glow: 'rgba(234, 88, 12, 0.68)', kind: 'flame' },
           },
           {
             id: 'gold_emperor',
@@ -1203,6 +2259,7 @@
             desc: 'Величественный владыка вершин с двойными золотыми крыльями и короной рогов. Сочетает все боевые умения.',
             cost: 1300,
             perks: { magnet: true, shield: true, slow: true, x2: true, ringBonus: true },
+            element: { name: 'Царское пламя', core: '#ffffff', mid: '#fde047', outer: '#d97706', glow: 'rgba(253, 224, 71, 0.68)', kind: 'flame' },
           },
         ];
 
@@ -1253,56 +2310,96 @@
           throw new Error(JSON.stringify(errInfo));
         }
 
-        async function initFirebase() {
-          if (window.location.protocol === 'file:') {
-            fbUnavailableReason =
-              'Таблица лидеров работает при запуске через сервер (например, Live Server в VS Code или сайт). Прогресс монет и драконов сохранён локально.';
-            return;
-          }
-          try {
-            const resp = await fetch('/firebase-applet-config.json');
-            if (!resp.ok) throw new Error('Config not found');
-            const cfg = await resp.json();
-            const app = initializeApp(cfg);
-            fbAuth = getAuth(app);
-            fbDb = getFirestore(app, cfg.firestoreDatabaseId);
-            fbProvider = new GoogleAuthProvider();
+        const EMBEDDED_FIREBASE_CONFIG = {
+          projectId: 'applied-lattice-8tpdm',
+          appId: '1:965505258541:web:679609457bc3ecf29dd4a4',
+          apiKey: 'AIzaSyDvDvXE-1il5SpKCMSJ_PD3Hh8UcMF528c',
+          authDomain: 'applied-lattice-8tpdm.firebaseapp.com',
+          firestoreDatabaseId: 'ai-studio-101d55c9-658f-4d5f-a80c-300f549e928b',
+          storageBucket: 'applied-lattice-8tpdm.firebasestorage.app',
+          messagingSenderId: '965505258541',
+        };
 
-            // Connectivity validation check
+        let fbInitPromise = null;
+        let fbAuthErrorMsg = '';
+
+        async function resolveFirebaseConfig() {
+          const urls = ['./firebase-applet-config.json', '/firebase-applet-config.json'];
+          for (const url of urls) {
             try {
-              await getDocFromServer(doc(fbDb, 'test', 'connection'));
-            } catch (err) {
-              if (err instanceof Error && err.message.includes('the client is offline')) {
-                console.error('Please check your Firebase configuration.');
+              const resp = await fetch(url, { cache: 'no-store' });
+              if (resp.ok) {
+                const json = await resp.json();
+                if (json && json.projectId && json.apiKey) return json;
               }
+            } catch {
+              // Fall back cleanly to next candidate / embedded public config
             }
-
-            onAuthStateChanged(fbAuth, async (user) => {
-              fbUser = user;
-              if (user) {
-                if (!save.nickname) {
-                  const base = (user.displayName || 'Пилот').replace(/\s+/g, ' ').trim().slice(0, 18);
-                  save.nickname = base.length >= 2 ? base : 'Драконьер';
-                  persistSave();
-                }
-                await fetchMyCloudRecord();
-                // Sync local best if already higher
-                if (save.bestDistance > 0 && (!myCloudRecord || save.bestDistance > myCloudRecord.bestDistance)) {
-                  await submitCloudRecord(save.bestDistance, save.selected);
-                }
-              } else {
-                myCloudRecord = null;
-              }
-              if (!leaderboardOverlay.classList.contains('hidden')) {
-                renderLeaderboardUI();
-              }
-            });
-
-            fbReady = true;
-          } catch {
-            fbUnavailableReason =
-              'Не удалось подключиться к облачной базе. Локальная игра и магазин работают без ограничений.';
           }
+          return EMBEDDED_FIREBASE_CONFIG;
+        }
+
+        function initFirebase() {
+          if (fbInitPromise) return fbInitPromise;
+          fbInitPromise = (async () => {
+            if (window.location.protocol === 'file:') {
+              fbUnavailableReason =
+                'Таблица лидеров работает при открытии по HTTPS/HTTP (через сайт, GitHub Pages или Live Server). Локальная игра и магазин работают без ограничений.';
+              return;
+            }
+            try {
+              const cfg = await resolveFirebaseConfig();
+              const app = initializeApp(cfg);
+              fbAuth = getAuth(app);
+              fbDb = getFirestore(app, cfg.firestoreDatabaseId);
+              fbProvider = new GoogleAuthProvider();
+              fbProvider.setCustomParameters({ prompt: 'select_account' });
+
+              // Complete redirect sign-in on mobile browsers if popup fell back to redirect
+              try {
+                await getRedirectResult(fbAuth);
+              } catch (redErr) {
+                console.warn('Redirect sign-in note:', redErr?.code || redErr);
+              }
+
+              // Connectivity validation check
+              try {
+                await getDocFromServer(doc(fbDb, 'test', 'connection'));
+              } catch (err) {
+                if (err instanceof Error && err.message.includes('the client is offline')) {
+                  console.error('Please check your Firebase configuration.');
+                }
+              }
+
+              onAuthStateChanged(fbAuth, async (user) => {
+                fbUser = user;
+                if (user) {
+                  fbAuthErrorMsg = '';
+                  if (!save.nickname) {
+                    const base = (user.displayName || 'Пилот').replace(/\s+/g, ' ').trim().slice(0, 18);
+                    save.nickname = base.length >= 2 ? base : 'Драконьер';
+                    persistSave();
+                  }
+                  await fetchMyCloudRecord();
+                  if (save.bestDistance > 0 && (!myCloudRecord || save.bestDistance > myCloudRecord.bestDistance)) {
+                    await submitCloudRecord(save.bestDistance, save.selected);
+                  }
+                } else {
+                  myCloudRecord = null;
+                }
+                if (!leaderboardOverlay.classList.contains('hidden')) {
+                  renderLeaderboardUI();
+                }
+              });
+
+              fbReady = true;
+            } catch (err) {
+              console.error('Firebase init failed:', err);
+              fbUnavailableReason =
+                'Не удалось подключиться к облачной базе. Проверьте интернет и откройте игру по HTTPS. Локальная игра и магазин работают без ограничений.';
+            }
+          })();
+          return fbInitPromise;
         }
 
         async function fetchMyCloudRecord() {
@@ -1382,13 +2479,28 @@
         }
 
         // ============================================================
-        // 4. PROCEDURAL WEB AUDIO ENGINE
+        // 4. PROCEDURAL WEB AUDIO ENGINE + ADAPTIVE FANTASY MUSIC
         // ============================================================
+        const MUSIC_SCALES = [
+          // 0: Emerald Peaks (Bright D Folk Pentatonic)
+          [293.66, 329.63, 369.99, 440.0, 493.88, 587.33, 493.88, 440.0],
+          // 1: Sunset Canyon (Warm D Dorian)
+          [293.66, 349.23, 392.0, 440.0, 523.25, 587.33, 440.0, 392.0],
+          // 2: Storm Pass (Dramatic E Minor)
+          [164.81, 246.94, 293.66, 329.63, 392.0, 493.88, 392.0, 329.63],
+          // 3: Ash Peaks (Intense Phrygian Dominant)
+          [146.83, 220.0, 277.18, 293.66, 349.23, 440.0, 349.23, 293.66],
+        ];
+        const BOSS_MOTIF = [146.83, 220.0, 261.63, 293.66, 349.23, 293.66, 261.63, 220.0];
+
         class SoundEngine {
           constructor() {
             this.ctx = null;
             this.master = null;
+            this.musicGain = null;
             this.noiseBuf = null;
+            this.musicStep = 0;
+            this.musicAccum = 0;
           }
 
           unlock() {
@@ -1397,8 +2509,12 @@
               if (!AC) return;
               this.ctx = new AC();
               this.master = this.ctx.createGain();
-              this.master.gain.value = save.muted ? 0 : 0.38;
+              this.master.gain.value = save.muted ? 0 : 0.4;
               this.master.connect(this.ctx.destination);
+
+              this.musicGain = this.ctx.createGain();
+              this.musicGain.gain.value = save.muted || save.musicMuted ? 0 : 0.24;
+              this.musicGain.connect(this.master);
 
               const len = this.ctx.sampleRate * 2;
               this.noiseBuf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
@@ -1418,8 +2534,76 @@
 
           syncMute() {
             if (this.master && this.ctx) {
-              this.master.gain.setTargetAtTime(save.muted ? 0 : 0.38, this.ctx.currentTime, 0.03);
+              this.master.gain.setTargetAtTime(save.muted ? 0 : 0.4, this.ctx.currentTime, 0.03);
             }
+            if (this.musicGain && this.ctx) {
+              this.musicGain.gain.setTargetAtTime(save.muted || save.musicMuted ? 0 : 0.24, this.ctx.currentTime, 0.06);
+            }
+          }
+
+          tickMusic(dt, curMode, bIdx, bossActive) {
+            if (!this.ctx || !this.musicGain || save.muted || save.musicMuted || document.hidden) return;
+            if (curMode === 'paused') return;
+
+            const stepDur = curMode === 'playing' ? (bossActive ? 0.19 : bIdx >= 2 ? 0.24 : 0.29) : 0.52;
+            this.musicAccum += dt;
+            if (this.musicAccum < stepDur) return;
+            this.musicAccum = 0;
+
+            const step = this.musicStep++ % 16;
+            const scale = bossActive ? BOSS_MOTIF : MUSIC_SCALES[bIdx] || MUSIC_SCALES[0];
+            const note = scale[step % scale.length];
+
+            // Plucked mountain harp / lute voice
+            const harpVol = curMode === 'playing' ? (bossActive ? 0.13 : 0.1) : 0.06;
+            this.musicNote(note, stepDur * 1.45, bossActive ? 'triangle' : 'sine', harpVol);
+
+            // Warm bass drone / pad on bar boundaries
+            if (step % 4 === 0) {
+              const bassFreq = scale[0] * (step % 8 === 0 ? 0.5 : 0.75);
+              this.musicNote(bassFreq, stepDur * 3.8, 'triangle', curMode === 'playing' ? 0.14 : 0.08);
+            }
+
+            // Soft frame drum pulse in storm/ash/boss combat
+            if (curMode === 'playing' && (bossActive || bIdx >= 2) && (step % 4 === 0 || (bossActive && step % 2 === 0))) {
+              this.musicDrum(step % 4 === 0 ? 0.16 : 0.07);
+            }
+          }
+
+          musicNote(freq, dur, type, vol) {
+            if (!this.ctx || !this.musicGain) return;
+            const t = this.ctx.currentTime;
+            const osc = this.ctx.createOscillator();
+            const flt = this.ctx.createBiquadFilter();
+            const g = this.ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, t);
+            flt.type = 'lowpass';
+            flt.frequency.setValueAtTime(1600, t);
+            g.gain.setValueAtTime(0.001, t);
+            g.gain.linearRampToValueAtTime(vol, t + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+            osc.connect(flt);
+            flt.connect(g);
+            g.connect(this.musicGain);
+            osc.start(t);
+            osc.stop(t + dur + 0.03);
+          }
+
+          musicDrum(vol) {
+            if (!this.ctx || !this.musicGain) return;
+            const t = this.ctx.currentTime;
+            const osc = this.ctx.createOscillator();
+            const g = this.ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(115, t);
+            osc.frequency.exponentialRampToValueAtTime(42, t + 0.14);
+            g.gain.setValueAtTime(vol, t);
+            g.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
+            osc.connect(g);
+            g.connect(this.musicGain);
+            osc.start(t);
+            osc.stop(t + 0.18);
           }
 
           tone(f0, f1, dur, type, vol, delay = 0) {
@@ -1472,6 +2656,51 @@
 
           dive() {
             this.whoosh(0.15, 1300, 260, 1.5, 0.2);
+          }
+
+          breath(kind) {
+            if (kind === 'lightning') {
+              this.whoosh(0.32, 2400, 520, 1.8, 0.28);
+              this.tone(860, 220, 0.25, 'sawtooth', 0.14);
+            } else if (kind === 'frost') {
+              this.whoosh(0.45, 2200, 900, 3.0, 0.24);
+              this.tone(980, 540, 0.28, 'sine', 0.12);
+            } else {
+              this.whoosh(0.48, 650, 220, 0.9, 0.34);
+              this.tone(150, 75, 0.38, 'sawtooth', 0.14);
+            }
+          }
+
+          updraft() {
+            this.whoosh(0.32, 340, 1350, 2.2, 0.18);
+            this.tone(330, 540, 0.18, 'sine', 0.09);
+          }
+
+          shatter() {
+            this.whoosh(0.16, 950, 180, 1.1, 0.24);
+            this.tone(240, 90, 0.14, 'triangle', 0.18);
+          }
+
+          bossWarn() {
+            this.tone(160, 110, 0.45, 'sawtooth', 0.16);
+            this.tone(240, 165, 0.5, 'triangle', 0.16, 0.18);
+            this.whoosh(0.55, 380, 140, 1.1, 0.2);
+          }
+
+          bossHit() {
+            this.tone(310, 160, 0.1, 'triangle', 0.14);
+          }
+
+          bossDefeat() {
+            this.whoosh(0.6, 800, 90, 0.9, 0.32);
+            this.tone(392, 392, 0.14, 'triangle', 0.2, 0.04);
+            this.tone(523.25, 523.25, 0.16, 'triangle', 0.2, 0.14);
+            this.tone(783.99, 783.99, 0.32, 'sine', 0.24, 0.26);
+          }
+
+          questReady() {
+            this.tone(587.33, 587.33, 0.1, 'sine', 0.14);
+            this.tone(880, 880, 0.18, 'triangle', 0.15, 0.08);
           }
 
           coin(streak) {
@@ -1608,46 +2837,67 @@
             squashX = 1,
             squashY = 1,
             breathGlow = 0,
+            gliding = false,
           } = opts;
 
           const s = baseScale * def.scale;
           ctx.save();
           ctx.translate(x, y);
-          const pitch = onGround ? Math.sin(time * 9) * 0.025 : Math.max(-0.34, Math.min(0.32, vy * 0.00042));
+          const pitch = onGround
+            ? Math.sin(time * 9) * 0.025
+            : gliding
+              ? Math.max(-0.18, Math.min(0.14, vy * 0.0004))
+              : Math.max(-0.34, Math.min(0.32, vy * 0.00042));
           ctx.rotate(pitch);
           ctx.scale(s * squashX, s * squashY);
 
+          const effectiveWp = gliding ? -0.95 + Math.sin(time * 12) * 0.1 : wingPhase;
+
           switch (dragonId) {
             case 'leaf_drake':
-              renderLeafDrake(ctx, time, wingPhase, onGround);
+              renderLeafDrake(ctx, time, effectiveWp, onGround);
               break;
             case 'sand_swift':
-              renderSandSwift(ctx, time, wingPhase, onGround);
+              renderSandSwift(ctx, time, effectiveWp, onGround);
               break;
             case 'cliff_wyvern':
-              renderCliffWyvern(ctx, time, wingPhase, onGround, breathGlow);
+              renderCliffWyvern(ctx, time, effectiveWp, onGround, breathGlow);
               break;
             case 'storm_falcon':
-              renderStormFalcon(ctx, time, wingPhase, onGround);
+              renderStormFalcon(ctx, time, effectiveWp, onGround);
               break;
             case 'sky_lung':
-              renderSkyLung(ctx, time, wingPhase);
+              renderSkyLung(ctx, time, effectiveWp);
               break;
             case 'frost_wyrm':
-              renderFrostWyrm(ctx, time, wingPhase, onGround);
+              renderFrostWyrm(ctx, time, effectiveWp, onGround);
               break;
             case 'bone_lord':
-              renderBoneLord(ctx, time, wingPhase, onGround);
+              renderBoneLord(ctx, time, effectiveWp, onGround);
               break;
             case 'magma_titan':
-              renderMagmaTitan(ctx, time, wingPhase, onGround);
+              renderMagmaTitan(ctx, time, effectiveWp, onGround);
               break;
             case 'gold_emperor':
-              renderGoldEmperor(ctx, time, wingPhase, onGround);
+              renderGoldEmperor(ctx, time, effectiveWp, onGround);
               break;
             default:
-              renderCliffWyvern(ctx, time, wingPhase, onGround, breathGlow);
+              renderCliffWyvern(ctx, time, effectiveWp, onGround, breathGlow);
               break;
+          }
+
+          if (breathGlow > 0) {
+            const el = def.element;
+            const gx = dragonId === 'sky_lung' ? 50 : 46;
+            const gy = dragonId === 'sky_lung' ? -3 : -8;
+            const rg = ctx.createRadialGradient(gx, gy, 1, gx, gy, 14 * breathGlow);
+            rg.addColorStop(0, el.core);
+            rg.addColorStop(0.5, el.mid);
+            rg.addColorStop(1, 'rgba(255,255,255,0)');
+            ctx.fillStyle = rg;
+            ctx.beginPath();
+            ctx.arc(gx, gy, 14 * breathGlow, 0, Math.PI * 2);
+            ctx.fill();
           }
 
           ctx.restore();
@@ -2367,7 +3617,116 @@
         }
 
         // ============================================================
-        // 7. GAME ENGINE, WORLD, BIOMES, WEATHER & COMBO RINGS
+        // 6B. SKY BOSSES RENDERER (FACING LEFT AGAINST HERO DRAGON)
+        // ============================================================
+        function drawSkyBoss(ctx, b, time) {
+          ctx.save();
+          ctx.translate(b.x, b.y);
+          // Mirror horizontally so boss faces left toward the player
+          ctx.scale(-1.25, 1.25);
+
+          if (b.hitFlash > 0) {
+            ctx.filter = 'brightness(1.7)';
+          }
+
+          const flap = Math.sin(time * 7.5) * 24;
+          if (b.kind === 'griffin') {
+            // Stone / Bronze Mountain Griffin
+            ctx.fillStyle = '#475569';
+            ctx.beginPath();
+            ctx.ellipse(0, 4, 28, 16, -0.1, 0, Math.PI * 2);
+            ctx.fill();
+            // Sweeping bronze eagle wings
+            ctx.fillStyle = '#78350f';
+            ctx.beginPath();
+            ctx.moveTo(-4, -4);
+            ctx.quadraticCurveTo(-18, -36 + flap, -46, -20 + flap);
+            ctx.quadraticCurveTo(-24, -6 + flap * 0.4, -12, 8);
+            ctx.closePath();
+            ctx.fill();
+            // Tail & tuft
+            ctx.strokeStyle = '#92400e';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(-24, 6);
+            ctx.quadraticCurveTo(-40, 2 + Math.sin(time * 6) * 8, -48, 10);
+            ctx.stroke();
+            // Lion/Eagle Head + Crown Feathers
+            ctx.fillStyle = '#cbd5e1';
+            ctx.beginPath();
+            ctx.arc(24, -8, 13, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#d97706';
+            ctx.beginPath();
+            ctx.moveTo(32, -12);
+            ctx.lineTo(48, -6);
+            ctx.lineTo(32, -1);
+            ctx.closePath();
+            ctx.fill();
+            ctx.fillStyle = '#ef4444';
+            ctx.beginPath();
+            ctx.arc(29, -10, 2.8, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (b.kind === 'storm_ray') {
+            // Storm Sky Leviathan Ray
+            const wave = Math.sin(time * 6.5) * 16;
+            ctx.fillStyle = '#1e3a5f';
+            ctx.beginPath();
+            ctx.moveTo(38, 0);
+            ctx.quadraticCurveTo(10, -34 + wave, -28, -12 + wave * 0.5);
+            ctx.lineTo(-14, 0);
+            ctx.lineTo(-28, 14 - wave * 0.4);
+            ctx.quadraticCurveTo(10, 32 - wave * 0.5, 38, 0);
+            ctx.closePath();
+            ctx.fill();
+            ctx.strokeStyle = '#7dd3fc';
+            ctx.lineWidth = 2.2;
+            ctx.stroke();
+            // Forked electric tail
+            ctx.beginPath();
+            ctx.moveTo(-16, 0);
+            ctx.lineTo(-34, Math.sin(time * 12) * 8);
+            ctx.lineTo(-54, Math.cos(time * 12) * 9);
+            ctx.stroke();
+            ctx.fillStyle = '#bae6fd';
+            ctx.beginPath();
+            ctx.arc(25, -4, 3.2, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            // Ash Wyvern Lord
+            drawAnatomicalDragonBody(ctx, time, time * 7.2, false, {
+              scaleHi: '#7f1d1d',
+              bodyMid: '#292524',
+              bodyDark: '#0f172a',
+              belly: '#ea580c',
+              scaleLine: 'rgba(251, 146, 60, 0.3)',
+              wingNear: 'rgba(185, 28, 28, 0.85)',
+              wingEdge: 'rgba(249, 115, 22, 0.82)',
+              wingFar: 'rgba(28, 25, 23, 0.85)',
+              horn: '#fed7aa',
+              eye: '#fef08a',
+              spikes: true,
+            });
+          }
+
+          // Attack telegraph charge glow
+          if (b.chargeTimer > 0) {
+            const r = 10 + Math.sin(time * 24) * 3;
+            const cg = ctx.createRadialGradient(38, -5, 1, 38, -5, r + 6);
+            cg.addColorStop(0, '#ffffff');
+            cg.addColorStop(0.5, b.projColor);
+            cg.addColorStop(1, 'rgba(255,255,255,0)');
+            ctx.fillStyle = cg;
+            ctx.beginPath();
+            ctx.arc(38, -5, r + 6, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          ctx.restore();
+        }
+
+        // ============================================================
+        // 7. GAME ENGINE, WORLD, BIOMES, WEATHER, UPDRAFTS & BOSSES
         // ============================================================
         const canvas = document.getElementById('gameCanvas');
         const ctx = canvas.getContext('2d');
@@ -2381,16 +3740,29 @@
         const hudCoins = document.getElementById('hudCoins');
         const pipJump1 = document.getElementById('pipJump1');
         const pipJump2 = document.getElementById('pipJump2');
+        const hudGlideTag = document.getElementById('hudGlideTag');
+        const hudBreathName = document.getElementById('hudBreathName');
+        const hudBreathPct = document.getElementById('hudBreathPct');
+        const hudBreathFill = document.getElementById('hudBreathFill');
+        const btnBreath = document.getElementById('btnBreath');
+        const bossHudBar = document.getElementById('bossHudBar');
+        const bossHudName = document.getElementById('bossHudName');
+        const bossHudHp = document.getElementById('bossHudHp');
+        const bossHudFill = document.getElementById('bossHudFill');
         const bannerToast = document.getElementById('bannerToast');
         const iconSoundOn = document.getElementById('iconSoundOn');
         const iconSoundOff = document.getElementById('iconSoundOff');
+        const iconMusicOn = document.getElementById('iconMusicOn');
+        const iconMusicOff = document.getElementById('iconMusicOff');
 
         const titleOverlay = document.getElementById('titleOverlay');
         const pauseOverlay = document.getElementById('pauseOverlay');
         const gameOverOverlay = document.getElementById('gameOverOverlay');
         const shopOverlay = document.getElementById('shopOverlay');
+        const questsOverlay = document.getElementById('questsOverlay');
         const leaderboardOverlay = document.getElementById('leaderboardOverlay');
         const shopGrid = document.getElementById('shopGrid');
+        const questsList = document.getElementById('questsList');
 
         const VH = 640;
         let vw = 360;
@@ -2414,11 +3786,19 @@
           invulnTimer: 0,
           shieldReady: false,
           shieldRecharge: 0,
+          gliding: false,
+          breathEnergy: 100,
+          breathActiveTimer: 0,
+          breathCooldown: 0,
         };
 
+        let jumpHeld = false;
         let distanceMeters = 0;
+        let lastQuestMeters = 0;
         let runCoins = 0;
         let runRings = 0;
+        let runDestroyed = 0;
+        let runBosses = 0;
         let ringCombo = 1;
         let ringBoostTimer = 0;
         let coinStreak = 0;
@@ -2439,15 +3819,21 @@
         const obstacles = [];
         const coins = [];
         const skyRings = [];
+        const updrafts = [];
+        const breathParticles = [];
+        const bossProjectiles = [];
         const particles = [];
         const shockwaves = [];
         const clouds = [];
         const weatherDrops = [];
         const groundDecor = [];
 
+        let boss = null;
+        let nextBossDist = 500;
         let nextObstacleDist = 300;
         let nextCoinDist = 160;
         let nextRingDist = 420;
+        let nextUpdraftDist = 340;
         let bannerTimer = 0;
 
         // Pre-seed scenic clouds & foreground rock tufts
@@ -2500,9 +3886,13 @@
 
         function resetRun() {
           const dr = getDragon(save.selected);
+          jumpHeld = false;
           distanceMeters = 0;
+          lastQuestMeters = 0;
           runCoins = 0;
           runRings = 0;
+          runDestroyed = 0;
+          runBosses = 0;
           ringCombo = 1;
           ringBoostTimer = 0;
           coinStreak = 0;
@@ -2527,21 +3917,31 @@
           player.invulnTimer = 0;
           player.shieldReady = dr.perks.shield;
           player.shieldRecharge = 0;
+          player.gliding = false;
+          player.breathEnergy = 100;
+          player.breathActiveTimer = 0;
+          player.breathCooldown = 0;
 
           obstacles.length = 0;
           coins.length = 0;
           skyRings.length = 0;
+          updrafts.length = 0;
+          breathParticles.length = 0;
+          bossProjectiles.length = 0;
           particles.length = 0;
           shockwaves.length = 0;
+          boss = null;
+          nextBossDist = 500;
           nextObstacleDist = 310;
           nextCoinDist = 170;
           nextRingDist = 380;
+          nextUpdraftDist = 320;
 
           updateHud();
         }
 
         // ============================================================
-        // 8. INPUT HANDLING (TAP, SWIPE DOWN, KEYBOARD)
+        // 8. INPUT HANDLING (TAP, HOLD-GLIDE, SWIPE, BREATH, KEYBOARD)
         // ============================================================
         function triggerJump() {
           sfx.unlock();
@@ -2553,8 +3953,10 @@
         function tryExecuteJump() {
           if (player.jumpBuffer <= 0) return;
           const dr = getDragon(save.selected);
+          const upg = getDragonUpgrades(dr.id);
+          const agiBonus = upg.agility * 14;
           if (player.onGround || player.coyoteTimer > 0) {
-            player.vy = dr.scale < 0.9 ? -780 : -755;
+            player.vy = (dr.scale < 0.9 ? -780 : -755) - agiBonus;
             player.onGround = false;
             player.coyoteTimer = 0;
             player.jumpsLeft = 1;
@@ -2565,7 +3967,7 @@
             spawnBurst(player.x, groundY - 4, 8, '#e6b85c', -50);
             shockwaves.push({ x: player.x, y: groundY - 3, r: 8, maxR: 46, alpha: 0.65, color: '#fde68a' });
           } else if (player.jumpsLeft > 0) {
-            player.vy = -685;
+            player.vy = -685 - agiBonus * 0.8;
             player.jumpsLeft = 0;
             player.jumpBuffer = 0;
             player.squashX = 0.82;
@@ -2580,12 +3982,27 @@
         function triggerDive() {
           sfx.unlock();
           if (mode !== 'playing' || player.onGround) return;
+          jumpHeld = false;
+          player.gliding = false;
           if (player.vy < 620) {
             player.vy = 860;
             player.squashX = 0.86;
             player.squashY = 1.18;
             sfx.dive();
           }
+        }
+
+        function triggerBreath() {
+          sfx.unlock();
+          if (mode !== 'playing') return;
+          if (player.breathEnergy < 30 || player.breathCooldown > 0 || player.breathActiveTimer > 0) return;
+          const dr = getDragon(save.selected);
+          const upg = getDragonUpgrades(dr.id);
+          player.breathEnergy = Math.max(0, player.breathEnergy - 30);
+          player.breathActiveTimer = 0.78 + upg.breath * 0.09;
+          player.breathCooldown = 0.16;
+          shakeMag = Math.max(shakeMag, 4.5);
+          sfx.breath(dr.element.kind);
         }
 
         let touchStartY = 0;
@@ -2598,6 +4015,7 @@
             e.preventDefault();
             touchStartY = e.touches[0].clientY;
             touchMoved = false;
+            jumpHeld = true;
             triggerJump();
           },
           { passive: false }
@@ -2615,18 +4033,44 @@
           { passive: true }
         );
 
+        window.addEventListener('touchend', () => {
+          jumpHeld = false;
+        });
+        window.addEventListener('touchcancel', () => {
+          jumpHeld = false;
+        });
+
         canvas.addEventListener('mousedown', (e) => {
-          if (e.button !== 0 || mode !== 'playing') return;
-          triggerJump();
+          if (mode !== 'playing') return;
+          if (e.button === 0) {
+            jumpHeld = true;
+            triggerJump();
+          } else if (e.button === 2) {
+            triggerBreath();
+          }
+        });
+
+        canvas.addEventListener('contextmenu', (e) => {
+          if (mode === 'playing') e.preventDefault();
+        });
+
+        window.addEventListener('mouseup', (e) => {
+          if (e.button === 0) jumpHeld = false;
+        });
+
+        window.addEventListener('blur', () => {
+          jumpHeld = false;
         });
 
         window.addEventListener('keydown', (e) => {
           if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
           if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') {
             e.preventDefault();
+            jumpHeld = true;
             if (e.repeat) return;
             const anyModalOpen =
               !shopOverlay.classList.contains('hidden') ||
+              !questsOverlay.classList.contains('hidden') ||
               !leaderboardOverlay.classList.contains('hidden');
             if (anyModalOpen) return;
             if (mode === 'playing') triggerJump();
@@ -2634,16 +4078,28 @@
           } else if (e.code === 'ArrowDown' || e.code === 'KeyS') {
             e.preventDefault();
             if (!e.repeat) triggerDive();
+          } else if (e.code === 'KeyE' || e.code === 'ShiftLeft' || e.code === 'ShiftRight' || e.code === 'Enter') {
+            if (mode === 'playing') {
+              e.preventDefault();
+              if (!e.repeat) triggerBreath();
+            }
           } else if (e.code === 'Escape' || e.code === 'KeyP') {
             if (!shopOverlay.classList.contains('hidden')) closeShop();
+            else if (!questsOverlay.classList.contains('hidden')) closeQuests();
             else if (!leaderboardOverlay.classList.contains('hidden')) closeLeaderboard();
             else if (mode === 'playing') pauseGame();
             else if (mode === 'paused') resumeGame();
           }
         });
 
+        window.addEventListener('keyup', (e) => {
+          if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') {
+            jumpHeld = false;
+          }
+        });
+
         // ============================================================
-        // 9. SPAWNERS (ROCKS, RUINS, GARGOYLES, COINS, SKY RINGS)
+        // 9. SPAWNERS (ROCKS, RUINS, GARGOYLES, COINS, RINGS, UPDRAFTS, BOSSES)
         // ============================================================
         function spawnBurst(x, y, count, color, vxBias = 0) {
           for (let i = 0; i < count; i++) {
@@ -2730,6 +4186,47 @@
           });
         }
 
+        function spawnUpdraft() {
+          updrafts.push({
+            x: vw + 90,
+            w: 66 + Math.random() * 22,
+            phase: Math.random() * Math.PI * 2,
+            entered: false,
+          });
+        }
+
+        function spawnBossEncounter() {
+          const tier = Math.max(1, Math.floor(nextBossDist / 500));
+          const defs = [
+            { kind: 'griffin', name: 'Каменный Грифон Скалы', projColor: '#f59e0b' },
+            { kind: 'storm_ray', name: 'Грозовой Скат Бури', projColor: '#38bdf8' },
+            { kind: 'ash_wyvern', name: 'Пепельный Виверн-Владыка', projColor: '#f97316' },
+          ];
+          const chosen = defs[(tier - 1) % defs.length];
+          const maxHp = 140 + (tier - 1) * 55;
+          boss = {
+            kind: chosen.kind,
+            name: chosen.name,
+            projColor: chosen.projColor,
+            tier,
+            hp: maxHp,
+            maxHp,
+            x: vw + 140,
+            targetX: Math.max(240, vw - 108),
+            y: groundY * 0.45,
+            phase: 0,
+            state: 'warning',
+            stateTimer: 2.0,
+            duelTimer: 22.0,
+            attackTimer: 1.5,
+            chargeTimer: 0,
+            hitFlash: 0,
+            soundCooldown: 0,
+          };
+          showBanner(`Босс неба: ${boss.name}`);
+          sfx.bossWarn();
+        }
+
         // ============================================================
         // 10. SIMULATION UPDATE
         // ============================================================
@@ -2738,6 +4235,7 @@
         function update(rawDt) {
           const dt = Math.min(rawDt, 0.05);
           worldTime += dt;
+          sfx.tickMusic(dt, mode, biomeIdx, Boolean(boss && boss.state === 'active'));
 
           if (bannerTimer > 0) {
             bannerTimer -= dt;
@@ -2760,6 +4258,7 @@
           if (mode !== 'playing') return;
 
           const dr = getDragon(save.selected);
+          const upg = getDragonUpgrades(dr.id);
           const timeScale = dr.perks.slow ? 0.8 : 1.0;
 
           if (ringBoostTimer > 0) ringBoostTimer -= dt;
@@ -2772,6 +4271,16 @@
           // Distance in realistic meters (enhanced by Sky Ring Combo!)
           const comboMult = 1 + (ringCombo - 1) * 0.25;
           distanceMeters += (speed * dt * 0.052) * comboMult;
+          if (Math.floor(distanceMeters) - lastQuestMeters >= 25) {
+            const deltaM = Math.floor(distanceMeters) - lastQuestMeters;
+            lastQuestMeters += deltaM;
+            addQuestProgress('dist', deltaM);
+          }
+
+          // Boss trigger every 500 m
+          if (!boss && distanceMeters >= nextBossDist) {
+            spawnBossEncounter();
+          }
 
           // Dynamic Biome Transitions
           let targetBiome = 0;
@@ -2800,6 +4309,12 @@
           }
           if (lightningFlash > 0) lightningFlash = Math.max(0, lightningFlash - dt * 3.4);
 
+          // Breath energy regeneration & cooldown
+          if (player.breathActiveTimer <= 0) {
+            player.breathEnergy = Math.min(100, player.breathEnergy + (7 + upg.breath * 1.6) * dt);
+          }
+          if (player.breathCooldown > 0) player.breathCooldown -= dt;
+
           // Shield recharge
           if (dr.perks.shield && !player.shieldReady) {
             player.shieldRecharge -= dt;
@@ -2818,9 +4333,39 @@
             tryExecuteJump();
           }
 
-          // Dragon vertical physics
+          // Thermal Updraft lift check
+          let inUpdraft = false;
+          for (let i = updrafts.length - 1; i >= 0; i--) {
+            const u = updrafts[i];
+            u.x -= speed * dt;
+            u.phase += dt * 7;
+            if (player.x > u.x - 10 && player.x < u.x + u.w + 10 && player.y < groundY - 6) {
+              inUpdraft = true;
+              player.vy = Math.max(-460, player.vy - (2700 + upg.agility * 115) * dt);
+              player.jumpsLeft = Math.max(player.jumpsLeft, 1);
+              if (!u.entered) {
+                u.entered = true;
+                sfx.updraft();
+                addQuestProgress('updraft', 1);
+                spawnBurst(player.x, player.y + 16, 10, '#bae6fd', -15);
+              }
+            }
+            if (u.x + u.w < -60) updrafts.splice(i, 1);
+          }
+
+          // Dragon vertical physics + Hold-to-Glide
           player.vy += 2050 * dt;
+          player.gliding = false;
+          if (!player.onGround && jumpHeld && player.vy > 0 && !inUpdraft) {
+            player.gliding = true;
+            const glideMaxFall = Math.max(68, 132 - upg.agility * 11);
+            if (player.vy > glideMaxFall) player.vy = glideMaxFall;
+          }
           player.y += player.vy * dt;
+          if (player.y < 36) {
+            player.y = 36;
+            if (player.vy < 0) player.vy = 0;
+          }
 
           const floorY = groundY - 26 * dr.scale;
           if (player.y >= floorY) {
@@ -2834,6 +4379,7 @@
             player.onGround = true;
             player.jumpsLeft = 2;
             player.coyoteTimer = 0.085;
+            player.gliding = false;
           } else {
             player.onGround = false;
           }
@@ -2844,12 +4390,14 @@
 
           updateWeatherAndClouds(dt, speed);
 
-          // Spawners
-          nextObstacleDist -= speed * dt;
-          if (nextObstacleDist <= 0) {
-            spawnObstacle();
-            const minGap = Math.max(235, 345 - distanceMeters * 0.045);
-            nextObstacleDist = minGap + Math.random() * 210;
+          // Spawners (pause ground obstacles during active boss encounter)
+          if (!boss) {
+            nextObstacleDist -= speed * dt;
+            if (nextObstacleDist <= 0) {
+              spawnObstacle();
+              const minGap = Math.max(235, 345 - distanceMeters * 0.045);
+              nextObstacleDist = minGap + Math.random() * 210;
+            }
           }
 
           nextCoinDist -= speed * dt;
@@ -2861,7 +4409,13 @@
           nextRingDist -= speed * dt;
           if (nextRingDist <= 0) {
             spawnSkyRing();
-            nextRingDist = 480 + Math.random() * 340;
+            nextRingDist = boss ? 420 + Math.random() * 250 : 480 + Math.random() * 340;
+          }
+
+          nextUpdraftDist -= speed * dt;
+          if (nextUpdraftDist <= 0) {
+            spawnUpdraft();
+            nextUpdraftDist = 420 + Math.random() * 340;
           }
 
           // Proportional dragon hitbox based on dragon size!
@@ -2869,6 +4423,192 @@
           const py = player.y;
           const pHalfW = 20 * dr.hitScale;
           const pHalfH = 15 * dr.hitScale;
+
+          // Active Elemental Dragon Breath stream & collisions
+          if (player.breathActiveTimer > 0) {
+            player.breathActiveTimer -= dt;
+            const snoutX = px + 34 * dr.scale;
+            const snoutY = py - 6 * dr.scale;
+            const reach = 265 + upg.breath * 28;
+            const el = dr.element;
+
+            // Emit lush flame/frost/lightning/wind particles along stream
+            for (let k = 0; k < 4; k++) {
+              const spd = 480 + Math.random() * 260;
+              breathParticles.push({
+                x: snoutX + Math.random() * 14,
+                y: snoutY + (Math.random() - 0.5) * 12,
+                vx: spd,
+                vy: (Math.random() - 0.5) * 95 - (el.kind === 'flame' ? 28 : 0),
+                life: 0,
+                maxLife: 0.24 + Math.random() * 0.2,
+                size: 6 + Math.random() * 8,
+                core: el.core,
+                mid: el.mid,
+                outer: el.outer,
+              });
+            }
+
+            const bx0 = px + 14 * dr.scale;
+            const bx1 = bx0 + reach;
+            const by0 = py - 34 * dr.scale - 14;
+            const by1 = py + 26 * dr.scale + 16;
+
+            // Destroy obstacles in breath path
+            for (let i = obstacles.length - 1; i >= 0; i--) {
+              const ob = obstacles[i];
+              if (ob.x + ob.w > bx0 && ob.x < bx1 && ob.y + ob.h > by0 && ob.y < by1) {
+                const cx = ob.x + ob.w * 0.5;
+                const cy = ob.y + ob.h * 0.5;
+                sfx.shatter();
+                spawnBurst(cx, cy, 18, el.mid, 80);
+                spawnBurst(cx, cy, 10, '#94a3b8', 20);
+                shockwaves.push({ x: cx, y: cy, r: 12, maxR: 64, alpha: 0.9, color: el.mid });
+                const bonus = (2 + upg.fortune) * (dr.perks.x2 ? 2 : 1);
+                runCoins += bonus;
+                save.coins += bonus;
+                runDestroyed++;
+                save.stats.totalDestroyed++;
+                addQuestProgress('destroy', 1);
+                obstacles.splice(i, 1);
+              }
+            }
+
+            // Vaporize boss projectiles
+            for (let i = bossProjectiles.length - 1; i >= 0; i--) {
+              const bp = bossProjectiles[i];
+              if (bp.x > bx0 && bp.x < bx1 && bp.y + bp.r > by0 && bp.y - bp.r < by1) {
+                spawnBurst(bp.x, bp.y, 10, el.core, 30);
+                bossProjectiles.splice(i, 1);
+              }
+            }
+
+            // Damage Boss
+            if (boss && boss.state === 'active' && bx1 >= boss.x - 54 && Math.abs(py - boss.y) < 92) {
+              const dps = 62 + upg.breath * 16;
+              boss.hp -= dps * dt;
+              boss.hitFlash = 0.08;
+              boss.soundCooldown -= dt;
+              if (boss.soundCooldown <= 0) {
+                boss.soundCooldown = 0.16;
+                sfx.bossHit();
+                spawnBurst(boss.x - 30, boss.y + (Math.random() - 0.5) * 26, 6, el.core, 40);
+              }
+              if (boss.hp <= 0) {
+                const reward = 60 + boss.tier * 30 + upg.fortune * 10;
+                sfx.bossDefeat();
+                shakeMag = 18;
+                hitstop = 0.07;
+                spawnBurst(boss.x, boss.y, 34, '#fbd37d', 0);
+                spawnBurst(boss.x, boss.y, 24, boss.projColor, 0);
+                shockwaves.push({ x: boss.x, y: boss.y, r: 22, maxR: 150, alpha: 1, color: '#fde68a' });
+                runCoins += reward;
+                save.coins += reward;
+                runBosses++;
+                save.stats.totalBosses++;
+                addQuestProgress('boss', 1);
+                showBanner(`${boss.name} повержен! +${reward} з.`);
+                boss = null;
+                bossProjectiles.length = 0;
+                nextBossDist += 500;
+              }
+            }
+          }
+
+          for (let i = breathParticles.length - 1; i >= 0; i--) {
+            const bp = breathParticles[i];
+            bp.life += dt;
+            if (bp.life >= bp.maxLife) {
+              breathParticles.splice(i, 1);
+              continue;
+            }
+            bp.x += bp.vx * dt;
+            bp.y += bp.vy * dt;
+          }
+
+          // Boss AI & Projectiles update
+          if (boss) {
+            boss.targetX = Math.max(240, vw - 108);
+            if (boss.hitFlash > 0) boss.hitFlash -= dt;
+            if (boss.state === 'warning') {
+              boss.stateTimer -= dt;
+              boss.x += (boss.targetX - boss.x) * Math.min(1, dt * 2.2);
+              if (boss.stateTimer <= 0) boss.state = 'active';
+            } else if (boss.state === 'active') {
+              boss.x += (boss.targetX - boss.x) * Math.min(1, dt * 4);
+              boss.phase += dt * 2.1;
+              boss.y = VH * 0.42 + Math.sin(boss.phase) * (groundY * 0.25);
+              boss.attackTimer -= dt;
+              boss.chargeTimer = boss.attackTimer < 0.65 ? 0.65 - boss.attackTimer : 0;
+              if (boss.attackTimer <= 0) {
+                const aimDy = player.y - boss.y;
+                const projSpeed = 350 + boss.tier * 28;
+                bossProjectiles.push({
+                  x: boss.x - 42,
+                  y: boss.y,
+                  vx: -projSpeed,
+                  vy: Math.max(-160, Math.min(160, aimDy * 0.72)),
+                  r: 13,
+                  color: boss.projColor,
+                  phase: 0,
+                });
+                if (boss.tier >= 2) {
+                  bossProjectiles.push({
+                    x: boss.x - 36,
+                    y: boss.y - 24,
+                    vx: -projSpeed * 0.92,
+                    vy: -65,
+                    r: 10,
+                    color: boss.projColor,
+                    phase: 1,
+                  });
+                }
+                boss.attackTimer = Math.max(1.3, 2.25 - boss.tier * 0.14);
+                boss.chargeTimer = 0;
+              }
+              boss.duelTimer -= dt;
+              if (boss.duelTimer <= 0) {
+                boss.state = 'retreat';
+                showBanner(`${boss.name} отступил в облака`);
+              }
+            } else if (boss.state === 'retreat') {
+              boss.x += 220 * dt;
+              boss.y -= 180 * dt;
+              if (boss.y < -120 || boss.x > vw + 150) {
+                boss = null;
+                bossProjectiles.length = 0;
+                nextBossDist += 500;
+              }
+            }
+          }
+
+          for (let i = bossProjectiles.length - 1; i >= 0; i--) {
+            const bp = bossProjectiles[i];
+            bp.x += bp.vx * dt;
+            bp.y += bp.vy * dt;
+            bp.phase += dt * 10;
+            if (bp.x < -60 || bp.y < -60 || bp.y > groundY + 30) {
+              bossProjectiles.splice(i, 1);
+              continue;
+            }
+            const distP = Math.hypot(px - bp.x, py - bp.y);
+            if (distP < bp.r + Math.min(pHalfW, pHalfH) && player.invulnTimer <= 0) {
+              ringCombo = 1;
+              if (player.shieldReady) {
+                player.shieldReady = false;
+                player.shieldRecharge = 20;
+                player.invulnTimer = 1.1;
+                hitstop = 0.05;
+                shakeMag = 12;
+                sfx.shieldBreak();
+                spawnBurst(bp.x, bp.y, 18, '#34d399', 20);
+                bossProjectiles.splice(i, 1);
+              } else {
+                handleCrash();
+                return;
+              }
+            }
+          }
 
           // Sky Combo-Rings
           for (let i = skyRings.length - 1; i >= 0; i--) {
@@ -2884,9 +4624,11 @@
                 runRings++;
                 ringCombo = Math.min(5, ringCombo + 1);
                 ringBoostTimer = 1.6;
-                const bonusCoins = (dr.perks.ringBonus ? 5 : 3) * (dr.perks.x2 ? 2 : 1) + ringCombo;
+                player.breathEnergy = Math.min(100, player.breathEnergy + 24);
+                const bonusCoins = (dr.perks.ringBonus ? 5 : 3) * (dr.perks.x2 ? 2 : 1) + ringCombo + upg.fortune;
                 runCoins += bonusCoins;
                 save.coins += bonusCoins;
+                addQuestProgress('rings', 1);
                 sfx.ringPass(ringCombo);
                 spawnBurst(ring.x, ring.y, 16, '#fbd37d', -25);
                 shockwaves.push({ x: ring.x, y: ring.y, r: 16, maxR: 78, alpha: 0.9, color: '#fbd37d' });
@@ -2951,9 +4693,11 @@
             }
 
             if (dist < c.r + 22 * dr.scale) {
-              const gain = dr.perks.x2 ? 2 : 1;
+              let gain = dr.perks.x2 ? 2 : 1;
+              if (upg.fortune > 0 && Math.random() < upg.fortune * 0.12) gain += 1;
               runCoins += gain;
               save.coins += gain;
+              player.breathEnergy = Math.min(100, player.breathEnergy + 4.5);
               coinStreak++;
               sfx.coin(coinStreak);
               spawnBurst(c.x, c.y, 9, '#fbd37d', -20);
@@ -3047,6 +4791,8 @@
 
         async function handleCrash() {
           mode = 'gameover';
+          jumpHeld = false;
+          player.breathActiveTimer = 0;
           shakeMag = 16;
           hitstop = 0.06;
           sfx.crash();
@@ -3054,6 +4800,8 @@
           spawnBurst(player.x, player.y, 16, '#fbd37d', 0);
 
           const finalDist = Math.floor(distanceMeters);
+          const remDist = Math.max(0, finalDist - lastQuestMeters);
+          if (remDist > 0) addQuestProgress('dist', remDist);
           const isNewBest = finalDist > save.bestDistance;
           if (isNewBest) save.bestDistance = finalDist;
           persistSave();
@@ -3064,6 +4812,8 @@
           document.getElementById('overBest').textContent = `${save.bestDistance} м`;
           document.getElementById('overRings').textContent = String(runRings);
           document.getElementById('overRunCoins').textContent = `+${runCoins}`;
+          document.getElementById('overCombatSummary').textContent =
+            `Разрушено преград дыханием: ${runDestroyed} · Побеждено боссов: ${runBosses}`;
 
           const statusEl = document.getElementById('overCloudStatus');
           if (fbReady && fbUser) {
@@ -3120,6 +4870,24 @@
             }
             ctx.stroke();
           }
+        }
+
+        function drawSunShadow(ctx, cx, objTopY, objBaseY, baseW, sunX, sunY, groundYPos, alphaScale = 1) {
+          const alt = Math.max(0, groundYPos - objBaseY);
+          if (alt > 340) return;
+          const sunLow = Math.max(0.45, Math.min(1.5, sunY / Math.max(1, groundYPos * 0.52)));
+          const dxNorm = Math.max(-0.8, Math.min(0.8, (cx - sunX) / Math.max(240, vw)));
+          const heightSpan = Math.max(14, objBaseY - objTopY);
+          const shiftX = dxNorm * (heightSpan * 0.45 + alt * 0.18) * sunLow;
+          const spreadW = Math.max(8, (baseW * 0.62 + heightSpan * 0.12 * sunLow) * Math.max(0.35, 1 - alt * 0.0022));
+          const alpha = Math.max(0.06, (0.38 - alt * 0.0012) * alphaScale);
+
+          ctx.save();
+          ctx.fillStyle = `rgba(6, 9, 15, ${alpha.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.ellipse(cx + shiftX, groundYPos + 3, spreadW, Math.max(3, spreadW * 0.18), 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
         }
 
         function render() {
@@ -3277,26 +5045,51 @@
             }
           }
 
+          // 5B. Thermal Updraft Wind Columns
+          for (let i = 0; i < updrafts.length; i++) {
+            const u = updrafts[i];
+            ctx.save();
+            const colGrad = ctx.createLinearGradient(0, groundY, 0, 40);
+            colGrad.addColorStop(0, 'rgba(186, 230, 253, 0.26)');
+            colGrad.addColorStop(0.65, 'rgba(125, 211, 252, 0.14)');
+            colGrad.addColorStop(1, 'rgba(125, 211, 252, 0)');
+            ctx.fillStyle = colGrad;
+            ctx.fillRect(u.x, 40, u.w, groundY - 40);
+
+            // Rising translucent wind streaks inside column
+            ctx.strokeStyle = 'rgba(224, 242, 254, 0.52)';
+            ctx.lineWidth = 1.8;
+            ctx.lineCap = 'round';
+            for (let s = 0; s < 5; s++) {
+              const sx = u.x + ((s + 0.5) / 5) * u.w;
+              const cycle = ((u.phase * 42 + s * 78) % (groundY - 70));
+              const sy = groundY - 14 - cycle;
+              const wave = Math.sin(u.phase + s * 1.4) * 5;
+              ctx.beginPath();
+              ctx.moveTo(sx + wave, sy);
+              ctx.quadraticCurveTo(sx - wave, sy - 22, sx + wave * 0.5, sy - 44);
+              ctx.stroke();
+            }
+            ctx.restore();
+          }
+
           // 6. Sky Combo-Rings (Ancient Wind Rings)
           for (let i = 0; i < skyRings.length; i++) {
             const ring = skyRings[i];
             ctx.save();
             ctx.translate(ring.x, ring.y);
-            // Back half of ring
             ctx.strokeStyle = ring.passed ? 'rgba(52, 211, 153, 0.35)' : 'rgba(230, 184, 92, 0.42)';
             ctx.lineWidth = 6;
             ctx.beginPath();
             ctx.ellipse(0, 0, ring.rx, ring.ry, 0, Math.PI * 0.5, Math.PI * 1.5);
             ctx.stroke();
 
-            // Swirling wind gusts inside ring
             ctx.strokeStyle = ring.passed ? 'rgba(167, 243, 208, 0.65)' : 'rgba(255, 247, 214, 0.65)';
             ctx.lineWidth = 1.6;
             ctx.beginPath();
             ctx.arc(0, 0, ring.ry * 0.62, ring.phase, ring.phase + Math.PI * 1.15);
             ctx.stroke();
 
-            // Front rim
             ctx.strokeStyle = ring.passed ? '#34d399' : '#fbd37d';
             ctx.lineWidth = 5;
             ctx.beginPath();
@@ -3305,8 +5098,34 @@
             ctx.restore();
           }
 
-          // 7. Coins (Ancient Gold Medallions)
+          // 6B. Dynamic Sun-Cast Ground Shadows (Obstacles, Coins, Dragon, Boss)
           const dr = getDragon(save.selected);
+          for (let i = 0; i < obstacles.length; i++) {
+            const ob = obstacles[i];
+            drawSunShadow(ctx, ob.x + ob.w * 0.5, ob.y, ob.y + ob.h, ob.w, sunX, sunY, groundY, 1.0);
+          }
+          for (let i = 0; i < coins.length; i++) {
+            const c = coins[i];
+            drawSunShadow(ctx, c.x, c.y - c.r, c.y + c.r, c.r * 1.6, sunX, sunY, groundY, 0.55);
+          }
+          if (mode === 'playing') {
+            drawSunShadow(
+              ctx,
+              player.x,
+              player.y - 22 * dr.scale,
+              player.y + 24 * dr.scale,
+              54 * dr.scale,
+              sunX,
+              sunY,
+              groundY,
+              1.1
+            );
+          }
+          if (boss) {
+            drawSunShadow(ctx, boss.x, boss.y - 34, boss.y + 30, 88, sunX, sunY, groundY, 1.25);
+          }
+
+          // 7. Coins (Ancient Gold Medallions)
           for (let i = 0; i < coins.length; i++) {
             const c = coins[i];
             const cy = c.y + Math.sin(c.phase) * 3.5;
@@ -3352,7 +5171,6 @@
               const sw = ob.w / n;
               for (let s = 0; s < n; s++) {
                 const sx = ob.x + s * sw;
-                // Lit left face
                 ctx.fillStyle = mixRgb(bA.mtnMid, bB.mtnMid, t);
                 ctx.beginPath();
                 ctx.moveTo(sx, ob.y + ob.h);
@@ -3360,7 +5178,6 @@
                 ctx.lineTo(sx + sw * 0.52, ob.y + ob.h);
                 ctx.closePath();
                 ctx.fill();
-                // Shaded right face
                 ctx.fillStyle = mixRgb(bA.groundRock, bB.groundRock, t);
                 ctx.beginPath();
                 ctx.moveTo(sx + sw * 0.48, ob.y);
@@ -3368,7 +5185,6 @@
                 ctx.lineTo(sx + sw * 0.52, ob.y + ob.h);
                 ctx.closePath();
                 ctx.fill();
-                // Sunlit edge highlight
                 ctx.strokeStyle = mixRgb(bA.sunCol, bB.sunCol, t, 0.42);
                 ctx.lineWidth = 1.4;
                 ctx.beginPath();
@@ -3377,7 +5193,6 @@
                 ctx.stroke();
               }
             } else if (ob.kind === 'ruin') {
-              // Hovering / Ancient Carved Ruin Stone Block
               ctx.fillStyle = '#334155';
               ctx.strokeStyle = '#94a3b8';
               ctx.lineWidth = 1.5;
@@ -3385,7 +5200,6 @@
               ctx.roundRect(ob.x, ob.y, ob.w, ob.h, 5);
               ctx.fill();
               ctx.stroke();
-              // Weathered crack & moss stripe
               ctx.fillStyle = mixRgb(bA.groundTop, bB.groundTop, t);
               ctx.fillRect(ob.x + 2, ob.y + 2, ob.w - 4, 7);
               ctx.strokeStyle = '#1e293b';
@@ -3395,7 +5209,6 @@
               ctx.lineTo(ob.x + 16, ob.y + ob.h - 8);
               ctx.stroke();
             } else {
-              // Animated Flapping Cliff Gargoyle / Winged Predator
               const cx = ob.x + ob.w * 0.5;
               const cy = ob.y + ob.h * 0.5;
               const flap = Math.sin(ob.phase * 2.1) * 16;
@@ -3404,7 +5217,6 @@
               ctx.beginPath();
               ctx.ellipse(0, 0, 14, 7, 0.1, 0, Math.PI * 2);
               ctx.fill();
-              // Wing
               ctx.fillStyle = '#334155';
               ctx.beginPath();
               ctx.moveTo(0, -2);
@@ -3412,7 +5224,6 @@
               ctx.lineTo(4, 3);
               ctx.closePath();
               ctx.fill();
-              // Beak & eye
               ctx.fillStyle = '#f59e0b';
               ctx.beginPath();
               ctx.moveTo(-12, -2);
@@ -3424,18 +5235,101 @@
             ctx.restore();
           }
 
-          // 9. Ground Contact Shadow under Dragon (scales with height!)
-          if (mode === 'playing') {
-            const alt = Math.max(0, groundY - 26 * dr.scale - player.y);
-            const shAlpha = Math.max(0.1, 0.45 - alt * 0.0018);
-            const shW = Math.max(14, 34 * dr.scale - alt * 0.06);
-            ctx.fillStyle = `rgba(0, 0, 0, ${shAlpha})`;
+          // 9. Layered Elemental Dragon Breath Beam + Ground Light Pool + Particles
+          if (mode === 'playing' && player.breathActiveTimer > 0) {
+            const upg = getDragonUpgrades(dr.id);
+            const el = dr.element;
+            const snoutX = player.x + (dr.id === 'sky_lung' ? 50 : 45) * dr.scale;
+            const snoutY = player.y - (dr.id === 'sky_lung' ? 3 : 8) * dr.scale;
+            const reach = 265 + upg.breath * 28;
+            const tipX = snoutX + reach;
+            const flicker = Math.sin(worldTime * 36) * 5;
+
+            // Ground illumination pool under flame/breath
+            ctx.save();
+            const gGlow = ctx.createRadialGradient(
+              snoutX + reach * 0.45,
+              groundY + 2,
+              10,
+              snoutX + reach * 0.45,
+              groundY + 2,
+              reach * 0.62
+            );
+            gGlow.addColorStop(0, el.glow);
+            gGlow.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = gGlow;
             ctx.beginPath();
-            ctx.ellipse(player.x, groundY + 2, shW, 5.5, 0, 0, Math.PI * 2);
+            ctx.ellipse(snoutX + reach * 0.45, groundY + 4, reach * 0.55, 16, 0, 0, Math.PI * 2);
             ctx.fill();
+
+            // Outer translucent elemental sheath
+            const beamGrad = ctx.createLinearGradient(snoutX, snoutY, tipX, snoutY);
+            beamGrad.addColorStop(0, el.core);
+            beamGrad.addColorStop(0.32, el.mid);
+            beamGrad.addColorStop(0.82, el.outer);
+            beamGrad.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.globalAlpha = 0.78;
+            ctx.fillStyle = beamGrad;
+            ctx.beginPath();
+            ctx.moveTo(snoutX, snoutY - 5);
+            ctx.quadraticCurveTo(snoutX + reach * 0.45, snoutY - 26 + flicker, tipX, snoutY - 36 - flicker * 0.6);
+            ctx.lineTo(tipX, snoutY + 36 + flicker * 0.6);
+            ctx.quadraticCurveTo(snoutX + reach * 0.45, snoutY + 26 - flicker, snoutX, snoutY + 5);
+            ctx.closePath();
+            ctx.fill();
+
+            // Bright hot inner stream core
+            ctx.globalAlpha = 0.92;
+            ctx.fillStyle = el.core;
+            ctx.beginPath();
+            ctx.moveTo(snoutX, snoutY - 2.5);
+            ctx.quadraticCurveTo(snoutX + reach * 0.4, snoutY - 10 - flicker * 0.5, tipX - 24, snoutY);
+            ctx.quadraticCurveTo(snoutX + reach * 0.4, snoutY + 10 + flicker * 0.5, snoutX, snoutY + 2.5);
+            ctx.closePath();
+            ctx.fill();
+
+            // Lightning jagged arcs or Wind spiral streaks
+            if (el.kind === 'lightning') {
+              ctx.strokeStyle = '#ffffff';
+              ctx.lineWidth = 2;
+              ctx.beginPath();
+              ctx.moveTo(snoutX, snoutY);
+              for (let s = 1; s <= 7; s++) {
+                ctx.lineTo(snoutX + (reach / 7) * s, snoutY + (Math.random() - 0.5) * 34);
+              }
+              ctx.stroke();
+            } else if (el.kind === 'wind') {
+              ctx.strokeStyle = 'rgba(255, 255, 255, 0.65)';
+              ctx.lineWidth = 1.8;
+              ctx.beginPath();
+              for (let s = 0; s <= 12; s++) {
+                const wx = snoutX + (reach / 12) * s;
+                const wy = snoutY + Math.sin(worldTime * 28 + s * 0.9) * (6 + s * 1.4);
+                if (s === 0) ctx.moveTo(wx, wy);
+                else ctx.lineTo(wx, wy);
+              }
+              ctx.stroke();
+            }
+            ctx.restore();
           }
 
-          // 10. Hero Dragon (varied physical size!)
+          for (let i = 0; i < breathParticles.length; i++) {
+            const bp = breathParticles[i];
+            const ratio = Math.max(0, 1 - bp.life / bp.maxLife);
+            ctx.save();
+            ctx.globalAlpha = ratio * 0.92;
+            const pg = ctx.createRadialGradient(bp.x, bp.y, 1, bp.x, bp.y, bp.size);
+            pg.addColorStop(0, bp.core);
+            pg.addColorStop(0.55, bp.mid);
+            pg.addColorStop(1, bp.outer);
+            ctx.fillStyle = pg;
+            ctx.beginPath();
+            ctx.arc(bp.x, bp.y, bp.size * (0.5 + ratio * 0.6), 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+
+          // 10. Hero Dragon (varied physical size + gliding wing pose + snout glow)
           const dX = mode === 'title' ? vw * 0.5 : player.x;
           const dScale = mode === 'title' ? 1.35 : 1.0;
 
@@ -3450,7 +5344,8 @@
               wingPhase: player.wingPhase,
               squashX: player.squashX,
               squashY: player.squashY,
-              breathGlow: ringBoostTimer > 0 ? 1 : 0,
+              gliding: player.gliding,
+              breathGlow: player.breathActiveTimer > 0 ? 1.25 : ringBoostTimer > 0 ? 0.75 : 0,
             });
           }
 
@@ -3465,6 +5360,36 @@
             ctx.fillStyle = 'rgba(52, 211, 153, 0.08)';
             ctx.fill();
             ctx.stroke();
+            ctx.restore();
+          }
+
+          // 10B. Sky Boss & Boss Projectiles
+          if (boss) {
+            drawSkyBoss(ctx, boss, worldTime);
+          }
+
+          for (let i = 0; i < bossProjectiles.length; i++) {
+            const bp = bossProjectiles[i];
+            ctx.save();
+            const trail = ctx.createLinearGradient(bp.x, bp.y, bp.x + 28, bp.y);
+            trail.addColorStop(0, bp.color);
+            trail.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = trail;
+            ctx.beginPath();
+            ctx.moveTo(bp.x, bp.y - bp.r * 0.7);
+            ctx.lineTo(bp.x + 30, bp.y);
+            ctx.lineTo(bp.x, bp.y + bp.r * 0.7);
+            ctx.closePath();
+            ctx.fill();
+
+            const og = ctx.createRadialGradient(bp.x - 2, bp.y - 2, 1, bp.x, bp.y, bp.r);
+            og.addColorStop(0, '#ffffff');
+            og.addColorStop(0.5, bp.color);
+            og.addColorStop(1, '#1e293b');
+            ctx.fillStyle = og;
+            ctx.beginPath();
+            ctx.arc(bp.x, bp.y, bp.r, 0, Math.PI * 2);
+            ctx.fill();
             ctx.restore();
           }
 
@@ -3496,7 +5421,7 @@
         }
 
         // ============================================================
-        // 12. HUD, DRAGON NEST SHOP & LEADERBOARD UI
+        // 12. HUD, DRAGON NEST SHOP, QUESTS & LEADERBOARD UI
         // ============================================================
         function updateHud() {
           const d = Math.floor(distanceMeters);
@@ -3515,8 +5440,30 @@
 
           pipJump1.classList.toggle('on', player.jumpsLeft >= 1);
           pipJump2.classList.toggle('on', player.jumpsLeft >= 2);
+          hudGlideTag.style.display = player.gliding ? 'inline' : 'none';
 
           const dr = getDragon(save.selected);
+          const el = dr.element;
+          const pct = Math.round(player.breathEnergy);
+          hudBreathName.textContent = el.name;
+          hudBreathPct.textContent = `${pct}%`;
+          hudBreathFill.style.width = `${pct}%`;
+          hudBreathFill.style.background = `linear-gradient(90deg, ${el.outer}, ${el.mid}, ${el.core})`;
+
+          const canBreath = player.breathEnergy >= 30 && player.breathCooldown <= 0 && player.breathActiveTimer <= 0;
+          btnBreath.classList.toggle('ready', canBreath);
+          btnBreath.classList.toggle('low', !canBreath);
+
+          if (boss) {
+            bossHudBar.classList.add('show');
+            bossHudName.textContent = boss.state === 'warning' ? `Приближается: ${boss.name}` : boss.name;
+            const hpCur = Math.max(0, Math.ceil(boss.hp));
+            bossHudHp.textContent = `HP ${hpCur} / ${boss.maxHp}`;
+            bossHudFill.style.width = `${Math.max(0, Math.min(100, (boss.hp / boss.maxHp) * 100))}%`;
+          } else {
+            bossHudBar.classList.remove('show');
+          }
+
           const chips = [];
           if (dr.perks.magnet) chips.push('<span class="perk-chip">Магнит</span>');
           if (dr.perks.shield) {
@@ -3535,10 +5482,133 @@
           iconSoundOn.style.display = save.muted ? 'none' : 'block';
           iconSoundOff.style.display = save.muted ? 'block' : 'none';
           document.getElementById('titleSoundLabel').textContent = save.muted ? 'Звук: выключен' : 'Звук: включён';
+
+          const musicOff = save.muted || save.musicMuted;
+          iconMusicOn.style.display = musicOff ? 'none' : 'block';
+          iconMusicOff.style.display = musicOff ? 'block' : 'none';
+          document.getElementById('titleMusicLabel').textContent = save.musicMuted
+            ? 'Музыка: выключена'
+            : 'Музыка: включена';
+          document.getElementById('btnPauseMusic').textContent = save.musicMuted ? 'Музыка: выкл' : 'Музыка: вкл';
         }
-        syncMuteUI();
+
+        function syncQuestButtonBadge() {
+          if (!save.quests || !Array.isArray(save.quests.items)) return;
+          const readyCount = save.quests.items.filter((q) => q.progress >= q.target && !q.claimed).length;
+          const label = readyCount > 0 ? `Задания (${readyCount})` : 'Задания';
+          document.getElementById('titleQuestsLabel').textContent = label;
+          document.getElementById('btnPauseQuests').textContent = label;
+          document.getElementById('btnOverQuests').textContent = label;
+        }
+
+        function renderQuestsUI() {
+          if (!save.quests || save.quests.dayKey !== todayKey()) {
+            save.quests = buildFreshQuests(1);
+            persistSave();
+          }
+          document.getElementById('questsCoins').textContent = String(save.coins);
+          questsList.innerHTML = '';
+
+          for (const q of save.quests.items) {
+            const item = document.createElement('div');
+            item.className = 'quest-item';
+
+            const main = document.createElement('div');
+            main.className = 'quest-main';
+
+            const title = document.createElement('div');
+            title.className = 'quest-title';
+            title.textContent = q.title;
+
+            const cur = Math.min(q.target, Math.floor(q.progress));
+            const meta = document.createElement('div');
+            meta.className = 'quest-meta';
+            meta.textContent = `${q.desc} · ${cur} / ${q.target}`;
+
+            const track = document.createElement('div');
+            track.className = 'quest-track';
+            const fill = document.createElement('div');
+            fill.className = 'quest-fill';
+            fill.style.width = `${Math.min(100, Math.round((cur / q.target) * 100))}%`;
+            track.appendChild(fill);
+
+            main.append(title, meta, track);
+
+            const qBtn = document.createElement('button');
+            if (q.claimed) {
+              qBtn.className = 'quest-btn done';
+              qBtn.textContent = 'Получено';
+              qBtn.disabled = true;
+            } else if (cur >= q.target) {
+              qBtn.className = 'quest-btn claimable';
+              qBtn.textContent = `Забрать +${q.reward}`;
+              qBtn.onclick = () => {
+                sfx.unlock();
+                sfx.buy();
+                q.claimed = true;
+                save.coins += q.reward;
+                persistSave();
+                renderQuestsUI();
+                syncQuestButtonBadge();
+                updateHud();
+              };
+            } else {
+              qBtn.className = 'quest-btn';
+              qBtn.textContent = `+${q.reward} з.`;
+              qBtn.disabled = true;
+            }
+
+            item.append(main, qBtn);
+            questsList.appendChild(item);
+          }
+
+          if (save.quests.items.every((q) => q.claimed)) {
+            const nextBtn = document.createElement('button');
+            nextBtn.className = 'btn btn-primary';
+            nextBtn.textContent = `Новая серия заданий (серия ${(save.quests.series || 1) + 1})`;
+            nextBtn.onclick = () => {
+              sfx.unlock();
+              sfx.questReady();
+              save.quests = buildFreshQuests((save.quests.series || 1) + 1);
+              persistSave();
+              renderQuestsUI();
+              syncQuestButtonBadge();
+            };
+            questsList.appendChild(nextBtn);
+          }
+        }
 
         const shopPreviews = [];
+
+        function getDragonCardTier(dr) {
+          if (dr.id === 'magma_titan' || dr.id === 'gold_emperor') {
+            return { cls: 'tier-royal', claspColor: '#fde047', claspStroke: '#78350f', kind: 'crown' };
+          }
+          if (dr.id === 'frost_wyrm' || dr.id === 'bone_lord') {
+            return { cls: 'tier-silver', claspColor: '#a7f3d0', claspStroke: '#0f172a', kind: 'gem' };
+          }
+          if (dr.id === 'cliff_wyvern' || dr.id === 'storm_falcon' || dr.id === 'sky_lung') {
+            return { cls: 'tier-azure', claspColor: '#7dd3fc', claspStroke: '#0c4a6e', kind: 'wing' };
+          }
+          return { cls: 'tier-bronze', claspColor: '#e6b85c', claspStroke: '#451a03', kind: 'shield' };
+        }
+
+        function createCardClaspEl(tier, equipped) {
+          const el = document.createElement('div');
+          el.className = 'card-clasp';
+          const fill = equipped ? '#fef08a' : tier.claspColor;
+          const stroke = equipped ? '#92400e' : tier.claspStroke;
+          if (tier.kind === 'crown') {
+            el.innerHTML = `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 18L5 8L9.5 12L12 5L14.5 12L19 8L21 18H3Z" fill="${fill}" stroke="${stroke}" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
+          } else if (tier.kind === 'gem') {
+            el.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><polygon points="12 2 20 9 12 22 4 9" fill="${fill}" stroke="${stroke}" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
+          } else if (tier.kind === 'wing') {
+            el.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 17C6 9 12 5 20 5C16 9 15 13 17 18C12 15 8 15 4 17Z" fill="${fill}" stroke="${stroke}" stroke-width="1.4"/></svg>`;
+          } else {
+            el.innerHTML = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3L19 6V12C19 16.4 16 19.6 12 21C8 19.6 5 16.4 5 12V6L12 3Z" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/></svg>`;
+          }
+          return el;
+        }
 
         function buildShopGrid() {
           shopPreviews.length = 0;
@@ -3549,9 +5619,13 @@
             const unlocked = save.unlocked.includes(dr.id);
             const equipped = save.selected === dr.id;
             const canBuy = !unlocked && save.coins >= dr.cost;
+            const tier = getDragonCardTier(dr);
 
             const card = document.createElement('div');
-            card.className = 'skin-card' + (equipped ? ' equipped' : '');
+            card.className = `skin-card ${tier.cls}${equipped ? ' equipped' : ''}`;
+
+            const rivets = document.createElement('div');
+            rivets.className = 'card-rivets';
 
             const wrap = document.createElement('div');
             wrap.className = 'skin-preview-wrap';
@@ -3570,6 +5644,10 @@
             nameEl.className = 'skin-name';
             nameEl.textContent = dr.name;
 
+            const metaLine = document.createElement('div');
+            metaLine.className = 'skin-meta-line';
+            metaLine.textContent = `Стихия: ${dr.element.name}`;
+
             const descEl = document.createElement('div');
             descEl.className = 'skin-desc';
             descEl.textContent = dr.desc;
@@ -3584,6 +5662,56 @@
               if (dr.perks.slow) perksEl.appendChild(makePerkTag('Замедление -20%', 'slow'));
               if (dr.perks.x2) perksEl.appendChild(makePerkTag('Монеты ×2', 'gold'));
               if (dr.perks.ringBonus) perksEl.appendChild(makePerkTag('Бонус колец', 'gold'));
+            }
+
+            const upgList = document.createElement('div');
+            upgList.className = 'upgrade-list';
+            if (unlocked) {
+              const upg = getDragonUpgrades(dr.id);
+              const tracks = [
+                { key: 'breath', label: 'Дыхание (Сила)' },
+                { key: 'agility', label: 'Крылья (Парение)' },
+                { key: 'fortune', label: 'Добыча (Золото)' },
+              ];
+              for (const tr of tracks) {
+                const lvl = upg[tr.key];
+                const row = document.createElement('div');
+                row.className = 'upgrade-row';
+
+                const info = document.createElement('div');
+                info.className = 'upgrade-info';
+                const uName = document.createElement('span');
+                uName.className = 'upgrade-name';
+                uName.textContent = tr.label;
+                const uLvl = document.createElement('span');
+                uLvl.className = 'upgrade-lvl';
+                uLvl.textContent = `Уровень ${lvl} / 5`;
+                info.append(uName, uLvl);
+
+                const uBtn = document.createElement('button');
+                uBtn.className = 'upgrade-btn';
+                if (lvl >= 5) {
+                  uBtn.textContent = 'Макс.';
+                  uBtn.disabled = true;
+                } else {
+                  const cost = getUpgradeCost(tr.key, lvl);
+                  uBtn.textContent = `+1 · ${cost}`;
+                  uBtn.disabled = save.coins < cost;
+                  uBtn.onclick = () => {
+                    if (save.coins < cost || lvl >= 5) return;
+                    sfx.unlock();
+                    sfx.buy();
+                    save.coins -= cost;
+                    if (!save.upgrades[dr.id]) save.upgrades[dr.id] = { breath: 0, agility: 0, fortune: 0 };
+                    save.upgrades[dr.id][tr.key] = lvl + 1;
+                    persistSave();
+                    buildShopGrid();
+                    updateHud();
+                  };
+                }
+                row.append(info, uBtn);
+                upgList.appendChild(row);
+              }
             }
 
             const btn = document.createElement('button');
@@ -3618,7 +5746,9 @@
               };
             }
 
-            card.append(wrap, nameEl, descEl, perksEl, btn);
+            card.append(rivets, createCardClaspEl(tier, equipped), wrap, nameEl, metaLine, descEl, perksEl);
+            if (unlocked) card.appendChild(upgList);
+            card.appendChild(btn);
             shopGrid.appendChild(card);
             shopPreviews.push({ ctx: pCan.getContext('2d'), dragon: dr, canvas: pCan });
           }
@@ -3639,7 +5769,6 @@
             const h = pCan.height;
             pCtx.clearRect(0, 0, w, h);
 
-            // Subtle distant mountain silhouette in preview
             pCtx.fillStyle = 'rgba(15, 23, 38, 0.55)';
             pCtx.beginPath();
             pCtx.moveTo(0, h);
@@ -3651,7 +5780,6 @@
             pCtx.closePath();
             pCtx.fill();
 
-            // Render dragon at proportional scale so user clearly sees small vs giant titans!
             drawDragon(pCtx, dragon.id, {
               x: w * 0.48,
               y: h * 0.56 + Math.sin(worldTime * 3 + i) * 4,
@@ -3669,6 +5797,11 @@
           const authBox = document.getElementById('lbAuthBox');
           const table = document.getElementById('lbTable');
 
+          if (!fbReady && fbInitPromise) {
+            authBox.innerHTML = '<div class="inline-note">Подключение к облачной базе игроков...</div>';
+            await fbInitPromise;
+          }
+
           if (!fbReady) {
             authBox.innerHTML = `<div class="inline-note">${fbUnavailableReason || 'Инициализация облачной базы...'}</div>`;
             table.innerHTML = '<div class="lb-status">Нет подключения к облачной таблице лидеров.</div>';
@@ -3679,14 +5812,31 @@
             authBox.innerHTML = `
               <div class="inline-note" style="flex:1">
                 Войдите через Google, чтобы опубликовать ваш рекорд дистанции (${save.bestDistance} м) в общую таблицу реальных игроков.
+                ${fbAuthErrorMsg ? `<div style="color:#fca5a5;margin-top:6px">${escapeHtml(fbAuthErrorMsg)}</div>` : ''}
               </div>
               <button class="btn btn-primary btn-sm" id="btnGoogleLogin" style="width:auto">Войти через Google</button>
             `;
             document.getElementById('btnGoogleLogin').onclick = async () => {
+              fbAuthErrorMsg = '';
               try {
                 await signInWithPopup(fbAuth, fbProvider);
               } catch (err) {
-                console.error(err);
+                const code = err?.code || '';
+                if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment') {
+                  try {
+                    await signInWithRedirect(fbAuth, fbProvider);
+                    return;
+                  } catch (redErr) {
+                    fbAuthErrorMsg = `Не удалось открыть вход Google (${redErr?.code || 'redirect error'}). Откройте игру в обычном браузере Chrome или Safari.`;
+                  }
+                } else if (code === 'auth/unauthorized-domain') {
+                  fbAuthErrorMsg = `Домен «${window.location.hostname}» ещё не добавлен в Firebase Auth (Authorized domains).`;
+                } else if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
+                  fbAuthErrorMsg = 'Окно входа закрыто. Попробуйте снова или откройте игру в браузере вне встроенного просмотра.';
+                } else {
+                  fbAuthErrorMsg = `Ошибка входа (${code || 'unknown'}). Попробуйте открыть игру в Chrome или Safari.`;
+                }
+                renderLeaderboardUI();
               }
             };
           } else {
@@ -3753,15 +5903,74 @@
         // ============================================================
         // 13. NAVIGATION & MAIN LOOP
         // ============================================================
-        function startGame() {
-          sfx.unlock();
-          resetRun();
-          mode = 'playing';
+        function hideAllModals() {
           titleOverlay.classList.add('hidden');
           pauseOverlay.classList.add('hidden');
           gameOverOverlay.classList.add('hidden');
           shopOverlay.classList.add('hidden');
+          questsOverlay.classList.add('hidden');
           leaderboardOverlay.classList.add('hidden');
+        }
+
+        function isFullscreenActive() {
+          return Boolean(
+            document.fullscreenElement ||
+              document.webkitFullscreenElement ||
+              document.msFullscreenElement
+          );
+        }
+
+        async function requestAppFullscreen() {
+          if (isFullscreenActive()) return;
+          const el = document.documentElement;
+          try {
+            if (el.requestFullscreen) await el.requestFullscreen({ navigationUI: 'hide' });
+            else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+            else if (el.msRequestFullscreen) el.msRequestFullscreen();
+          } catch {
+            // Ignored gracefully inside sandboxed iframes or iOS Safari
+          }
+          syncFullscreenUI();
+        }
+
+        async function exitAppFullscreen() {
+          if (!isFullscreenActive()) return;
+          try {
+            if (document.exitFullscreen) await document.exitFullscreen();
+            else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+            else if (document.msExitFullscreen) document.msExitFullscreen();
+          } catch {
+            // Ignore
+          }
+          syncFullscreenUI();
+        }
+
+        function toggleFullscreen() {
+          if (isFullscreenActive()) exitAppFullscreen();
+          else requestAppFullscreen();
+        }
+
+        function syncFullscreenUI() {
+          const active = isFullscreenActive();
+          const enterIcon = document.getElementById('iconFsEnter');
+          const exitIcon = document.getElementById('iconFsExit');
+          const titleLabel = document.getElementById('titleFsLabel');
+          if (enterIcon) enterIcon.style.display = active ? 'none' : 'block';
+          if (exitIcon) exitIcon.style.display = active ? 'block' : 'none';
+          if (titleLabel) titleLabel.textContent = active ? 'Экран: полный' : 'Во весь экран';
+        }
+
+        document.addEventListener('fullscreenchange', syncFullscreenUI);
+        document.addEventListener('webkitfullscreenchange', syncFullscreenUI);
+
+        function startGame() {
+          sfx.unlock();
+          if (window.matchMedia('(pointer: coarse)').matches || /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) {
+            requestAppFullscreen();
+          }
+          resetRun();
+          mode = 'playing';
+          hideAllModals();
           hudLayer.style.display = 'flex';
           sfx.jump();
         }
@@ -3769,6 +5978,7 @@
         function pauseGame() {
           if (mode !== 'playing') return;
           mode = 'paused';
+          jumpHeld = false;
           document.getElementById('pauseCoins').textContent = String(save.coins);
           pauseOverlay.classList.remove('hidden');
         }
@@ -3781,21 +5991,16 @@
 
         function goMenu() {
           mode = 'title';
+          jumpHeld = false;
           hudLayer.style.display = 'none';
-          pauseOverlay.classList.add('hidden');
-          gameOverOverlay.classList.add('hidden');
-          shopOverlay.classList.add('hidden');
-          leaderboardOverlay.classList.add('hidden');
+          hideAllModals();
           titleOverlay.classList.remove('hidden');
         }
 
         function openShop(fromMode) {
           sfx.unlock();
           returnToAfterModal = fromMode;
-          titleOverlay.classList.add('hidden');
-          pauseOverlay.classList.add('hidden');
-          gameOverOverlay.classList.add('hidden');
-          leaderboardOverlay.classList.add('hidden');
+          hideAllModals();
           buildShopGrid();
           shopOverlay.classList.remove('hidden');
         }
@@ -3805,13 +6010,23 @@
           restoreReturnOverlay();
         }
 
+        function openQuests(fromMode) {
+          sfx.unlock();
+          returnToAfterModal = fromMode;
+          hideAllModals();
+          renderQuestsUI();
+          questsOverlay.classList.remove('hidden');
+        }
+
+        function closeQuests() {
+          questsOverlay.classList.add('hidden');
+          restoreReturnOverlay();
+        }
+
         function openLeaderboard(fromMode) {
           sfx.unlock();
           returnToAfterModal = fromMode;
-          titleOverlay.classList.add('hidden');
-          pauseOverlay.classList.add('hidden');
-          gameOverOverlay.classList.add('hidden');
-          shopOverlay.classList.add('hidden');
+          hideAllModals();
           leaderboardOverlay.classList.remove('hidden');
           renderLeaderboardUI();
         }
@@ -3840,6 +6055,14 @@
           syncMuteUI();
         }
 
+        function toggleMusic() {
+          sfx.unlock();
+          save.musicMuted = !save.musicMuted;
+          sfx.syncMute();
+          persistSave();
+          syncMuteUI();
+        }
+
         document.getElementById('btnStart').onclick = startGame;
         document.getElementById('btnRetry').onclick = startGame;
         document.getElementById('btnPauseRestart').onclick = startGame;
@@ -3851,12 +6074,28 @@
         document.getElementById('btnPauseShop').onclick = () => openShop('paused');
         document.getElementById('btnOverShop').onclick = () => openShop('gameover');
         document.getElementById('btnCloseShop').onclick = closeShop;
+        document.getElementById('btnTitleQuests').onclick = () => openQuests('title');
+        document.getElementById('btnPauseQuests').onclick = () => openQuests('paused');
+        document.getElementById('btnOverQuests').onclick = () => openQuests('gameover');
+        document.getElementById('btnCloseQuests').onclick = closeQuests;
         document.getElementById('btnTitleLeaderboard').onclick = () => openLeaderboard('title');
         document.getElementById('btnPauseLb').onclick = () => openLeaderboard('paused');
         document.getElementById('btnOverLb').onclick = () => openLeaderboard('gameover');
         document.getElementById('btnCloseLb').onclick = closeLeaderboard;
         document.getElementById('btnMute').onclick = toggleMute;
         document.getElementById('btnTitleSound').onclick = toggleMute;
+        document.getElementById('btnMusic').onclick = toggleMusic;
+        document.getElementById('btnTitleMusic').onclick = toggleMusic;
+        document.getElementById('btnPauseMusic').onclick = toggleMusic;
+        document.getElementById('btnFullscreen').onclick = (e) => {
+          e.stopPropagation();
+          toggleFullscreen();
+        };
+        document.getElementById('btnTitleFullscreen').onclick = toggleFullscreen;
+        btnBreath.onclick = (e) => {
+          e.stopPropagation();
+          triggerBreath();
+        };
         document.getElementById('btnDive').onclick = (e) => {
           e.stopPropagation();
           triggerDive();
@@ -3871,6 +6110,9 @@
           requestAnimationFrame(frame);
         }
 
+        syncMuteUI();
+        syncFullscreenUI();
+        syncQuestButtonBadge();
         initFirebase();
         resetRun();
         requestAnimationFrame(frame);
