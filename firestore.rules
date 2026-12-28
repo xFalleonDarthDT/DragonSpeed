@@ -44,8 +44,8 @@ service cloud.firestore {
 
     // Public global distance leaderboard (contains only non-PII nickname, dragon, and distance)
     match /leaderboard/{userId} {
-      allow get: if isValidId(userId) && (resource == null || resource.data.bestDistance >= 0);
-      allow list: if request.query.limit <= 30 && resource.data.bestDistance >= 0;
+      allow read: if isValidId(userId);
+      allow list: if true;
 
       allow create: if isVerifiedUser()
         && isValidId(userId)

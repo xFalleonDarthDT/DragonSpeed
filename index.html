@@ -1560,6 +1560,10 @@
               </svg>
             </button>
 
+            <button class="icon-btn" id="btnFps" aria-label="FPS Счетчик" title="FPS Счетчик" style="font-family:var(--font-mono); font-size:11px; font-weight:700; width:auto; padding:0 8px;">
+              <span id="hudFpsText">60 FPS</span>
+            </button>
+
             <button class="icon-btn" id="btnPause" aria-label="Пауза" title="Пауза">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <rect x="6" y="4" width="4" height="16" rx="1"></rect>
@@ -1637,7 +1641,7 @@
 
             <div class="btn-row">
               <button class="btn btn-secondary" id="btnTitleShop">
-                <span>Драконы (12)</span>
+                <span>Драконы (15)</span>
               </button>
               <button class="btn btn-secondary" id="btnTitleQuests">
                 <span id="titleQuestsLabel">Задания</span>
@@ -2222,13 +2226,46 @@
             element: { name: 'Кварцевый блик', core: '#ffffff', mid: '#c4b5fd', outer: '#6366f1' },
           },
           {
+            id: 'void_centipede',
+            name: 'Древний Пустотный Многоножка',
+            sizeLabel: 'Левиафан · 1.45×',
+            scale: 1.45,
+            hitScale: 1.25,
+            desc: 'Многосегментный аметистовый колосс с шипами и грозовыми разрядами.',
+            cost: 14500,
+            perks: { magnet: true, shield: true, slow: false, x2: true, ringBonus: true },
+            element: { name: 'Аметистовая пустота', core: '#f3e8ff', mid: '#a855f7', outer: '#581c87' },
+          },
+          {
+            id: 'nebula_stella',
+            name: 'Звёздный Космический Дракон',
+            sizeLabel: 'Гранд-Титан · 1.40×',
+            scale: 1.40,
+            hitScale: 1.22,
+            desc: 'Величественный дракон с крыльями из туманностей космоса и аметистовым ядром.',
+            cost: 19500,
+            perks: { magnet: true, shield: true, slow: true, x2: true, ringBonus: true },
+            element: { name: 'Космический взрыв', core: '#ffffff', mid: '#c084fc', outer: '#7c3aed' },
+          },
+          {
+            id: 'nether_spectral',
+            name: 'Призрачный Нэтер-Виверн',
+            sizeLabel: 'Могучий · 1.30×',
+            scale: 1.30,
+            hitScale: 1.15,
+            desc: 'Тёмно-фиолетовый виверн с призрачным пламенем и гребенчатыми крыльями.',
+            cost: 24000,
+            perks: { magnet: true, shield: true, slow: true, x2: true, ringBonus: true },
+            element: { name: 'Нэтер-дымка', core: '#fae8ff', mid: '#d946ef', outer: '#86198f' },
+          },
+          {
             id: 'gold_emperor',
             name: 'Древний Златокрыл',
             sizeLabel: 'Гранд-Титан · 1.38×',
             scale: 1.38,
             hitScale: 1.22,
             desc: 'Легендарный владыка вершин с двойными золотыми крыльями и всеми дарами.',
-            cost: 16500,
+            cost: 32000,
             perks: { magnet: true, shield: true, slow: true, x2: true, ringBonus: true },
             element: { name: 'Царское сияние', core: '#ffffff', mid: '#fde047', outer: '#d97706' },
           },
@@ -2433,7 +2470,7 @@
               collection(fbDb, path),
               where('bestDistance', '>=', 0),
               orderBy('bestDistance', 'desc'),
-              limit(30)
+              limit(100)
             );
             const snap = await getDocs(q);
             cachedLeaderboard = snap.docs.map((d) => d.data());
@@ -2839,6 +2876,15 @@
               break;
             case 'crystal_seraph':
               renderCrystalSeraph(ctx, time, effectiveWp, onGround);
+              break;
+            case 'void_centipede':
+              renderVoidCentipede(ctx, time, effectiveWp);
+              break;
+            case 'nebula_stella':
+              renderNebulaStella(ctx, time, effectiveWp, onGround, boostGlow);
+              break;
+            case 'nether_spectral':
+              renderNetherSpectral(ctx, time, effectiveWp, onGround);
               break;
             case 'gold_emperor':
               renderGoldEmperor(ctx, time, effectiveWp, onGround);
@@ -3769,9 +3815,161 @@
           }
         }
 
-        // ============================================================
-        // 6B. SKY BOSSES RENDERER (FACING LEFT AGAINST HERO DRAGON)
-        // ============================================================
+        // 13. VOID CENTIPEDE (Reference 1: Multi-Segmented Amethyst Armored Centipede Dragon)
+        function renderVoidCentipede(ctx, t, wp) {
+          const segs = 16;
+          const pts = [];
+          for (let i = 0; i < segs; i++) {
+            const sx = 26 - i * 6.2;
+            const sy = Math.sin(t * 8.5 + i * 0.45) * (7 + Math.sin(wp) * 2);
+            pts.push([sx, sy]);
+          }
+          // Amethyst lightning arcs along body
+          ctx.strokeStyle = '#d8b4fe';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(pts[0][0], pts[0][1]);
+          for (let i = 2; i < segs; i += 3) ctx.lineTo(pts[i][0], pts[i][1] + (i % 2 === 0 ? -6 : 6));
+          ctx.stroke();
+
+          for (let i = segs - 1; i >= 0; i--) {
+            const [sx, sy] = pts[i];
+            const rad = i === 0 ? 11 : Math.max(3.8, 10.5 - i * 0.42);
+            // Joint legs & armor plates
+            if (i > 0 && i < segs - 1) {
+              ctx.strokeStyle = '#a855f7';
+              ctx.lineWidth = 2.4;
+              ctx.beginPath();
+              ctx.moveTo(sx, sy);
+              ctx.lineTo(sx - 4, sy + 14);
+              ctx.lineTo(sx - 10, sy + 20);
+              ctx.moveTo(sx, sy);
+              ctx.lineTo(sx - 4, sy - 14);
+              ctx.lineTo(sx - 10, sy - 20);
+              ctx.stroke();
+            }
+
+            const plateGrad = ctx.createRadialGradient(sx, sy - rad * 0.3, 1, sx, sy, rad);
+            plateGrad.addColorStop(0, '#f3e8ff');
+            plateGrad.addColorStop(0.5, '#9333ea');
+            plateGrad.addColorStop(1, '#3b0764');
+            ctx.fillStyle = plateGrad;
+            ctx.beginPath();
+            ctx.arc(sx, sy, rad, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Dorsal spiked armor plates
+            ctx.fillStyle = '#e9d5ff';
+            ctx.beginPath();
+            ctx.moveTo(sx - 2, sy - rad);
+            ctx.lineTo(sx - 1, sy - rad - 6.5);
+            ctx.lineTo(sx + 3, sy - rad);
+            ctx.fill();
+          }
+
+          // Ferocious horned head
+          const hx = pts[0][0] + 6;
+          const hy = pts[0][1] - 4;
+          ctx.fillStyle = '#581c87';
+          ctx.beginPath();
+          ctx.arc(hx, hy, 13, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#f3e8ff';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(hx + 2, hy - 9);
+          ctx.quadraticCurveTo(hx - 2, hy - 24, hx - 12, hy - 22);
+          ctx.moveTo(hx + 6, hy - 8);
+          ctx.quadraticCurveTo(hx + 14, hy - 20, hx + 22, hy - 18);
+          ctx.stroke();
+          drawRealisticEye(ctx, hx + 8, hy - 3, 2.6, '#f3e8ff', true, t);
+        }
+
+        // 14. NEBULA STELLA DRAGON (Reference 2: Cosmic Nebula Wings + Glowing Heart Core)
+        function renderNebulaStella(ctx, t, wp, onGround, boostGlow) {
+          const { lift, fold } = wingFlapParams(wp);
+          // Cosmic galaxy aura wings
+          ctx.save();
+          ctx.translate(-2, -6);
+          const wingG = ctx.createLinearGradient(0, -32 + lift, -44, 6);
+          wingG.addColorStop(0, 'rgba(192, 132, 252, 0.9)');
+          wingG.addColorStop(0.5, 'rgba(126, 34, 206, 0.82)');
+          wingG.addColorStop(1, 'rgba(30, 27, 75, 0.95)');
+          ctx.fillStyle = wingG;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(-12 * fold, -34 + lift);
+          ctx.quadraticCurveTo(-28 * fold, -30 + lift * 1.15, -46 * fold, -22 + lift * 1.2);
+          ctx.quadraticCurveTo(-34 * fold, -10 + lift * 0.75, -22, 6);
+          ctx.closePath();
+          ctx.fill();
+
+          // Star dots inside nebula wings
+          ctx.fillStyle = '#ffffff';
+          for (let s = 0; s < 5; s++) {
+            const sx = -8 * fold - s * 7 * fold + Math.sin(t * 5 + s) * 2;
+            const sy = -12 + lift * 0.5 + s * 4;
+            ctx.fillRect(sx, sy, 1.5, 1.5);
+          }
+          ctx.restore();
+
+          drawAnatomicalDragonBody(ctx, t, wp, onGround, {
+            scaleHi: '#e9d5ff',
+            bodyMid: '#7c3aed',
+            bodyDark: '#2e1065',
+            belly: '#f3e8ff',
+            scaleLine: 'rgba(255, 255, 255, 0.38)',
+            wingNear: 'rgba(168, 85, 247, 0.88)',
+            wingEdge: 'rgba(243, 232, 255, 0.9)',
+            wingFar: 'rgba(46, 16, 101, 0.85)',
+            horn: '#ffffff',
+            eye: '#fbcfe8',
+            spikes: true,
+          });
+
+          // Glowing stellar heart core in chest
+          const hPulse = 4.5 + Math.sin(t * 9) * 1.5;
+          const hg = ctx.createRadialGradient(4, 2, 0.5, 4, 2, hPulse + 4);
+          hg.addColorStop(0, '#ffffff');
+          hg.addColorStop(0.5, '#e879f9');
+          hg.addColorStop(1, 'rgba(168, 85, 247, 0)');
+          ctx.fillStyle = hg;
+          ctx.beginPath();
+          ctx.arc(4, 2, hPulse + 4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // 15. NETHER SPECTRAL WYVERN (Reference 3: Purple Flame-Edge Crests + Elegant Curved Horns)
+        function renderNetherSpectral(ctx, t, wp, onGround) {
+          const { lift, fold } = wingFlapParams(wp * 1.08);
+          // Flaming ethereal aura
+          ctx.fillStyle = 'rgba(217, 70, 239, 0.32)';
+          ctx.beginPath();
+          ctx.ellipse(14, -14, 18, 12, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          drawAnatomicalDragonBody(ctx, t, wp * 1.08, onGround, {
+            scaleHi: '#f5d0fe',
+            bodyMid: '#a21caf',
+            bodyDark: '#4a044e',
+            belly: '#fae8ff',
+            scaleLine: 'rgba(240, 171, 252, 0.4)',
+            wingNear: 'rgba(192, 38, 211, 0.88)',
+            wingEdge: 'rgba(240, 171, 252, 0.92)',
+            wingFar: 'rgba(74, 4, 78, 0.86)',
+            horn: '#fae8ff',
+            eye: '#fbcfe8',
+            spikes: true,
+          });
+
+          // Elegant swept ethereal horns
+          ctx.strokeStyle = '#fae8ff';
+          ctx.lineWidth = 2.8;
+          ctx.beginPath();
+          ctx.moveTo(27, -18);
+          ctx.quadraticCurveTo(18, -34, 4, -32);
+          ctx.stroke();
+        }
         function drawSkyBoss(ctx, b, time) {
           ctx.save();
           ctx.translate(b.x, b.y);
@@ -4502,7 +4700,11 @@
 
           updateWeatherAndClouds(dt, speed);
 
-          // Spawners (pause ground obstacles during active boss encounter)
+          // Mobile-friendly frame pacing & dynamic particle / cloud culling for weak devices
+          const isMobile = window.innerWidth < 650 || /Mobi|Android/i.test(navigator.userAgent);
+          const maxParticles = isMobile ? 32 : 90;
+          if (particles.length > maxParticles) particles.length = maxParticles;
+          if (weatherDrops.length > (isMobile ? 35 : 90)) weatherDrops.length = isMobile ? 35 : 90;
           if (!boss) {
             nextObstacleDist -= speed * dt;
             if (nextObstacleDist <= 0) {
@@ -5626,10 +5828,10 @@
         const shopPreviews = [];
 
         function getDragonCardTier(dr) {
-          if (dr.id === 'magma_titan' || dr.id === 'gold_emperor') {
+          if (dr.id === 'magma_titan' || dr.id === 'gold_emperor' || dr.id === 'void_centipede' || dr.id === 'nebula_stella') {
             return { cls: 'tier-royal', claspColor: '#fde047', claspStroke: '#78350f', kind: 'crown' };
           }
-          if (dr.id === 'crystal_seraph') {
+          if (dr.id === 'crystal_seraph' || dr.id === 'nether_spectral') {
             return { cls: 'tier-crystal', claspColor: '#e0e7ff', claspStroke: '#312e81', kind: 'gem' };
           }
           if (dr.id === 'obsidian_shadow') {
@@ -6168,9 +6370,24 @@
           triggerDive();
         };
 
+        let fpsFrameCount = 0;
+        let fpsTimer = 0;
+        let currentFps = 60;
+
         function frame(ts) {
           const dt = Math.max(0.001, (ts - lastTs) / 1000);
           lastTs = ts;
+
+          fpsFrameCount++;
+          fpsTimer += dt;
+          if (fpsTimer >= 0.5) {
+            currentFps = Math.round(fpsFrameCount / fpsTimer);
+            fpsFrameCount = 0;
+            fpsTimer = 0;
+            const fpsEl = document.getElementById('hudFpsText');
+            if (fpsEl) fpsEl.textContent = `${currentFps} FPS`;
+          }
+
           update(dt);
           render();
           renderShopPreviews();
